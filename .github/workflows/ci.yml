@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DOCINTEL_LLM_PROVIDER: rules   # CI has no model: deterministic baseline, zero spend
+      DOCINTEL_LOG_JSON: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Tesseract
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng tesseract-ocr-osd
+          tesseract --version
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Lint
+        run: |
+          uv run ruff check src tests
+          uv run ruff format --check src tests
+
+      - name: Unit and integration tests
+        run: uv run pytest
+
+      - name: Evaluation gate (synthetic set, rules provider)
+        run: |
+          uv run docintel synth --out data/synthetic
+          uv run docintel eval --data data/synthetic --out reports --gate --min-field-accuracy 0.90
+
+      - name: Upload evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: reports/

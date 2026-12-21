@@ -1,0 +1,216 @@
+"""Command line: extract | serve | synth | eval | doctor.
+
+    uv run docintel doctor
+    uv run docintel synth --out data/synthetic
+    uv run docintel extract data/synthetic/scan_classic_skew4.pdf
+    uv run docintel eval --data data/synthetic --gate
+    uv run docintel serve --port 8000
+
+``--provider`` on any command overrides DOCINTEL_LLM_PROVIDER for that run.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+
+def _settings(provider: str | None):
+    from docintel.config import Settings
+
+    return Settings(llm_provider=provider) if provider else Settings()
+
+
+def _err(msg: str) -> None:
+    print(msg, file=sys.stderr)
+
+
+def cmd_extract(args: argparse.Namespace) -> int:
+    from docintel.errors import DocIntelError
+    from docintel.pipeline import Pipeline
+
+    settings = _settings(args.provider)
+    path = Path(args.file)
+    try:
+        result = Pipeline(settings).process(path.read_bytes(), path.name)
+    except DocIntelError as exc:
+        _err(f"error [{exc.code}]: {exc.message}" + (f"\nhint: {exc.hint}" if exc.hint else ""))
+        return 2
+    payload = result.model_dump_json(indent=2)
+    if args.out:
+        Path(args.out).write_text(payload)
+    if args.json:
+        print(payload)
+        return 0
+    d = result.decision
+    pages = ", ".join(f"p{p.number}:{p.route}" for p in result.pages)
+    print(f"{path.name}  [{result.document_type}, {pages}]")
+    verdict = "AUTO-APPROVED" if d.status == "auto_approved" else "NEEDS REVIEW"
+    print(f"  -> {verdict}  (confidence {d.confidence:.2f}, threshold {d.threshold})\n")
+    for name, f in result.fields.items():
+        if not f.found:
+            print(f"  {name:15s} -")
+            continue
+        cite = ",".join(f.citation.line_ids) if f.citation else "?"
+        print(f"  {name:15s} {f.value!s:32s} {f.grounding.value:10s} {f.confidence:.2f}  [{cite}]")
+    if result.line_items:
+        print(f"\n  line items: {len(result.line_items)}")
+        for it in result.line_items[:8]:
+            print(
+                f"    {it.index:>2}. {it.description[:38]:38s} "
+                f"{it.quantity or '':>6} x {it.unit_price or '':>9} = {it.amount}"
+            )
+        if len(result.line_items) > 8:
+            print(f"    ... {len(result.line_items) - 8} more")
+    print("\n  checks:")
+    for c in result.math_checks:
+        print(f"    {c.status.upper():7s} {c.name}: {c.message}")
+    if d.reasons:
+        print("\n  reasons:")
+        for r in d.reasons:
+            print(f"    [{r.severity}] {r.code}: {r.message}")
+    print("\n  attempts:")
+    for a in result.attempts:
+        extra = f" error={a.error}" if a.error else f" {a.status} conf={a.confidence:.2f}"
+        print(f"    {a.tier:6s} {a.provider}/{a.model} {a.latency_s:.1f}s tokens={a.input_tokens}/{a.output_tokens}"
+              f" cost=${a.cost_usd:.5f}{extra}")  # fmt: skip
+    print(f"\n  timings: {result.timings_s}")
+    if args.out:
+        print(f"  full JSON written to {args.out}")
+    return 0
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    import uvicorn
+
+    from docintel.api.app import create_app
+
+    app = create_app(_settings(args.provider))
+    uvicorn.run(app, host=args.host, port=args.port, log_config=None)
+    return 0
+
+
+def cmd_synth(args: argparse.Namespace) -> int:
+    from docintel.synth import generate_dataset
+
+    manifest = generate_dataset(args.out)
+    docs = manifest["documents"]
+    scanned = sum(d["kind"] == "scanned" for d in docs)
+    must = sum(d["must_review"] for d in docs)
+    print(
+        f"wrote {len(docs)} documents to {args.out} "
+        f"({len(docs) - scanned} digital, {scanned} scanned, {must} must-review)"
+    )
+    return 0
+
+
+def cmd_eval(args: argparse.Namespace) -> int:
+    from docintel.evaluation import evaluate, gate, render_markdown
+
+    settings = _settings(args.provider)
+    if not (Path(args.data) / "manifest.json").exists():
+        _err(f"no manifest.json in {args.data}; run `docintel synth --out {args.data}` first")
+        return 2
+    report = evaluate(args.data, settings, ids=args.ids, limit=args.limit, progress=_err)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    stem = f"eval-{settings.llm_provider}-{report['generated_at'].replace(':', '').replace('+0000', 'Z')}"
+    (out / f"{stem}.json").write_text(json.dumps(report, indent=2, default=str))
+    (out / f"{stem}.md").write_text(render_markdown(report))
+    m = report["metrics"]
+    print(json.dumps({k: m[k] for k in m}, indent=2))
+    print(f"report: {out / stem}.md")
+    if args.gate:
+        failures = gate(report, args.min_field_accuracy)
+        if failures:
+            for f in failures:
+                _err(f"GATE FAILED: {f}")
+            return 1
+        _err("gate passed")
+    return 0
+
+
+def cmd_doctor(args: argparse.Namespace) -> int:
+    import platform
+
+    from docintel import PIPELINE_VERSION, __version__
+    from docintel.errors import DocIntelError
+    from docintel.ingest.ocr import ensure_tesseract
+    from docintel.llm import create_provider
+
+    settings = _settings(args.provider)
+    ok = True
+    print(f"docintel {__version__} (pipeline {PIPELINE_VERSION}) on Python {platform.python_version()}")
+    try:
+        import pytesseract
+
+        version = ensure_tesseract(settings)
+        langs = pytesseract.get_languages(config="")
+        has = settings.tesseract_lang in langs
+        print(f"[{'ok' if has else '!!'}] tesseract {version}; languages {langs}")
+        if "osd" not in langs:
+            print("[!!] osd.traineddata missing: orientation falls back to the slower OCR vote")
+        ok &= has
+    except DocIntelError as exc:
+        ok = False
+        print(f"[!!] {exc.message} {exc.hint or ''}")
+    health = create_provider(settings).health()
+    print(f"[{'ok' if health.get('ok') else '!!'}] llm provider: {json.dumps(health)}")
+    ok &= bool(health.get("ok"))
+    data_dir = settings.data_dir
+    try:
+        data_dir.mkdir(parents=True, exist_ok=True)
+        probe = data_dir / ".write-test"
+        probe.write_text("ok")
+        probe.unlink()
+        print(f"[ok] data dir writable: {data_dir.resolve()}")
+    except OSError as exc:
+        ok = False
+        print(f"[!!] data dir {data_dir}: {exc}")
+    print("ready" if ok else "NOT ready")
+    return 0 if ok else 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="docintel", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument("--provider", choices=["ollama", "anthropic", "rules"], help="override DOCINTEL_LLM_PROVIDER")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("extract", help="extract one document and print the result")
+    p.add_argument("file")
+    p.add_argument("--json", action="store_true", help="print the full JSON result")
+    p.add_argument("--out", help="also write the JSON result to this file")
+    p.set_defaults(func=cmd_extract)
+
+    p = sub.add_parser("serve", help="run the HTTP API")
+    p.add_argument("--host", default=os.environ.get("DOCINTEL_HOST", "127.0.0.1"))
+    p.add_argument("--port", type=int, default=int(os.environ.get("DOCINTEL_PORT", "8000")))
+    p.set_defaults(func=cmd_serve)
+
+    p = sub.add_parser("synth", help="generate the synthetic messy test set")
+    p.add_argument("--out", default="data/synthetic")
+    p.set_defaults(func=cmd_synth)
+
+    p = sub.add_parser("eval", help="run the automated evaluation")
+    p.add_argument("--data", default="data/synthetic")
+    p.add_argument("--out", default="reports")
+    p.add_argument("--ids", nargs="*", help="only these document ids")
+    p.add_argument("--limit", type=int)
+    p.add_argument("--gate", action="store_true", help="exit 1 unless the safety gates pass")
+    p.add_argument("--min-field-accuracy", type=float, default=0.0)
+    p.set_defaults(func=cmd_eval)
+
+    p = sub.add_parser("doctor", help="check Tesseract, the LLM provider and the data dir")
+    p.set_defaults(func=cmd_doctor)
+
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
