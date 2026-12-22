@@ -119,7 +119,9 @@ def test_eval_run_list_get_compare(client: TestClient) -> None:
     assert client.get("/eval/reports/nope").status_code == 404
 
 
-@pytest.mark.parametrize("key", ["llm.base_url", "app.db_path", "rag.embedding.model", "rag.nope", "rag"])
+@pytest.mark.parametrize(
+    "key", ["rag.store.url", "llm.base_url", "app.db_path", "rag.embedding.model", "rag.nope", "rag"]
+)
 def test_dangerous_or_unknown_overrides_are_rejected(client: TestClient, key: str) -> None:
     assert client.post("/eval/run", json={"overrides": {key: "x"}}).status_code == 422
 

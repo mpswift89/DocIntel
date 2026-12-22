@@ -10,6 +10,7 @@ node_modules/
 frontend/dist/
 *.tsbuildinfo
 data/index/
+data/index_pro/
 data/courier.db*
 data/finetuning/
 outputs/

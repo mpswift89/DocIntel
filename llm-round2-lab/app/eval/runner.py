@@ -19,7 +19,7 @@ import sys
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -37,7 +37,7 @@ from app.eval.metrics import (
 from app.llm.provider import LLMError, Provider, make_provider
 from app.observability import configure_logging
 from app.pipeline import ChatRequest, run
-from app.rag.search import search
+from app.rag.agentic import agentic_search
 from app.schemas import Route
 from app.tools.courier_tools import CourierTools
 from app.tools.seed_db import ensure_seeded
@@ -55,6 +55,7 @@ class GoldCase(BaseModel):
     expected_status_of: str | None = None  # read the expected status from the database when the eval runs
     expected_balance_of: str | None = None
     forbidden: list[str] = []
+    split: Literal["dev", "test"] = "test"  # tune on dev, report on test
     note: str = ""
 
 
@@ -167,7 +168,7 @@ def run_case(case: GoldCase, settings: Settings, provider: Provider, tools: Cour
     )  # fmt: skip
     if case.gold_doc_ids:
         # Retrieval is scored on its own, even if the router sent this case elsewhere: one stage, one metric.
-        hits = search(case.query, settings).selected
+        hits = agentic_search(case.query, settings, provider).found.selected
         docs, k = [hit.chunk.doc_id for hit in hits], settings.rag.retriever.top_k
         relevant = set(case.gold_doc_ids)
         out.retrieved = [hit.chunk.chunk_id for hit in hits]

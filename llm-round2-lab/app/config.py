@@ -32,6 +32,7 @@ class AppCfg(Section):
     as_of_date: date
     log_level: str = "INFO"
     docs_dir: str
+    extra_docs_dirs: list[str] = []
     index_dir: str
     db_path: str
     reports_dir: str
@@ -126,14 +127,28 @@ class RerankerCfg(Section):
     min_score: float = Field(ge=0, le=1)
 
 
+class StoreCfg(Section):
+    kind: Literal["files", "qdrant"]
+    url: str = ""
+    collection: str = Field(pattern=r"^[A-Za-z0-9_-]+$")
+
+
+class RewriteCfg(Section):
+    enabled: bool
+    min_strength: float = Field(ge=0, le=1)
+    max_rewrites: int = Field(ge=0, le=3)
+
+
 class RagCfg(Section):
     chunker: ChunkerName
     chunk_size: int = Field(ge=5, le=5000)
     chunk_overlap: int = Field(ge=0)
     embedding: EmbeddingCfg
+    store: StoreCfg
     bm25: Bm25Cfg
     retriever: RetrieverCfg
     reranker: RerankerCfg
+    rewrite: RewriteCfg
 
     @model_validator(mode="after")
     def _overlap_smaller_than_chunk(self) -> RagCfg:
@@ -183,6 +198,7 @@ ENV_OVERRIDES = {
     "LLM_BASE_URL": "llm.base_url",
     "LLM_CONTEXT_WINDOW": "llm.context_window",
     "EMBEDDING_BACKEND": "rag.embedding.backend",
+    "QDRANT_URL": "rag.store.url",
     "LOG_LEVEL": "app.log_level",
 }
 

@@ -12,12 +12,15 @@ from __future__ import annotations
 import json
 import shutil
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
 from app.rag.bm25 import BM25
 from app.rag.chunkers import Chunk
+
+if TYPE_CHECKING:
+    from app.rag.qdrant_store import QdrantStore
 
 
 class Index:
@@ -30,6 +33,7 @@ class Index:
         self.vectors = vectors
         self.bm25 = bm25
         self.meta = meta
+        self.qdrant: QdrantStore | None = None  # set by ingest.get_index when rag.store.kind is qdrant
 
     def cosine(self, query_vector: np.ndarray) -> np.ndarray:
         # Both sides are unit length, so the dot product is the cosine similarity.

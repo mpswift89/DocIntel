@@ -90,9 +90,14 @@ def retrieve(
 
     vector_scores: dict[int, float] = {}
     if cfg.mode != "bm25_only":
-        similarities = index.cosine(embedder.embed([query])[0])
-        # Embedding models can return slightly negative cosines for unrelated text; those are never candidates.
-        vector_scores = {i: min(1.0, float(similarities[i])) for i in allowed if similarities[i] > 0}
+        vector = embedder.embed([query])[0]
+        if index.qdrant:
+            # The database filters and ranks. A chunk that only BM25 found has no cosine here: Qdrant did not return it.
+            vector_scores = index.qdrant.search(vector, fetch_k, as_of, cfg.only_current, doc_types)
+        else:
+            similarities = index.cosine(vector)
+            # Embedding models can return slightly negative cosines for unrelated text; those are never candidates.
+            vector_scores = {i: min(1.0, float(similarities[i])) for i in allowed if similarities[i] > 0}
     bm25_scores: dict[int, float] = {}
     if cfg.mode != "vector_only":
         bm25_scores = {i: score for i, score in index.bm25.scores(query).items() if i in allowed_set}

@@ -58,6 +58,8 @@ def generate(request: LLMRequest, cfg: MockCfg) -> tuple[str, str]:
         text = _route(system, request.messages[-1].content)
     elif "TASK: judge" in system:
         text = _judge(request.messages[-1].content)
+    elif "TASK: rewrite" in system:
+        text = _rewrite(request.messages[-1].content)
     else:
         text = _answer(request, system, cfg, rng)
     for stop in request.params.stop:
@@ -257,6 +259,20 @@ def _route(system: str, query: str) -> str:
             best_route, best = route, similarity
     confidence = round(min(0.95, 0.35 + 1.5 * best), 2) if best else 0.6
     return json.dumps({"route": best_route, "confidence": confidence})
+
+
+# Customer word -> policy word. Enough to exercise the rewrite loop; a real model needs no such list.
+POLICY_WORDS = {
+    "smashed": "damaged", "broken": "damaged", "box": "parcel", "stuff": "parcel", "complain": "file a claim",
+    "caja": "parcel", "paquete": "parcel", "rota": "damaged", "perdido": "lost", "plazo": "deadline",
+    "reclamar": "claim", "aduana": "customs", "cuesta": "cost", "recargo": "late fee",
+}  # fmt: skip
+
+
+def _rewrite(prompt: str) -> str:
+    question = QUESTION_RE.search(prompt)
+    words = re.findall(r"[\w-]+", question[1] if question else prompt)
+    return json.dumps({"query": " ".join(POLICY_WORDS.get(word.lower(), word) for word in words)})
 
 
 def _judge(prompt: str) -> str:

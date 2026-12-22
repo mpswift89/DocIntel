@@ -8,7 +8,7 @@ from pathlib import Path
 os.environ.update(
     {"LLM_PROVIDER": "mock", "LLM_MODEL": "mock-courier-1", "EMBEDDING_BACKEND": "hash", "LOG_LEVEL": "ERROR"}
 )
-for name in ("LAB_CONFIG", "LLM_BASE_URL", "LLM_CONTEXT_WINDOW"):
+for name in ("LAB_CONFIG", "LLM_BASE_URL", "LLM_CONTEXT_WINDOW", "QDRANT_URL"):
     os.environ[name] = ""
 
 import pytest  # noqa: E402

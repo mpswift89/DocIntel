@@ -5,11 +5,11 @@ audience: User
 language: English
 order: 41
 ---
-For accounts payable, accounting and operations. DocIntel reads invoices and receipts, as PDF or scans, and gives you the data with proof of where it found each value.
+For accounts payable, accounting and operations. DocIntel reads invoices and receipts, as PDF, scans or phone photos, and gives you the data with proof of where it found each value.
 
 ## What happens to each document
 
-1. It reads the page, even when the scan is crooked or sideways.
+1. It reads the page, even when the scan is crooked or sideways, or the ticket was photographed on a desk.
 2. It extracts supplier, number, dates, amounts and items.
 3. It looks for every value on the paper. A value that is not printed there is not accepted.
 4. It checks the arithmetic: items, subtotal, tax and total.

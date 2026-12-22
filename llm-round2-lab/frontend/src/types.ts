@@ -147,7 +147,7 @@ export interface RagDebugResponse {
   reranker: { kind: string; note: string };
   retrieve_ms: number;
   rerank_ms: number;
-  index: { chunks: number; embedder: string };
+  index: { chunks: number; embedder: string; store: string };
 }
 
 export interface PromptTemplate {

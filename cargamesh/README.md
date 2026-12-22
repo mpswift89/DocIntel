@@ -19,8 +19,8 @@ Besides the agents, CargaMesh includes a full **courier CRM** that staff use fro
 - packages, with tracking, supplier, purchase date, real and volumetric weight, and declared, invoice and customs
   values;
 - Miami intake and labels, manifests and flights, DGA customs and branches, delivery, and a public tracking page;
-- **DGII electronic invoicing**: e-CF E31/E32/E34, XMLDSig signing, reception or RFCE, status polling, printed
-  copy with QR, and contingency. A built-in DGII simulator is used until certification.
+- **DGII electronic invoicing**: e-CF E31/E32/E34, XMLDSig signing, reception or RFCE, status polling, an 80 mm
+  printed ticket with QR, and contingency. A built-in DGII simulator is used until certification.
 - payments, expenses, and **606/607/608** TXT exports plus an IT-1 worksheet.
 
 The agents write to the same database, so "Procesar con CargaMesh" at Miami intake hands a package to the AI
@@ -51,7 +51,7 @@ Watch the live feed, open runs to see their trajectory, and clear the **Approval
 
 | Command | What it does |
 |---|---|
-| `make test` | 159 tests, hermetic: in-process CRM, DGII simulator, real MCP protocol, no ports, no LLM. About 25 s. |
+| `make test` | 167 tests, hermetic: in-process CRM, DGII simulator, real MCP protocol, no ports, no LLM. About 25 s. |
 | `make macos-test` / `make macos-live-test` | CRMKit unit tests / CRMKit against a throwaway CRM server |
 | `make evals` | 50-case golden set through the full pipeline; fails below 95%; writes `evals/reports/latest.{json,md}` |
 | `make bench` | Same cases, `local-rules` vs `local-ollama` side by side (needs Ollama) |

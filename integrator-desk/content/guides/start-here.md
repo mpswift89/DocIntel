@@ -5,7 +5,7 @@ audience: Everyone
 language: English
 order: 10
 ---
-This app is your workbench for running an AI integration business. It has three things in one place: your customers and their requests, the guides for the three platforms, and 31 solved cases with the exact code changes.
+This app is your workbench for running an AI integration business. It has three things in one place: your customers and their requests, the guides for the three platforms, and 37 solved cases with the exact code changes.
 
 ## The three platforms
 
@@ -25,8 +25,10 @@ This app is your workbench for running an AI integration business. It has three 
 
 - **Week 1:** the CargaMesh guides, then CM-02, CM-05, CM-06, CM-13 and CM-14.
 - **Week 2:** the DocIntel guides, then DI-10, DI-04, DI-05 and DI-01.
-- **Week 3:** the Lab guides, then LB-01, LB-03 and LB-05. Do two labs from `EXPERIMENTS.md`.
+- **Week 3:** the Lab guides, then LB-06, LB-01, LB-03 and LB-07. Do two labs from `EXPERIMENTS.md`.
 - **Week 4:** one harder case each day: CM-08, CM-10, DI-06, DI-09, DI-12.
+
+To become an AI engineer and not only use one, follow [the course](guide:lab-ai-engineer): twelve modules of about an hour, with the solved cases LB-06 to LB-11 as practice.
 
 One hour a day is enough. Solve, then compare. Reading a solution feels like learning, and it is not.
 

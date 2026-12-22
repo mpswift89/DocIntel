@@ -27,6 +27,7 @@ from app.observability import log
 from app.rag.bm25 import BM25
 from app.rag.chunkers import Document, chunk_document
 from app.rag.embeddings import make_embedder
+from app.rag.qdrant_store import open_store, publish
 from app.rag.store import Index
 from app.tools.courier_tools import CourierTools, snapshot_as_text
 from app.tools.seed_db import ensure_seeded
@@ -65,11 +66,19 @@ def parse_document(path: Path) -> Document:
         ) from exc
 
 
+def document_paths(settings: Settings) -> list[Path]:
+    folders = [settings.app.docs_dir, *settings.app.extra_docs_dirs]
+    return [path for folder in folders for path in sorted(settings.path(folder).glob("*.md"))]
+
+
 def load_documents(settings: Settings) -> list[Document]:
-    folder = settings.path(settings.app.docs_dir)
-    documents = [parse_document(path) for path in sorted(folder.glob("*.md"))]
+    documents = [parse_document(path) for path in document_paths(settings)]
     if not documents:
-        raise FileNotFoundError(f"no Markdown documents in {folder}")
+        raise FileNotFoundError(f"no Markdown documents in {settings.path(settings.app.docs_dir)}")
+    ids = Counter(document.doc_id for document in documents)
+    repeated = sorted(doc_id for doc_id, count in ids.items() if count > 1)
+    if repeated:
+        raise ValueError(f"two documents share one doc_id, so their citations would be ambiguous: {repeated}")
     if INDEX_LIVE_SNAPSHOT:
         db_path = settings.path(settings.app.db_path)
         ensure_seeded(db_path)
@@ -100,7 +109,7 @@ def fingerprint(settings: Settings) -> str:
         )
     ]
     files = [settings.path(name) for name in CODE_FILES]
-    files += sorted(settings.path(settings.app.docs_dir).glob("*.md"))
+    files += document_paths(settings)
     parts += [path.name + path.read_text(encoding="utf-8") for path in files]
     return hashlib.sha256("\x00".join(parts).encode()).hexdigest()[:16]
 
@@ -143,16 +152,22 @@ def get_index(settings: Settings) -> Index:
 
     This never serves a stale index, which is what lets the RAG debugger try any chunk size without writing files.
     """
-    key = fingerprint(settings)
+    print_id, store = fingerprint(settings), settings.rag.store
+    key = f"{print_id} {store.model_dump_json()}"
     with _CACHE_LOCK:
         if key not in _CACHE:
             if index_state(settings) == "fresh":
                 index = Index.load(settings.path(settings.app.index_dir))
             else:
                 log.warning(
-                    "index_not_on_disk", hint="building in memory; `make ingest` persists it", fingerprint=key
+                    "index_not_on_disk",
+                    hint="building in memory; `make ingest` persists it",
+                    fingerprint=print_id,
                 )
-                index = build_index(load_documents(settings), settings.rag, key)
+                index = build_index(load_documents(settings), settings.rag, print_id)
+            index.meta["store"] = store.kind
+            if store.kind == "qdrant":
+                index.qdrant = open_store(index.chunks, index.vectors, store, print_id)
             if len(_CACHE) >= _CACHE_LIMIT:
                 _CACHE.pop(next(iter(_CACHE)))  # oldest entry
             _CACHE[key] = index
@@ -171,6 +186,10 @@ def main() -> None:
     index = build_index(load_documents(settings), settings.rag, fingerprint(settings))
     folder = settings.path(settings.app.index_dir)
     index.save(folder)
+    store = settings.rag.store
+    if store.kind == "qdrant" and store.url:
+        live = publish(index.chunks, index.vectors, store, index.meta["fingerprint"])
+        print(f"Published to {store.url}: {store.collection} -> {live.collection}")
     sizes = [chunk.words for chunk in index.chunks]
     print(f"Indexed {index.meta['documents']} documents into {len(index.chunks)} chunks -> {folder}")
     print(

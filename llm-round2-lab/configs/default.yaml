@@ -6,6 +6,7 @@ app:
   as_of_date: "2026-12-21"     # "today" for overdue invoices and policy versions; fixed so evals are reproducible
   log_level: INFO
   docs_dir: data/docs
+  extra_docs_dirs: []          # more folders of documents; configs/pro.yaml adds data/docs_pro
   index_dir: data/index
   db_path: data/courier.db
   reports_dir: eval_reports
@@ -70,6 +71,10 @@ rag:
     backend: hash              # hash (offline) | sentence_transformers (needs `make setup-semantic`) | auto
     dim: 512
     model: sentence-transformers/all-MiniLM-L6-v2
+  store:
+    kind: files                # files (NumPy, exact) | qdrant (needs `make setup-rag`)
+    url: ""                    # blank = Qdrant inside this process; or http://localhost:6333 (QDRANT_URL)
+    collection: palmera-policies
   bm25: {k1: 1.5, b: 0.75}
   retriever:
     mode: hybrid_rrf           # vector_only | bm25_only | hybrid_rrf
@@ -84,6 +89,10 @@ rag:
     kind: lexical              # lexical | cross_encoder
     model: cross-encoder/ms-marco-MiniLM-L-6-v2
     min_score: 0.0
+  rewrite:                     # agentic step: when the best chunk is weak, rewrite the question and search again
+    enabled: false
+    min_strength: 0.5          # reranker score below which a search counts as weak; calibrate it per reranker
+    max_rewrites: 1
 
 eval:
   dataset: app/eval/datasets/gold_qa.jsonl

@@ -17,8 +17,9 @@ import hashlib
 import importlib.util
 import math
 from collections import Counter
+from collections.abc import Callable
 from functools import lru_cache
-from typing import Protocol
+from typing import Any, Protocol
 
 import numpy as np
 
@@ -100,11 +101,19 @@ class SentenceTransformerEmbedder:
         from sentence_transformers import SentenceTransformer
 
         self.name = model_name
-        self._model = SentenceTransformer(model_name)
+        self._model = load_model(SentenceTransformer, model_name)
 
     def embed(self, texts: list[str]) -> np.ndarray:
         vectors = self._model.encode(texts, convert_to_numpy=True, show_progress_bar=False)
         return _unit(np.asarray(vectors, dtype=np.float32))
+
+
+def load_model(kind: Callable[..., Any], name: str) -> Any:
+    """From the local cache when possible, so that a start needs no internet; the first use downloads the model."""
+    try:
+        return kind(name, local_files_only=True)
+    except OSError:
+        return kind(name)
 
 
 def make_embedder(cfg: EmbeddingCfg) -> Embedder:

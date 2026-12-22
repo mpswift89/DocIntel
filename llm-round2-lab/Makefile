@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 .PHONY: help setup setup-semantic setup-train dev api ui seed ingest ask test lint typecheck ui-build check \
-        eval eval-modified compare ab lab-check lab-docs finetune-data finetune-dryrun finetune-smoke finetune-compare docker
+        eval eval-modified compare ab setup-rag dev-pro ingest-pro ask-pro eval-pro bench ragas lab-check lab-docs finetune-data finetune-dryrun finetune-smoke finetune-compare docker
 
 LABEL ?= run
 A ?= previous
@@ -18,6 +18,9 @@ setup:           ## install Python and frontend dependencies
 
 setup-semantic:  ## add real embeddings and the cross-encoder (downloads torch)
 	uv sync --inexact --extra semantic
+
+setup-rag:       ## everything for configs/pro.yaml: Qdrant client, real embeddings, reranker, RAGAS
+	uv sync --inexact --extra rag
 
 setup-train:     ## add transformers, peft and trl for real LoRA training
 	uv sync --inexact --extra train
@@ -45,6 +48,25 @@ ingest:          ## rebuild data/index from data/docs
 
 ask:             ## ask one question: make ask Q="Where is AWB-9941-SDQ?"
 	@uv run --no-sync python -m app.pipeline "$(Q)"
+
+# --- the complete RAG stack: Qdrant, real embeddings, neural reranker, rewrite step (needs setup-rag) ---
+%-pro: export LAB_CONFIG = configs/pro.yaml
+bench ragas: export LAB_CONFIG = configs/pro.yaml
+
+dev-pro: dev     ## `make dev` with configs/pro.yaml
+
+ingest-pro: ingest ## rebuild data/index_pro, and publish it when QDRANT_URL is set
+
+ask-pro: ask     ## make ask-pro Q="Mi caja llegó rota"
+
+eval-pro: eval   ## the 127 questions of gold_pro.jsonl through the complete pipeline
+
+SPLIT ?= test
+bench:           ## keyword vs vector vs hybrid vs reranker vs rewrite -> BENCHMARKS.md (SPLIT=dev only prints)
+	uv run --no-sync python -m app.eval.retrieval_bench --split $(SPLIT) $(if $(filter test,$(SPLIT)),--write,--misses)
+
+ragas:           ## RAGAS with the model of your .env as the judge -> BENCHMARKS.md
+	uv run --no-sync python -m app.eval.ragas_eval --write
 
 # --- check ---
 test:            ## offline tests

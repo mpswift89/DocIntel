@@ -1,0 +1,22 @@
+# The complete RAG stack: Qdrant, real embeddings, a neural reranker, the large document set and the rewrite step.
+# Needs `make setup-rag`. Use it with LAB_CONFIG=configs/pro.yaml, or with the *-pro targets of the Makefile.
+extends: default.yaml
+
+app:
+  extra_docs_dirs: [data/docs_pro]
+  index_dir: data/index_pro
+
+rag:
+  embedding:
+    backend: sentence_transformers
+  store:
+    kind: qdrant
+  retriever:
+    fetch_k: 20                # per retriever; the reranker then reads up to 20 fused candidates
+  reranker:
+    kind: cross_encoder
+  rewrite:
+    enabled: true
+
+eval:
+  dataset: app/eval/datasets/gold_pro.jsonl

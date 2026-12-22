@@ -204,8 +204,12 @@ function note(stage: Stage): string {
       return `${String(d.route)} at ${num(d.confidence as number, 2)}, decided by ${String(d.decided_by)}`;
     case "sql_tool":
       return `${String(d.tool)}: ${d.ok ? "1 row" : String(d.error)}`;
+    case "rewrite": {
+      const steps = d.steps as RewriteStep[];
+      return steps.length === 1 ? "first search was good enough" : `weak search (${num(steps[0]!.strength, 2)}), asked again as “${steps.at(-1)!.query}”`;
+    }
     case "retrieve":
-      return `${String(d.mode)}: ${String(d.candidates)} candidates from ${String(d.eligible)} chunks`;
+      return `${String(d.store)}, ${String(d.mode)}: ${String(d.candidates)} candidates from ${String(d.eligible)} chunks`;
     case "rerank":
       return `${String(d.kind)}: kept ${(d.selected as unknown[]).length}`;
     case "source_guard":
@@ -225,11 +229,47 @@ function note(stage: Stage): string {
   }
 }
 
+interface RewriteStep {
+  query: string;
+  strength: number;
+  top: string[];
+  leads: boolean;
+}
+
+function RewriteView({ steps, reason }: { steps: RewriteStep[]; reason: string }) {
+  return (
+    <>
+      <table>
+        <thead>
+          <tr>
+            <th>Search</th>
+            <th className="n">Strength</th>
+            <th>Best sections</th>
+          </tr>
+        </thead>
+        <tbody>
+          {steps.map((step) => (
+            <tr key={step.query}>
+              <td>
+                {step.query} {step.leads && steps.length > 1 && <Tag>leads</Tag>}
+              </td>
+              <td className="n">{num(step.strength, 3)}</td>
+              <td>{step.top.join("; ") || "nothing"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>Stopped because: {reason.replaceAll("_", " ")}. When there are two searches, their best chunks take turns.</p>
+    </>
+  );
+}
+
 function StageDetail({ stage }: { stage: Stage }) {
   if (stage.name === "prompt") return <PromptView prompt={stage.detail as unknown as PromptDetail} />;
   if (stage.name === "llm") return <LlmView llm={stage.detail as unknown as LlmDetail} />;
   if (stage.name === "grounding") return <GroundingView report={stage.detail as unknown as Grounding} />;
   if (stage.name === "rerank") return <ChunkList chunks={stage.detail.selected as SelectedChunk[]} note={String(stage.detail.note ?? "")} />;
+  if (stage.name === "rewrite") return <RewriteView steps={stage.detail.steps as RewriteStep[]} reason={String(stage.detail.stop_reason)} />;
   if (stage.name === "sql_tool") {
     const { sql, params, row, text } = stage.detail;
     return (

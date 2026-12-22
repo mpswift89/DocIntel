@@ -17,7 +17,9 @@ El asistente responde a los clientes de un courier: dónde está su paquete, cu�
 | "Where is my package?" | Pide el código que falta |
 | "Write me a poem" | Se niega con cortesía |
 
-Por ahora los ejemplos están en inglés. El caso [LB-02](case:LB-02) le enseña a entender español.
+Hay dos versiones. La básica funciona sin internet y entiende inglés; el caso [LB-02](case:LB-02) le enseña a reconocer preguntas en español. La **completa** (`make dev-pro`) usa modelos reales, conoce 46 documentos y ya entiende español: pruebe "¿Cuándo vencen mis puntos?".
+
+En la completa verá un paso llamado **rewrite**. Si la primera búsqueda no convence, el asistente escribe la pregunta con otras palabras y busca otra vez, una sola vez.
 
 ## La pantalla
 
