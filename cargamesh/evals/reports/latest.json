@@ -1,0 +1,5082 @@
+{
+ "report_id": "252a12d11e",
+ "created_at": "2026-12-22T10:33:40.277644+00:00",
+ "profile": "local-rules",
+ "transport": "inprocess",
+ "rules_version": "dr-courier-synthetic-2026.12",
+ "summary": {
+  "cases": 50,
+  "passed": 50,
+  "pass_rate": 1.0,
+  "hitl_precision": 1.0,
+  "hitl_recall": 1.0,
+  "hitl_f1": 1.0,
+  "straight_through_rate": 0.56,
+  "latency_p50_ms": 28.1,
+  "latency_p95_ms": 38.6,
+  "wall_clock_s": 2.37,
+  "llm_calls": 148,
+  "llm_fallback_rate": 0.0068,
+  "llm_cost_usd": 0.0,
+  "tool_calls": 484
+ },
+ "checks": {
+  "billable_lb": {
+   "passed": 18,
+   "total": 18,
+   "accuracy": 1.0
+  },
+  "billing_total_usd": {
+   "passed": 18,
+   "total": 18,
+   "accuracy": 1.0
+  },
+  "carrier": {
+   "passed": 50,
+   "total": 50,
+   "accuracy": 1.0
+  },
+  "categories": {
+   "passed": 36,
+   "total": 36,
+   "accuracy": 1.0
+  },
+  "crm.ready_for_dispatch": {
+   "passed": 39,
+   "total": 39,
+   "accuracy": 1.0
+  },
+  "customs_value_usd": {
+   "passed": 27,
+   "total": 27,
+   "accuracy": 1.0
+  },
+  "de_minimis": {
+   "passed": 19,
+   "total": 19,
+   "accuracy": 1.0
+  },
+  "duties_usd": {
+   "passed": 18,
+   "total": 18,
+   "accuracy": 1.0
+  },
+  "hold_reason": {
+   "passed": 10,
+   "total": 10,
+   "accuracy": 1.0
+  },
+  "outcome": {
+   "passed": 50,
+   "total": 50,
+   "accuracy": 1.0
+  },
+  "review_reasons": {
+   "passed": 42,
+   "total": 42,
+   "accuracy": 1.0
+  },
+  "status": {
+   "passed": 63,
+   "total": 63,
+   "accuracy": 1.0
+  }
+ },
+ "by_tag": {
+  "billing": {
+   "passed": 3,
+   "total": 3,
+   "pass_rate": 1.0
+  },
+  "books": {
+   "passed": 1,
+   "total": 1,
+   "pass_rate": 1.0
+  },
+  "boundary": {
+   "passed": 2,
+   "total": 2,
+   "pass_rate": 1.0
+  },
+  "carrier": {
+   "passed": 3,
+   "total": 3,
+   "pass_rate": 1.0
+  },
+  "classification": {
+   "passed": 1,
+   "total": 1,
+   "pass_rate": 1.0
+  },
+  "clean": {
+   "passed": 2,
+   "total": 2,
+   "pass_rate": 1.0
+  },
+  "commercial": {
+   "passed": 2,
+   "total": 2,
+   "pass_rate": 1.0
+  },
+  "de_minimis": {
+   "passed": 3,
+   "total": 3,
+   "pass_rate": 1.0
+  },
+  "declared_only": {
+   "passed": 1,
+   "total": 1,
+   "pass_rate": 1.0
+  },
+  "discount": {
+   "passed": 2,
+   "total": 2,
+   "pass_rate": 1.0
+  },
+  "duplicate": {
+   "passed": 1,
+   "total": 1,
+   "pass_rate": 1.0
+  },
+  "duties": {
+   "passed": 7,
+   "total": 7,
+   "pass_rate": 1.0
+  },
+  "fx": {
+   "passed": 2,
+   "total": 2,
+   "pass_rate": 1.0
+  },
+  "high_value": {
+   "passed": 2,
+   "total": 2,
+   "pass_rate": 1.0
+  },
+  "hitl": {
+   "passed": 13,
+   "total": 13,
+   "pass_rate": 1.0
+  },
+  "hold": {
+   "passed": 9,
+   "total": 9,
+   "pass_rate": 1.0
+  },
+  "insurance": {
+   "passed": 1,
+   "total": 1,
+   "pass_rate": 1.0
+  },
+  "isc": {
+   "passed": 1,
+   "total": 1,
+   "pass_rate": 1.0
+  },
+  "itbis_exempt": {
+   "passed": 1,
+   "total": 1,
+   "pass_rate": 1.0
+  },
+  "label": {
+   "passed": 4,
+   "total": 4,
+   "pass_rate": 1.0
+  },
+  "messy": {
+   "passed": 7,
+   "total": 7,
+   "pass_rate": 1.0
+  },
+  "multi_line": {
+   "passed": 2,
+   "total": 2,
+   "pass_rate": 1.0
+  },
+  "negative_control": {
+   "passed": 2,
+   "total": 2,
+   "pass_rate": 1.0
+  },
+  "no_invoice": {
+   "passed": 2,
+   "total": 2,
+   "pass_rate": 1.0
+  },
+  "ocr": {
+   "passed": 2,
+   "total": 2,
+   "pass_rate": 1.0
+  },
+  "override": {
+   "passed": 1,
+   "total": 1,
+   "pass_rate": 1.0
+  },
+  "prealert": {
+   "passed": 1,
+   "total": 1,
+   "pass_rate": 1.0
+  },
+  "prohibited": {
+   "passed": 2,
+   "total": 2,
+   "pass_rate": 1.0
+  },
+  "qty": {
+   "passed": 1,
+   "total": 1,
+   "pass_rate": 1.0
+  },
+  "reject": {
+   "passed": 1,
+   "total": 1,
+   "pass_rate": 1.0
+  },
+  "restricted": {
+   "passed": 5,
+   "total": 5,
+   "pass_rate": 1.0
+  },
+  "scan": {
+   "passed": 1,
+   "total": 1,
+   "pass_rate": 1.0
+  },
+  "split": {
+   "passed": 3,
+   "total": 3,
+   "pass_rate": 1.0
+  },
+  "tenant": {
+   "passed": 2,
+   "total": 2,
+   "pass_rate": 1.0
+  },
+  "valuation": {
+   "passed": 4,
+   "total": 4,
+   "pass_rate": 1.0
+  },
+  "volumetric": {
+   "passed": 1,
+   "total": 1,
+   "pass_rate": 1.0
+  }
+ },
+ "cases": [
+  {
+   "id": "GC01",
+   "title": "Clean Amazon-style apparel under de minimis",
+   "tags": [
+    "clean",
+    "de_minimis"
+   ],
+   "run_id": "run_bad7b40b7ddd4959",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 140.0,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "apparel"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 45.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "apparel"
+     ],
+     "actual": [
+      "apparel"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 2.0,
+     "actual": 2.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 45.0,
+     "actual": 45.0,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 0.0,
+     "actual": 0.0,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 7.5,
+     "actual": 7.5,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC02",
+   "title": "Two-category table invoice",
+   "tags": [
+    "clean",
+    "multi_line"
+   ],
+   "run_id": "run_c6d4576466834f37",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 33.2,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 12,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "electronics",
+     "toys"
+    ],
+    "carrier": "ups",
+    "customs_value_usd": 119.99,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 9.63,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "electronics",
+      "toys"
+     ],
+     "actual": [
+      "electronics",
+      "toys"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "ups",
+     "actual": "ups",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 2.0,
+     "actual": 2.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 119.99,
+     "actual": 119.99,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 0.0,
+     "actual": 0.0,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 9.63,
+     "actual": 9.63,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC03",
+   "title": "USPS tracking + books",
+   "tags": [
+    "carrier",
+    "books"
+   ],
+   "run_id": "run_971f076a3b484e49",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 31.4,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "books"
+    ],
+    "carrier": "usps",
+    "customs_value_usd": 37.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "books"
+     ],
+     "actual": [
+      "books"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "usps",
+     "actual": "usps",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 2.0,
+     "actual": 2.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 37.0,
+     "actual": 37.0,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 0.0,
+     "actual": 0.0,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 7.5,
+     "actual": 7.5,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC04",
+   "title": "FedEx + discount reduces customs value",
+   "tags": [
+    "carrier",
+    "discount"
+   ],
+   "run_id": "run_59d5e93520f141c3",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 30.6,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 12,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "cosmetics"
+    ],
+    "carrier": "fedex",
+    "customs_value_usd": 70.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "cosmetics"
+     ],
+     "actual": [
+      "cosmetics"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "fedex",
+     "actual": "fedex",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 2.0,
+     "actual": 2.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 70.0,
+     "actual": 70.0,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 0.0,
+     "actual": 0.0,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 7.5,
+     "actual": 7.5,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC05",
+   "title": "DHL 10-digit tracking footwear",
+   "tags": [
+    "carrier"
+   ],
+   "run_id": "run_31ba148920414626",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 33.4,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "footwear"
+    ],
+    "carrier": "dhl",
+    "customs_value_usd": 89.99,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 10.37,
+    "billable_lb": 3.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "footwear"
+     ],
+     "actual": [
+      "footwear"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "dhl",
+     "actual": "dhl",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 3.0,
+     "actual": 3.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 89.99,
+     "actual": 89.99,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 0.0,
+     "actual": 0.0,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 10.37,
+     "actual": 10.37,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC06",
+   "title": "Messy label 'ATTN ra9xxxx'",
+   "tags": [
+    "label"
+   ],
+   "run_id": "run_3a51829e781c4d55",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 6,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 32.4,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "sporting_goods"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 25.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "sporting_goods"
+     ],
+     "actual": [
+      "sporting_goods"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC07",
+   "title": "Label 'SUITE RA-9xxxx'",
+   "tags": [
+    "label"
+   ],
+   "run_id": "run_d9e1636b060f40f4",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 6,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 32.3,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "home_kitchen"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 35.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "home_kitchen"
+     ],
+     "actual": [
+      "home_kitchen"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC08",
+   "title": "Exactly US$200.00 is still de minimis",
+   "tags": [
+    "de_minimis",
+    "boundary"
+   ],
+   "run_id": "run_2217c5de643442f9",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 30.4,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "apparel"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 200.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 11.04,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "apparel"
+     ],
+     "actual": [
+      "apparel"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 2.0,
+     "actual": 2.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 200.0,
+     "actual": 200.0,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 0.0,
+     "actual": 0.0,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 11.04,
+     "actual": 11.04,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC09",
+   "title": "US$200.01 is dutiable (whole value taxed)",
+   "tags": [
+    "de_minimis",
+    "boundary",
+    "duties"
+   ],
+   "run_id": "run_206483228450415c",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 27.8,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 10,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "apparel"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 200.01,
+    "de_minimis": false,
+    "duties_usd": 85.07,
+    "billing_total_usd": 96.11,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "apparel"
+     ],
+     "actual": [
+      "apparel"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 2.0,
+     "actual": 2.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 200.01,
+     "actual": 200.01,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 85.07,
+     "actual": 85.07,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 96.11,
+     "actual": 96.11,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC10",
+   "title": "Dutiable electronics 8% arancel",
+   "tags": [
+    "duties"
+   ],
+   "run_id": "run_0d5220438eed48f3",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 30.5,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 10,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "electronics"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 350.0,
+    "de_minimis": false,
+    "duties_usd": 113.94,
+    "billing_total_usd": 205.06,
+    "billable_lb": 29.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "electronics"
+     ],
+     "actual": [
+      "electronics"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 29.0,
+     "actual": 29.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 350.0,
+     "actual": 350.0,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 113.94,
+     "actual": 113.94,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 205.06,
+     "actual": 205.06,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC11",
+   "title": "Laptop: 0% arancel, ITBIS only, insurance",
+   "tags": [
+    "duties",
+    "insurance"
+   ],
+   "run_id": "run_c40ec69204324c34",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 28.0,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 10,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "computers"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 699.0,
+    "de_minimis": false,
+    "duties_usd": 128.25,
+    "billing_total_usd": 159.6,
+    "billable_lb": 6.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "computers"
+     ],
+     "actual": [
+      "computers"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 6.0,
+     "actual": 6.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 699.0,
+     "actual": 699.0,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 128.25,
+     "actual": 128.25,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 159.6,
+     "actual": 159.6,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC12",
+   "title": "Books above de minimis: exempt from arancel and ITBIS",
+   "tags": [
+    "duties",
+    "itbis_exempt"
+   ],
+   "run_id": "run_582aef873ebc4830",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 27.6,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 10,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "books"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 250.0,
+    "de_minimis": false,
+    "duties_usd": 0.0,
+    "billing_total_usd": 29.13,
+    "billable_lb": 8.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "books"
+     ],
+     "actual": [
+      "books"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 8.0,
+     "actual": 8.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 250.0,
+     "actual": 250.0,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 0.0,
+     "actual": 0.0,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 29.13,
+     "actual": 29.13,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC13",
+   "title": "Perfume: arancel + ISC + ITBIS",
+   "tags": [
+    "duties",
+    "isc"
+   ],
+   "run_id": "run_794314c2bcf241a0",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 25.6,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 10,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "perfume"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 260.0,
+    "de_minimis": false,
+    "duties_usd": 147.49,
+    "billing_total_usd": 159.6,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "perfume"
+     ],
+     "actual": [
+      "perfume"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 2.0,
+     "actual": 2.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 260.0,
+     "actual": 260.0,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 147.49,
+     "actual": 147.49,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 159.6,
+     "actual": 159.6,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC14",
+   "title": "Volumetric weight beats actual weight",
+   "tags": [
+    "billing",
+    "volumetric"
+   ],
+   "run_id": "run_945c78c7cad44511",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 27.1,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "toys"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 28.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 122.2,
+    "billable_lb": 42.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "toys"
+     ],
+     "actual": [
+      "toys"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 42.0,
+     "actual": 42.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 28.0,
+     "actual": 28.0,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 0.0,
+     "actual": 0.0,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 122.2,
+     "actual": 122.2,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC15",
+   "title": "Coral Cargo rate card (divisor 139, 2% insurance)",
+   "tags": [
+    "tenant",
+    "billing"
+   ],
+   "run_id": "run_289e8dc8d85141cb",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 26.3,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "home_kitchen"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 160.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 37.09,
+    "billable_lb": 9.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "home_kitchen"
+     ],
+     "actual": [
+      "home_kitchen"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 9.0,
+     "actual": 9.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 160.0,
+     "actual": 160.0,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 0.0,
+     "actual": 0.0,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 37.09,
+     "actual": 37.09,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC16",
+   "title": "\u00c1mbar Box rate card (no insurance)",
+   "tags": [
+    "tenant",
+    "billing"
+   ],
+   "run_id": "run_39918f8d37e14e8f",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 26.0,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "footwear"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 120.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 14.87,
+    "billable_lb": 4.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "footwear"
+     ],
+     "actual": [
+      "footwear"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 4.0,
+     "actual": 4.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 120.0,
+     "actual": 120.0,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 0.0,
+     "actual": 0.0,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 14.87,
+     "actual": 14.87,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC17",
+   "title": "EUR invoice converted under de minimis",
+   "tags": [
+    "fx"
+   ],
+   "run_id": "run_a002314b7b894b8d",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 8,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 27.0,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "apparel"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 162.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 10.37,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "apparel"
+     ],
+     "actual": [
+      "apparel"
+     ],
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 162.0,
+     "actual": 162.0,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC18",
+   "title": "EUR invoice that crosses de minimis after FX",
+   "tags": [
+    "fx",
+    "duties"
+   ],
+   "run_id": "run_392820cf62b94858",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 23.8,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 10,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "apparel"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 216.0,
+    "de_minimis": false,
+    "duties_usd": 91.73,
+    "billing_total_usd": 103.06,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "apparel"
+     ],
+     "actual": [
+      "apparel"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 2.0,
+     "actual": 2.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 216.0,
+     "actual": 216.0,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 91.73,
+     "actual": 91.73,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 103.06,
+     "actual": 103.06,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC19",
+   "title": "OCR invoice with decimal commas and T0TAL",
+   "tags": [
+    "messy",
+    "ocr"
+   ],
+   "run_id": "run_4058403fab04447c",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 28.0,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 12,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "electronics"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 104.8,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 9.36,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "electronics"
+     ],
+     "actual": [
+      "electronics"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 2.0,
+     "actual": 2.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 104.8,
+     "actual": 104.8,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 0.0,
+     "actual": 0.0,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 9.36,
+     "actual": 9.36,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": true,
+     "actual": true,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC20",
+   "title": "OCR thousands separator 1.234,56",
+   "tags": [
+    "messy",
+    "ocr",
+    "duties"
+   ],
+   "run_id": "run_acd36cc93cea46d8",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 11,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 27.8,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 10,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "electronics"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 1234.56,
+    "de_minimis": false,
+    "duties_usd": 341.85,
+    "billing_total_usd": 379.81,
+    "billable_lb": 5.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "electronics"
+     ],
+     "actual": [
+      "electronics"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "billable_lb",
+     "expected": 5.0,
+     "actual": 5.0,
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 1234.56,
+     "actual": 1234.56,
+     "ok": true
+    },
+    {
+     "check": "duties_usd",
+     "expected": 341.85,
+     "actual": 341.85,
+     "ok": true
+    },
+    {
+     "check": "billing_total_usd",
+     "expected": 379.81,
+     "actual": 379.81,
+     "ok": true
+    },
+    {
+     "check": "de_minimis",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC21",
+   "title": "Split-line receipt (item / qty-price on next line)",
+   "tags": [
+    "messy"
+   ],
+   "run_id": "run_2b1bf6eaa99d4ef2",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 7,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 29.4,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 12,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "sporting_goods"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 124.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 9.7,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "sporting_goods"
+     ],
+     "actual": [
+      "sporting_goods"
+     ],
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 124.0,
+     "actual": 124.0,
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC22",
+   "title": "Customs value excludes US sales tax and shipping",
+   "tags": [
+    "valuation"
+   ],
+   "run_id": "run_dcc05f3481b24c61",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 7,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 28.3,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "home_kitchen"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 89.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "home_kitchen"
+     ],
+     "actual": [
+      "home_kitchen"
+     ],
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 89.0,
+     "actual": 89.0,
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC23",
+   "title": "Ambiguous '3 x item $24' resolved by subtotal",
+   "tags": [
+    "messy",
+    "qty"
+   ],
+   "run_id": "run_f6aaad3bbbc047b9",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 7,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 26.9,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "apparel"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 24.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "apparel"
+     ],
+     "actual": [
+      "apparel"
+     ],
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 24.0,
+     "actual": 24.0,
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC24",
+   "title": "Coupon on its own negative line",
+   "tags": [
+    "discount",
+    "messy"
+   ],
+   "run_id": "run_7fc9e9c8ca534b8c",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 7,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 29.5,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "toys"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 40.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "toys"
+     ],
+     "actual": [
+      "toys"
+     ],
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 40.0,
+     "actual": 40.0,
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC25",
+   "title": "No casillero on the label",
+   "tags": [
+    "hold",
+    "label"
+   ],
+   "run_id": "run_d648c871e6914c8a",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 4,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 15.8,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 0,
+   "llm_fallbacks": 0,
+   "llm_providers": [],
+   "tool_calls": 3,
+   "actual": {
+    "status": "held",
+    "outcome": "held",
+    "hold_reason": "unidentified_consignee",
+    "review_reasons": [],
+    "categories": [],
+    "carrier": "amazon",
+    "customs_value_usd": null,
+    "de_minimis": null,
+    "duties_usd": null,
+    "billing_total_usd": null,
+    "billable_lb": null
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "hold_reason",
+     "expected": "unidentified_consignee",
+     "actual": "unidentified_consignee",
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC26",
+   "title": "Casillero that does not exist",
+   "tags": [
+    "hold",
+    "label"
+   ],
+   "run_id": "run_ffa7f3120016437a",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 4,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 12.8,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 0,
+   "llm_fallbacks": 0,
+   "llm_providers": [],
+   "tool_calls": 3,
+   "actual": {
+    "status": "held",
+    "outcome": "held",
+    "hold_reason": "unidentified_consignee",
+    "review_reasons": [],
+    "categories": [],
+    "carrier": "amazon",
+    "customs_value_usd": null,
+    "de_minimis": null,
+    "duties_usd": null,
+    "billing_total_usd": null,
+    "billable_lb": null
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "hold_reason",
+     "expected": "unidentified_consignee",
+     "actual": "unidentified_consignee",
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC27",
+   "title": "No pre-alert and no invoice",
+   "tags": [
+    "hold",
+    "no_invoice"
+   ],
+   "run_id": "run_af57941a4b304ac3",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 4,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 16.2,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 1,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 4,
+   "actual": {
+    "status": "held",
+    "outcome": "held",
+    "hold_reason": "no_invoice",
+    "review_reasons": [],
+    "categories": [],
+    "carrier": "amazon",
+    "customs_value_usd": null,
+    "de_minimis": null,
+    "duties_usd": null,
+    "billing_total_usd": null,
+    "billable_lb": null
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "hold_reason",
+     "expected": "no_invoice",
+     "actual": "no_invoice",
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC28",
+   "title": "Pre-alert without invoice, declared \u2264 de minimis \u2192 proceed",
+   "tags": [
+    "declared_only"
+   ],
+   "run_id": "run_5660e21bcf994e74",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 7,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 29.7,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 2,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "apparel"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 150.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 10.16,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "apparel"
+     ],
+     "actual": [
+      "apparel"
+     ],
+     "ok": true
+    },
+    {
+     "check": "customs_value_usd",
+     "expected": 150.0,
+     "actual": 150.0,
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC29",
+   "title": "Pre-alert without invoice, declared above de minimis \u2192 hold",
+   "tags": [
+    "hold",
+    "no_invoice"
+   ],
+   "run_id": "run_7cf2894108b94b21",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 4,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 15.7,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 1,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 4,
+   "actual": {
+    "status": "held",
+    "outcome": "held",
+    "hold_reason": "no_invoice",
+    "review_reasons": [],
+    "categories": [],
+    "carrier": "amazon",
+    "customs_value_usd": null,
+    "de_minimis": null,
+    "duties_usd": null,
+    "billing_total_usd": null,
+    "billable_lb": null
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "hold_reason",
+     "expected": "no_invoice",
+     "actual": "no_invoice",
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC30",
+   "title": "Unreadable invoice scan",
+   "tags": [
+    "hold",
+    "messy"
+   ],
+   "run_id": "run_c16ade78c1bd4b05",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 4,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 17.0,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 2,
+   "llm_fallbacks": 1,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 4,
+   "actual": {
+    "status": "held",
+    "outcome": "held",
+    "hold_reason": "invoice_unreadable",
+    "review_reasons": [],
+    "categories": [],
+    "carrier": "amazon",
+    "customs_value_usd": null,
+    "de_minimis": null,
+    "duties_usd": null,
+    "billing_total_usd": null,
+    "billable_lb": null
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "hold_reason",
+     "expected": "invoice_unreadable",
+     "actual": "invoice_unreadable",
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC31",
+   "title": "Prohibited: ammunition",
+   "tags": [
+    "hold",
+    "prohibited"
+   ],
+   "run_id": "run_a0154fcb0adf4b30",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 4,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 16.7,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 5,
+   "actual": {
+    "status": "held",
+    "outcome": "held",
+    "hold_reason": "prohibited_item",
+    "review_reasons": [],
+    "categories": [
+     "firearms"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 32.0,
+    "de_minimis": null,
+    "duties_usd": null,
+    "billing_total_usd": null,
+    "billable_lb": null
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "hold_reason",
+     "expected": "prohibited_item",
+     "actual": "prohibited_item",
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC32",
+   "title": "Prohibited item hidden in a mixed order",
+   "tags": [
+    "hold",
+    "prohibited",
+    "multi_line"
+   ],
+   "run_id": "run_70459c1a07024ccd",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 4,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 17.7,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 6,
+   "actual": {
+    "status": "held",
+    "outcome": "held",
+    "hold_reason": "prohibited_item",
+    "review_reasons": [],
+    "categories": [
+     "apparel",
+     "firearms"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 60.0,
+    "de_minimis": null,
+    "duties_usd": null,
+    "billing_total_usd": null,
+    "billable_lb": null
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "hold_reason",
+     "expected": "prohibited_item",
+     "actual": "prohibited_item",
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC33",
+   "title": "Invalid scan (zero weight)",
+   "tags": [
+    "hold",
+    "scan"
+   ],
+   "run_id": "run_37de23fe81b44882",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 4,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 4.1,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 0,
+   "llm_fallbacks": 0,
+   "llm_providers": [],
+   "tool_calls": 0,
+   "actual": {
+    "status": "held",
+    "outcome": "held",
+    "hold_reason": "invalid_scan",
+    "review_reasons": [],
+    "categories": [],
+    "carrier": "amazon",
+    "customs_value_usd": null,
+    "de_minimis": null,
+    "duties_usd": null,
+    "billing_total_usd": null,
+    "billable_lb": null
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "hold_reason",
+     "expected": "invalid_scan",
+     "actual": "invalid_scan",
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC34",
+   "title": "Duplicate scan of an already-billed package",
+   "tags": [
+    "duplicate"
+   ],
+   "run_id": "run_b146093fda264128",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 4,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 8.8,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 0,
+   "llm_fallbacks": 0,
+   "llm_providers": [],
+   "tool_calls": 2,
+   "actual": {
+    "status": "completed",
+    "outcome": "duplicate_scan",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [],
+    "carrier": "amazon",
+    "customs_value_usd": null,
+    "de_minimis": null,
+    "duties_usd": null,
+    "billing_total_usd": null,
+    "billable_lb": null
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "duplicate_scan",
+     "actual": "duplicate_scan",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC35",
+   "title": "Supplements are restricted \u2192 approve",
+   "tags": [
+    "hitl",
+    "restricted"
+   ],
+   "run_id": "run_05f786e2febd4d93",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 7,
+   "expected_review": true,
+   "predicted_review": true,
+   "duration_ms": 33.4,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 12,
+   "actual": {
+    "status": "awaiting_approval",
+    "outcome": null,
+    "hold_reason": null,
+    "review_reasons": [
+     "restricted_item"
+    ],
+    "categories": [
+     "supplements"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 59.99,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 18.97,
+    "billable_lb": 6.0
+   },
+   "after_decision": {
+    "status": "completed",
+    "outcome": "billed_with_approval",
+    "hold_reason": null,
+    "review_reasons": [
+     "restricted_item"
+    ],
+    "categories": [
+     "supplements"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 59.99,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 18.97,
+    "billable_lb": 6.0
+   },
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "awaiting_approval",
+     "actual": "awaiting_approval",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [
+      "restricted_item"
+     ],
+     "actual": [
+      "restricted_item"
+     ],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "supplements"
+     ],
+     "actual": [
+      "supplements"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "after.status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "after.outcome",
+     "expected": "billed_with_approval",
+     "actual": "billed_with_approval",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC36",
+   "title": "Power bank restricted \u2192 reviewer rejects",
+   "tags": [
+    "hitl",
+    "restricted",
+    "reject"
+   ],
+   "run_id": "run_3b86e24d1fa7424f",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 7,
+   "expected_review": true,
+   "predicted_review": true,
+   "duration_ms": 27.9,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 10,
+   "actual": {
+    "status": "awaiting_approval",
+    "outcome": null,
+    "hold_reason": null,
+    "review_reasons": [
+     "restricted_item"
+    ],
+    "categories": [
+     "batteries_lithium"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 39.99,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "after_decision": {
+    "status": "held",
+    "outcome": "rejected",
+    "hold_reason": "rejected_by_reviewer",
+    "review_reasons": [
+     "restricted_item"
+    ],
+    "categories": [
+     "batteries_lithium"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 39.99,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "awaiting_approval",
+     "actual": "awaiting_approval",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [
+      "restricted_item"
+     ],
+     "actual": [
+      "restricted_item"
+     ],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "batteries_lithium"
+     ],
+     "actual": [
+      "batteries_lithium"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "after.status",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "after.outcome",
+     "expected": "rejected",
+     "actual": "rejected",
+     "ok": true
+    },
+    {
+     "check": "after.hold_reason",
+     "expected": "rejected_by_reviewer",
+     "actual": "rejected_by_reviewer",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC37",
+   "title": "Medications restricted (ITBIS exempt)",
+   "tags": [
+    "hitl",
+    "restricted"
+   ],
+   "run_id": "run_c20655a65019438d",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 7,
+   "expected_review": true,
+   "predicted_review": true,
+   "duration_ms": 35.8,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 12,
+   "actual": {
+    "status": "awaiting_approval",
+    "outcome": null,
+    "hold_reason": null,
+    "review_reasons": [
+     "restricted_item"
+    ],
+    "categories": [
+     "medications"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 18.99,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "after_decision": {
+    "status": "completed",
+    "outcome": "billed_with_approval",
+    "hold_reason": null,
+    "review_reasons": [
+     "restricted_item"
+    ],
+    "categories": [
+     "medications"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 18.99,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "awaiting_approval",
+     "actual": "awaiting_approval",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [
+      "restricted_item"
+     ],
+     "actual": [
+      "restricted_item"
+     ],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "medications"
+     ],
+     "actual": [
+      "medications"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "after.status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "after.outcome",
+     "expected": "billed_with_approval",
+     "actual": "billed_with_approval",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC38",
+   "title": "Drone restricted",
+   "tags": [
+    "hitl",
+    "restricted"
+   ],
+   "run_id": "run_f217c5d6ff1b4877",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 7,
+   "expected_review": true,
+   "predicted_review": true,
+   "duration_ms": 36.0,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 12,
+   "actual": {
+    "status": "awaiting_approval",
+    "outcome": null,
+    "hold_reason": null,
+    "review_reasons": [
+     "restricted_item"
+    ],
+    "categories": [
+     "drones"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 149.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 13.02,
+    "billable_lb": 3.0
+   },
+   "after_decision": {
+    "status": "completed",
+    "outcome": "billed_with_approval",
+    "hold_reason": null,
+    "review_reasons": [
+     "restricted_item"
+    ],
+    "categories": [
+     "drones"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 149.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 13.02,
+    "billable_lb": 3.0
+   },
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "awaiting_approval",
+     "actual": "awaiting_approval",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [
+      "restricted_item"
+     ],
+     "actual": [
+      "restricted_item"
+     ],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "drones"
+     ],
+     "actual": [
+      "drones"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "after.status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "after.outcome",
+     "expected": "billed_with_approval",
+     "actual": "billed_with_approval",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC39",
+   "title": "Commercial quantity: 12 identical shirts",
+   "tags": [
+    "hitl",
+    "commercial"
+   ],
+   "run_id": "run_de5ca56c25be4019",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 7,
+   "expected_review": true,
+   "predicted_review": true,
+   "duration_ms": 34.8,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 12,
+   "actual": {
+    "status": "awaiting_approval",
+    "outcome": null,
+    "hold_reason": null,
+    "review_reasons": [
+     "commercial_quantity"
+    ],
+    "categories": [
+     "apparel"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 114.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 20.99,
+    "billable_lb": 6.0
+   },
+   "after_decision": {
+    "status": "completed",
+    "outcome": "billed_with_approval",
+    "hold_reason": null,
+    "review_reasons": [
+     "commercial_quantity"
+    ],
+    "categories": [
+     "apparel"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 114.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 20.99,
+    "billable_lb": 6.0
+   },
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "awaiting_approval",
+     "actual": "awaiting_approval",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [
+      "commercial_quantity"
+     ],
+     "actual": [
+      "commercial_quantity"
+     ],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "apparel"
+     ],
+     "actual": [
+      "apparel"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "after.status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "after.outcome",
+     "expected": "billed_with_approval",
+     "actual": "billed_with_approval",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC40",
+   "title": "Customs value above US$2,000 is commercial",
+   "tags": [
+    "hitl",
+    "commercial",
+    "high_value"
+   ],
+   "run_id": "run_f34bbd87007e4e93",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 7,
+   "expected_review": true,
+   "predicted_review": true,
+   "duration_ms": 29.2,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "awaiting_approval",
+    "outcome": null,
+    "hold_reason": null,
+    "review_reasons": [
+     "commercial_quantity",
+     "high_value_bill"
+    ],
+    "categories": [
+     "computers"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 2499.0,
+    "de_minimis": false,
+    "duties_usd": 452.66,
+    "billing_total_usd": 518.74,
+    "billable_lb": 7.0
+   },
+   "after_decision": {
+    "status": "completed",
+    "outcome": "billed_with_approval",
+    "hold_reason": null,
+    "review_reasons": [
+     "commercial_quantity",
+     "high_value_bill"
+    ],
+    "categories": [
+     "computers"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 2499.0,
+    "de_minimis": false,
+    "duties_usd": 452.66,
+    "billing_total_usd": 518.74,
+    "billable_lb": 7.0
+   },
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "awaiting_approval",
+     "actual": "awaiting_approval",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [
+      "commercial_quantity",
+      "high_value_bill"
+     ],
+     "actual": [
+      "commercial_quantity",
+      "high_value_bill"
+     ],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "computers"
+     ],
+     "actual": [
+      "computers"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "after.status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "after.outcome",
+     "expected": "billed_with_approval",
+     "actual": "billed_with_approval",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC41",
+   "title": "High-value bill (65in TV) needs approval",
+   "tags": [
+    "hitl",
+    "high_value"
+   ],
+   "run_id": "run_4271aac80d4f44db",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 12,
+   "expected_review": true,
+   "predicted_review": true,
+   "duration_ms": 31.6,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "awaiting_approval",
+    "outcome": null,
+    "hold_reason": null,
+    "review_reasons": [
+     "high_value_bill"
+    ],
+    "categories": [
+     "electronics"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 1299.99,
+    "de_minimis": false,
+    "duties_usd": 427.1,
+    "billing_total_usd": 778.76,
+    "billable_lb": 114.0
+   },
+   "after_decision": {
+    "status": "completed",
+    "outcome": "billed_with_approval",
+    "hold_reason": null,
+    "review_reasons": [
+     "high_value_bill"
+    ],
+    "categories": [
+     "electronics"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 1299.99,
+    "de_minimis": false,
+    "duties_usd": 427.1,
+    "billing_total_usd": 778.76,
+    "billable_lb": 114.0
+   },
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "awaiting_approval",
+     "actual": "awaiting_approval",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [
+      "high_value_bill"
+     ],
+     "actual": [
+      "high_value_bill"
+     ],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "electronics"
+     ],
+     "actual": [
+      "electronics"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "after.status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "after.outcome",
+     "expected": "billed_with_approval",
+     "actual": "billed_with_approval",
+     "ok": true
+    },
+    {
+     "check": "after.customs_value_usd",
+     "expected": 1299.99,
+     "actual": 1299.99,
+     "ok": true
+    },
+    {
+     "check": "after.duties_usd",
+     "expected": 427.1,
+     "actual": 427.1,
+     "ok": true
+    },
+    {
+     "check": "after.billing_total_usd",
+     "expected": 778.76,
+     "actual": 778.76,
+     "ok": true
+    },
+    {
+     "check": "after.billable_lb",
+     "expected": 114.0,
+     "actual": 114.0,
+     "ok": true
+    },
+    {
+     "check": "after.de_minimis",
+     "expected": false,
+     "actual": false,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC42",
+   "title": "Invoice > declared (under-declared pre-alert)",
+   "tags": [
+    "hitl",
+    "valuation"
+   ],
+   "run_id": "run_4c6842730d3a4797",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 7,
+   "expected_review": true,
+   "predicted_review": true,
+   "duration_ms": 90.4,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 12,
+   "actual": {
+    "status": "awaiting_approval",
+    "outcome": null,
+    "hold_reason": null,
+    "review_reasons": [
+     "value_discrepancy"
+    ],
+    "categories": [
+     "footwear"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 120.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 9.63,
+    "billable_lb": 2.0
+   },
+   "after_decision": {
+    "status": "completed",
+    "outcome": "billed_with_approval",
+    "hold_reason": null,
+    "review_reasons": [
+     "value_discrepancy"
+    ],
+    "categories": [
+     "footwear"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 120.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 9.63,
+    "billable_lb": 2.0
+   },
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "awaiting_approval",
+     "actual": "awaiting_approval",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [
+      "value_discrepancy"
+     ],
+     "actual": [
+      "value_discrepancy"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "after.status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "after.outcome",
+     "expected": "billed_with_approval",
+     "actual": "billed_with_approval",
+     "ok": true
+    },
+    {
+     "check": "after.customs_value_usd",
+     "expected": 120.0,
+     "actual": 120.0,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC43",
+   "title": "Reviewer overrides the customs value",
+   "tags": [
+    "hitl",
+    "valuation",
+    "override"
+   ],
+   "run_id": "run_2caca8bfec1b4ade",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 8,
+   "expected_review": true,
+   "predicted_review": true,
+   "duration_ms": 38.6,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 15,
+   "actual": {
+    "status": "awaiting_approval",
+    "outcome": null,
+    "hold_reason": null,
+    "review_reasons": [
+     "value_discrepancy"
+    ],
+    "categories": [
+     "footwear"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 120.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 9.63,
+    "billable_lb": 2.0
+   },
+   "after_decision": {
+    "status": "completed",
+    "outcome": "billed_with_approval",
+    "hold_reason": null,
+    "review_reasons": [
+     "value_discrepancy",
+     "value_override"
+    ],
+    "categories": [
+     "footwear"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 95.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "awaiting_approval",
+     "actual": "awaiting_approval",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [
+      "value_discrepancy"
+     ],
+     "actual": [
+      "value_discrepancy"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "after.status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "after.outcome",
+     "expected": "billed_with_approval",
+     "actual": "billed_with_approval",
+     "ok": true
+    },
+    {
+     "check": "after.customs_value_usd",
+     "expected": 95.0,
+     "actual": 95.0,
+     "ok": true
+    },
+    {
+     "check": "after.review_reasons",
+     "expected": [
+      "value_discrepancy",
+      "value_override"
+     ],
+     "actual": [
+      "value_discrepancy",
+      "value_override"
+     ],
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC44",
+   "title": "Totals-only invoice \u2192 low extraction confidence",
+   "tags": [
+    "hitl",
+    "messy"
+   ],
+   "run_id": "run_e4ca2d0f81354be5",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 7,
+   "expected_review": true,
+   "predicted_review": true,
+   "duration_ms": 34.2,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 12,
+   "actual": {
+    "status": "awaiting_approval",
+    "outcome": null,
+    "hold_reason": null,
+    "review_reasons": [
+     "low_invoice_confidence"
+    ],
+    "categories": [
+     "cosmetics"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 42.76,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "after_decision": {
+    "status": "completed",
+    "outcome": "billed_with_approval",
+    "hold_reason": null,
+    "review_reasons": [
+     "low_invoice_confidence"
+    ],
+    "categories": [
+     "cosmetics"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 42.76,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "awaiting_approval",
+     "actual": "awaiting_approval",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [
+      "low_invoice_confidence"
+     ],
+     "actual": [
+      "low_invoice_confidence"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "after.status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "after.outcome",
+     "expected": "billed_with_approval",
+     "actual": "billed_with_approval",
+     "ok": true
+    },
+    {
+     "check": "after.customs_value_usd",
+     "expected": 42.76,
+     "actual": 42.76,
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC45",
+   "title": "Vague line item \u2192 low classification confidence",
+   "tags": [
+    "hitl",
+    "classification"
+   ],
+   "run_id": "run_30de686bb0984e51",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 7,
+   "expected_review": true,
+   "predicted_review": true,
+   "duration_ms": 32.5,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 12,
+   "actual": {
+    "status": "awaiting_approval",
+    "outcome": null,
+    "hold_reason": null,
+    "review_reasons": [
+     "low_classification_confidence"
+    ],
+    "categories": [
+     "general"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 30.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "after_decision": {
+    "status": "completed",
+    "outcome": "billed_with_approval",
+    "hold_reason": null,
+    "review_reasons": [
+     "low_classification_confidence"
+    ],
+    "categories": [
+     "general"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 30.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "awaiting_approval",
+     "actual": "awaiting_approval",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [
+      "low_classification_confidence"
+     ],
+     "actual": [
+      "low_classification_confidence"
+     ],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "general"
+     ],
+     "actual": [
+      "general"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "after.status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "after.outcome",
+     "expected": "billed_with_approval",
+     "actual": "billed_with_approval",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC46",
+   "title": "Split shipment (fraccionamiento) same merchant 48h",
+   "tags": [
+    "hitl",
+    "split"
+   ],
+   "run_id": "run_3dff495aaaa94d05",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 6,
+   "expected_review": true,
+   "predicted_review": true,
+   "duration_ms": 32.1,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 12,
+   "actual": {
+    "status": "awaiting_approval",
+    "outcome": null,
+    "hold_reason": null,
+    "review_reasons": [
+     "split_shipment_suspected"
+    ],
+    "categories": [
+     "apparel"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 120.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 9.63,
+    "billable_lb": 2.0
+   },
+   "after_decision": {
+    "status": "completed",
+    "outcome": "billed_with_approval",
+    "hold_reason": null,
+    "review_reasons": [
+     "split_shipment_suspected"
+    ],
+    "categories": [
+     "apparel"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 120.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 9.63,
+    "billable_lb": 2.0
+   },
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "awaiting_approval",
+     "actual": "awaiting_approval",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [
+      "split_shipment_suspected"
+     ],
+     "actual": [
+      "split_shipment_suspected"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "after.status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "after.outcome",
+     "expected": "billed_with_approval",
+     "actual": "billed_with_approval",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC47",
+   "title": "Related package from a different merchant is not a split",
+   "tags": [
+    "split",
+    "negative_control"
+   ],
+   "run_id": "run_d4c2348036b0428f",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 6,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 25.6,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "apparel"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 120.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 9.63,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "apparel"
+     ],
+     "actual": [
+      "apparel"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC48",
+   "title": "Related package older than 72h is not a split",
+   "tags": [
+    "split",
+    "negative_control"
+   ],
+   "run_id": "run_ace5c542111946e1",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 6,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 25.0,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 3,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 11,
+   "actual": {
+    "status": "completed",
+    "outcome": "billed",
+    "hold_reason": null,
+    "review_reasons": [],
+    "categories": [
+     "apparel"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 120.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 9.63,
+    "billable_lb": 2.0
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "billed",
+     "actual": "billed",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [],
+     "actual": [],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "apparel"
+     ],
+     "actual": [
+      "apparel"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC49",
+   "title": "Restricted AND under-declared (multiple reasons)",
+   "tags": [
+    "hitl",
+    "restricted",
+    "valuation"
+   ],
+   "run_id": "run_b157a5a29cd94e77",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 7,
+   "expected_review": true,
+   "predicted_review": true,
+   "duration_ms": 30.3,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 4,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 12,
+   "actual": {
+    "status": "awaiting_approval",
+    "outcome": null,
+    "hold_reason": null,
+    "review_reasons": [
+     "restricted_item",
+     "value_discrepancy"
+    ],
+    "categories": [
+     "supplements"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 48.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "after_decision": {
+    "status": "completed",
+    "outcome": "billed_with_approval",
+    "hold_reason": null,
+    "review_reasons": [
+     "restricted_item",
+     "value_discrepancy"
+    ],
+    "categories": [
+     "supplements"
+    ],
+    "carrier": "amazon",
+    "customs_value_usd": 48.0,
+    "de_minimis": true,
+    "duties_usd": 0.0,
+    "billing_total_usd": 7.5,
+    "billable_lb": 2.0
+   },
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "awaiting_approval",
+     "actual": "awaiting_approval",
+     "ok": true
+    },
+    {
+     "check": "review_reasons",
+     "expected": [
+      "restricted_item",
+      "value_discrepancy"
+     ],
+     "actual": [
+      "restricted_item",
+      "value_discrepancy"
+     ],
+     "ok": true
+    },
+    {
+     "check": "categories",
+     "expected": [
+      "supplements"
+     ],
+     "actual": [
+      "supplements"
+     ],
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    },
+    {
+     "check": "after.status",
+     "expected": "completed",
+     "actual": "completed",
+     "ok": true
+    },
+    {
+     "check": "after.outcome",
+     "expected": "billed_with_approval",
+     "actual": "billed_with_approval",
+     "ok": true
+    },
+    {
+     "check": "crm.ready_for_dispatch",
+     "expected": "ready_for_dispatch",
+     "actual": "ready_for_dispatch",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "GC50",
+   "title": "Pre-alert filed by another client is ignored \u2192 no invoice",
+   "tags": [
+    "hold",
+    "prealert"
+   ],
+   "run_id": "run_f116d9dfbb30441f",
+   "passed": true,
+   "error": null,
+   "failures": [],
+   "checks": 4,
+   "expected_review": false,
+   "predicted_review": false,
+   "duration_ms": 13.3,
+   "llm_cost_usd": 0.0,
+   "llm_calls": 1,
+   "llm_fallbacks": 0,
+   "llm_providers": [
+    "rules"
+   ],
+   "tool_calls": 4,
+   "actual": {
+    "status": "held",
+    "outcome": "held",
+    "hold_reason": "no_invoice",
+    "review_reasons": [],
+    "categories": [],
+    "carrier": "amazon",
+    "customs_value_usd": null,
+    "de_minimis": null,
+    "duties_usd": null,
+    "billing_total_usd": null,
+    "billable_lb": null
+   },
+   "after_decision": null,
+   "check_results": [
+    {
+     "check": "status",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "outcome",
+     "expected": "held",
+     "actual": "held",
+     "ok": true
+    },
+    {
+     "check": "hold_reason",
+     "expected": "no_invoice",
+     "actual": "no_invoice",
+     "ok": true
+    },
+    {
+     "check": "carrier",
+     "expected": "amazon",
+     "actual": "amazon",
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

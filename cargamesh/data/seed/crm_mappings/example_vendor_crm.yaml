@@ -1,0 +1,57 @@
+# TEMPLATE (illustrative, not wired to a real vendor): a "custom objects" style cloud CRM where
+# packages live under /objects/shipments and fields use the vendor's own names.
+# Fill base_url + secret, adjust paths/field names, then run:
+#   CRM_ADAPTER=generic_rest_crm CRM_MAPPING_FILE=data/seed/crm_mappings/<courier>.yaml make dev
+name: example-vendor-crm
+base_url: "${VENDOR_CRM_URL:-https://api.example-crm.invalid}"
+auth: {type: header, header: X-API-Key}
+tenant: {query: account_id}
+idempotency_header: Idempotency-Key
+
+entities:
+  client:
+    id: contact_id
+    tenant_id: properties.account
+    casillero: properties.mailbox_code
+    name: properties.full_name
+    email: properties.email
+    phone: properties.mobile
+  package:
+    id: shipment_id
+    tenant_id: properties.account
+    tracking: properties.tracking_number
+    carrier: properties.carrier
+    client_id: associations.contact_id
+    casillero: properties.mailbox_code
+    status: properties.pipeline_stage
+    hold_reason: properties.hold_reason
+    weight_lb: properties.weight_lb
+    declared_value_usd: properties.declared_value
+    customs_value_usd: properties.customs_value
+    billing_total_usd: properties.amount_billed
+  prealert:
+    id: prealert_id
+    tenant_id: properties.account
+    client_id: associations.contact_id
+    tracking: properties.tracking_number
+    merchant: properties.store
+    declared_value_usd: properties.declared_value
+    invoice_text: properties.invoice_ocr_text
+
+operations:
+  get_tenant:              {method: GET, path: "/accounts/{tenant_id}", entity: tenant, not_found_ok: true}
+  get_client_by_casillero: {method: GET, path: /objects/contacts/search, query: {mailbox_code: "$casillero"}, result: results.0, entity: client}
+  get_client:              {method: GET, path: "/objects/contacts/{client_id}", entity: client, not_found_ok: true}
+  search_clients:          {method: GET, path: /objects/contacts/search, query: {q: "$q", limit: "$limit"}, result: results, entity: client, many: true}
+  find_prealert:           {method: GET, path: /objects/prealerts/search, query: {tracking_number: "$tracking"}, result: results.0, entity: prealert}
+  list_prealerts:          {method: GET, path: /objects/prealerts/search, query: {contact_id: "$client_id"}, result: results, entity: prealert, many: true}
+  get_package:             {method: GET, path: "/objects/shipments/{package_id}", entity: package, not_found_ok: true}
+  get_package_by_tracking: {method: GET, path: /objects/shipments/search, query: {tracking_number: "$tracking"}, result: results.0, entity: package}
+  list_packages:           {method: GET, path: /objects/shipments/search, query: {stage: "$status", contact_id: "$client_id", created_after: "$received_since", limit: "$limit"}, result: results, entity: package, many: true}
+  get_rate_card:           {method: GET, path: /settings/rate-card, entity: rate_card, not_found_ok: true}
+  register_package:        {method: POST, path: /objects/shipments, body: {properties: {tracking_number: "$data.tracking", carrier: "$data.carrier", weight_lb: "$data.weight_lb", mailbox_code: "$data.casillero"}}, entity: package}
+  set_package_hold:        {method: PATCH, path: "/objects/shipments/{package_id}", body: {properties: {pipeline_stage: on_hold, hold_reason: "$reason", hold_note: "$note"}}, entity: package}
+  update_package_status:   {method: PATCH, path: "/objects/shipments/{package_id}", body: {properties: {pipeline_stage: "$status"}}, entity: package}
+  apply_valuation:         {method: PATCH, path: "/objects/shipments/{package_id}", body: {properties: {customs_value: "$valuation.customs_value_usd", duties: "$valuation.duties.total_duties_usd", pipeline_stage: valued}}, entity: package}
+  create_billing_invoice:  {method: POST, path: /objects/invoices, body: {associations: {shipment_id: "$package_id"}, properties: {amount: "$billing.total_usd", amount_dop: "$billing.total_dop"}}}
+  add_note:                {method: POST, path: /objects/notes, body: {associations: {shipment_id: "$package_id"}, properties: {author: "$author", body: "$body"}}}

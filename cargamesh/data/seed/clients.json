@@ -1,0 +1,3602 @@
+[
+ {
+  "id": "cl_ruta-azul_10001",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10001",
+  "name": "Héctor Santos",
+  "email": "hector.santos0@example.com",
+  "phone": "809-555-5506",
+  "cedula": "000-5108603-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10002",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10002",
+  "name": "Ana Núñez",
+  "email": "ana.nunez1@example.com",
+  "phone": "809-555-7912",
+  "cedula": "000-1533224-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10003",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10003",
+  "name": "Rosa Mejía",
+  "email": "rosa.mejia2@example.com",
+  "phone": "849-555-1434",
+  "cedula": "000-4335942-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10004",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10004",
+  "name": "Rafael Paulino",
+  "email": "rafael.paulino3@example.com",
+  "phone": "829-555-1106",
+  "cedula": "000-3678638-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10005",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10005",
+  "name": "Luis Peña",
+  "email": "luis.pena4@example.com",
+  "phone": "829-555-2674",
+  "cedula": "000-2556017-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10006",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10006",
+  "name": "Nathalie De la Cruz",
+  "email": "nathalie.de.la.cruz5@example.com",
+  "phone": "849-555-5333",
+  "cedula": "000-1728977-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10007",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10007",
+  "name": "Yohanna Castillo",
+  "email": "yohanna.castillo6@example.com",
+  "phone": "809-555-5803",
+  "cedula": "000-7067228-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10008",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10008",
+  "name": "Juan Rodríguez",
+  "email": "juan.rodriguez7@example.com",
+  "phone": "849-555-4733",
+  "cedula": "000-5855124-1",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ruta-azul_10009",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10009",
+  "name": "Nathalie Santos",
+  "email": "nathalie.santos8@example.com",
+  "phone": "829-555-5554",
+  "cedula": "000-8606962-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10010",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10010",
+  "name": "Altagracia Peña",
+  "email": "altagracia.pena9@example.com",
+  "phone": "849-555-5374",
+  "cedula": "000-2197935-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10011",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10011",
+  "name": "Esperanza Rosario",
+  "email": "esperanza.rosario10@example.com",
+  "phone": "809-555-8573",
+  "cedula": "000-7366205-4",
+  "tier": "business"
+ },
+ {
+  "id": "cl_ruta-azul_10012",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10012",
+  "name": "Héctor Núñez",
+  "email": "hector.nunez11@example.com",
+  "phone": "809-555-6313",
+  "cedula": "000-1938483-3",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ruta-azul_10013",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10013",
+  "name": "Leidy Vargas",
+  "email": "leidy.vargas12@example.com",
+  "phone": "829-555-5386",
+  "cedula": "000-2110460-3",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ruta-azul_10014",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10014",
+  "name": "Wilson Vargas",
+  "email": "wilson.vargas13@example.com",
+  "phone": "809-555-9179",
+  "cedula": "000-7637601-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10015",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10015",
+  "name": "Luis Rosario",
+  "email": "luis.rosario14@example.com",
+  "phone": "849-555-9830",
+  "cedula": "000-5408072-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10016",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10016",
+  "name": "Wilson Castillo",
+  "email": "wilson.castillo15@example.com",
+  "phone": "829-555-4593",
+  "cedula": "000-3320821-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10017",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10017",
+  "name": "Danilo Rodríguez",
+  "email": "danilo.rodriguez16@example.com",
+  "phone": "809-555-3504",
+  "cedula": "000-3684052-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10018",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10018",
+  "name": "Francisco Castillo",
+  "email": "francisco.castillo17@example.com",
+  "phone": "849-555-8668",
+  "cedula": "000-9877065-4",
+  "tier": "business"
+ },
+ {
+  "id": "cl_ruta-azul_10019",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10019",
+  "name": "Nathalie Pérez",
+  "email": "nathalie.perez18@example.com",
+  "phone": "849-555-2876",
+  "cedula": "000-5476583-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10020",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10020",
+  "name": "Mercedes Jiménez",
+  "email": "mercedes.jimenez19@example.com",
+  "phone": "829-555-1053",
+  "cedula": "000-5418934-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10021",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10021",
+  "name": "Manuel Santos",
+  "email": "manuel.santos20@example.com",
+  "phone": "849-555-5889",
+  "cedula": "000-9517169-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10022",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10022",
+  "name": "Altagracia Jiménez",
+  "email": "altagracia.jimenez21@example.com",
+  "phone": "849-555-9689",
+  "cedula": "000-1009594-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10023",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10023",
+  "name": "María Santos",
+  "email": "maria.santos22@example.com",
+  "phone": "829-555-6038",
+  "cedula": "000-5017343-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10024",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10024",
+  "name": "Wilson Martínez",
+  "email": "wilson.martinez23@example.com",
+  "phone": "809-555-8962",
+  "cedula": "000-2161193-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10025",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10025",
+  "name": "Luis Guzmán",
+  "email": "luis.guzman24@example.com",
+  "phone": "849-555-3705",
+  "cedula": "000-5446912-8",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ruta-azul_10026",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10026",
+  "name": "Mercedes Peña",
+  "email": "mercedes.pena25@example.com",
+  "phone": "849-555-4295",
+  "cedula": "000-6229731-6",
+  "tier": "business"
+ },
+ {
+  "id": "cl_ruta-azul_10027",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10027",
+  "name": "Héctor De la Cruz",
+  "email": "hector.de.la.cruz26@example.com",
+  "phone": "829-555-9479",
+  "cedula": "000-8574680-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10028",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10028",
+  "name": "Juan Vargas",
+  "email": "juan.vargas27@example.com",
+  "phone": "809-555-4770",
+  "cedula": "000-4694634-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10029",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10029",
+  "name": "Héctor Rodríguez",
+  "email": "hector.rodriguez28@example.com",
+  "phone": "809-555-2104",
+  "cedula": "000-1527021-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10030",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10030",
+  "name": "Rosa Almonte",
+  "email": "rosa.almonte29@example.com",
+  "phone": "849-555-8953",
+  "cedula": "000-4594297-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10031",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10031",
+  "name": "Yohanna Paulino",
+  "email": "yohanna.paulino30@example.com",
+  "phone": "849-555-8744",
+  "cedula": "000-5076817-7",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ruta-azul_10032",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10032",
+  "name": "Pedro Santos",
+  "email": "pedro.santos31@example.com",
+  "phone": "809-555-8062",
+  "cedula": "000-6944126-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10033",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10033",
+  "name": "Nathalie Rodríguez",
+  "email": "nathalie.rodriguez32@example.com",
+  "phone": "849-555-2612",
+  "cedula": "000-2016911-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10034",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10034",
+  "name": "Leidy Santos",
+  "email": "leidy.santos33@example.com",
+  "phone": "809-555-4139",
+  "cedula": "000-4191175-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10035",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10035",
+  "name": "Mercedes Jiménez",
+  "email": "mercedes.jimenez34@example.com",
+  "phone": "829-555-8579",
+  "cedula": "000-5191056-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10036",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10036",
+  "name": "Nathalie Núñez",
+  "email": "nathalie.nunez35@example.com",
+  "phone": "809-555-1828",
+  "cedula": "000-1247595-1",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ruta-azul_10037",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10037",
+  "name": "Nathalie Rosario",
+  "email": "nathalie.rosario36@example.com",
+  "phone": "809-555-7658",
+  "cedula": "000-9147706-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10038",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10038",
+  "name": "Francisco Rodríguez",
+  "email": "francisco.rodriguez37@example.com",
+  "phone": "809-555-7209",
+  "cedula": "000-1036161-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10039",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10039",
+  "name": "Leidy Tavárez",
+  "email": "leidy.tavarez38@example.com",
+  "phone": "829-555-7930",
+  "cedula": "000-9164991-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10040",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10040",
+  "name": "Pedro Rodríguez",
+  "email": "pedro.rodriguez39@example.com",
+  "phone": "849-555-9883",
+  "cedula": "000-2022698-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10041",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10041",
+  "name": "Wilson Guzmán",
+  "email": "wilson.guzman40@example.com",
+  "phone": "849-555-9701",
+  "cedula": "000-3641282-0",
+  "tier": "business"
+ },
+ {
+  "id": "cl_ruta-azul_10042",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10042",
+  "name": "Juan Jiménez",
+  "email": "juan.jimenez41@example.com",
+  "phone": "809-555-2113",
+  "cedula": "000-4946066-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10043",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10043",
+  "name": "Joel Paulino",
+  "email": "joel.paulino42@example.com",
+  "phone": "809-555-1651",
+  "cedula": "000-2375453-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10044",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10044",
+  "name": "Wilson Mejía",
+  "email": "wilson.mejia43@example.com",
+  "phone": "829-555-5272",
+  "cedula": "000-4426900-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10045",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10045",
+  "name": "Francisco Reyes",
+  "email": "francisco.reyes44@example.com",
+  "phone": "849-555-5915",
+  "cedula": "000-8670955-5",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ruta-azul_10046",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10046",
+  "name": "Yohanna Martínez",
+  "email": "yohanna.martinez45@example.com",
+  "phone": "809-555-8508",
+  "cedula": "000-2677407-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10047",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10047",
+  "name": "Manuel Almonte",
+  "email": "manuel.almonte46@example.com",
+  "phone": "809-555-6718",
+  "cedula": "000-2154126-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10048",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10048",
+  "name": "Carmen Tavárez",
+  "email": "carmen.tavarez47@example.com",
+  "phone": "849-555-5956",
+  "cedula": "000-9874152-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10049",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10049",
+  "name": "Esperanza Báez",
+  "email": "esperanza.baez48@example.com",
+  "phone": "849-555-2697",
+  "cedula": "000-3253031-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10050",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10050",
+  "name": "Ana Núñez",
+  "email": "ana.nunez49@example.com",
+  "phone": "809-555-5462",
+  "cedula": "000-5727085-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10051",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10051",
+  "name": "Ramón Peña",
+  "email": "ramon.pena50@example.com",
+  "phone": "849-555-5325",
+  "cedula": "000-9479356-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10052",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10052",
+  "name": "Yohanna Rodríguez",
+  "email": "yohanna.rodriguez51@example.com",
+  "phone": "809-555-7939",
+  "cedula": "000-5641923-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10053",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10053",
+  "name": "Danilo Reyes",
+  "email": "danilo.reyes52@example.com",
+  "phone": "849-555-5291",
+  "cedula": "000-3710895-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10054",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10054",
+  "name": "Mercedes Núñez",
+  "email": "mercedes.nunez53@example.com",
+  "phone": "809-555-2832",
+  "cedula": "000-2262382-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10055",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10055",
+  "name": "Starlin De la Cruz",
+  "email": "starlin.de.la.cruz54@example.com",
+  "phone": "849-555-3426",
+  "cedula": "000-8210624-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10056",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10056",
+  "name": "Altagracia Rodríguez",
+  "email": "altagracia.rodriguez55@example.com",
+  "phone": "829-555-4441",
+  "cedula": "000-5186414-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10057",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10057",
+  "name": "Esperanza Polanco",
+  "email": "esperanza.polanco56@example.com",
+  "phone": "849-555-3532",
+  "cedula": "000-4971793-2",
+  "tier": "business"
+ },
+ {
+  "id": "cl_ruta-azul_10058",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10058",
+  "name": "Leidy Jiménez",
+  "email": "leidy.jimenez57@example.com",
+  "phone": "829-555-1406",
+  "cedula": "000-4009172-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10059",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10059",
+  "name": "Mercedes Rosario",
+  "email": "mercedes.rosario58@example.com",
+  "phone": "829-555-3608",
+  "cedula": "000-2813543-6",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ruta-azul_10060",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10060",
+  "name": "Nathalie Guzmán",
+  "email": "nathalie.guzman59@example.com",
+  "phone": "809-555-4269",
+  "cedula": "000-8722606-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10061",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10061",
+  "name": "Leidy Rosario",
+  "email": "leidy.rosario60@example.com",
+  "phone": "809-555-1387",
+  "cedula": "000-4240180-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10062",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10062",
+  "name": "Nathalie Martínez",
+  "email": "nathalie.martinez61@example.com",
+  "phone": "829-555-6753",
+  "cedula": "000-9546409-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10063",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10063",
+  "name": "Starlin Núñez",
+  "email": "starlin.nunez62@example.com",
+  "phone": "829-555-1452",
+  "cedula": "000-2935113-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10064",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10064",
+  "name": "Miguel Rodríguez",
+  "email": "miguel.rodriguez63@example.com",
+  "phone": "809-555-8119",
+  "cedula": "000-6799667-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10065",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10065",
+  "name": "Manuel Santos",
+  "email": "manuel.santos64@example.com",
+  "phone": "829-555-4114",
+  "cedula": "000-5273534-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10066",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10066",
+  "name": "María Mejía",
+  "email": "maria.mejia65@example.com",
+  "phone": "849-555-4228",
+  "cedula": "000-7110622-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10067",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10067",
+  "name": "Dulce Vargas",
+  "email": "dulce.vargas66@example.com",
+  "phone": "849-555-6143",
+  "cedula": "000-3090865-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10068",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10068",
+  "name": "Dulce Polanco",
+  "email": "dulce.polanco67@example.com",
+  "phone": "829-555-7592",
+  "cedula": "000-5960271-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10069",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10069",
+  "name": "Mercedes Castillo",
+  "email": "mercedes.castillo68@example.com",
+  "phone": "849-555-3851",
+  "cedula": "000-6049101-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10070",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10070",
+  "name": "María Báez",
+  "email": "maria.baez69@example.com",
+  "phone": "829-555-4443",
+  "cedula": "000-8212326-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10071",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10071",
+  "name": "Ramón Tavárez",
+  "email": "ramon.tavarez70@example.com",
+  "phone": "829-555-8244",
+  "cedula": "000-4585314-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10072",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10072",
+  "name": "Joel Jiménez",
+  "email": "joel.jimenez71@example.com",
+  "phone": "849-555-2389",
+  "cedula": "000-5761145-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10073",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10073",
+  "name": "Yaneris Vargas",
+  "email": "yaneris.vargas72@example.com",
+  "phone": "809-555-4848",
+  "cedula": "000-6207974-3",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ruta-azul_10074",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10074",
+  "name": "Luis Pérez",
+  "email": "luis.perez73@example.com",
+  "phone": "809-555-5011",
+  "cedula": "000-8971465-9",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ruta-azul_10075",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10075",
+  "name": "Juan Tavárez",
+  "email": "juan.tavarez74@example.com",
+  "phone": "829-555-4185",
+  "cedula": "000-7442089-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10076",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10076",
+  "name": "Luis Pérez",
+  "email": "luis.perez75@example.com",
+  "phone": "809-555-7965",
+  "cedula": "000-4671545-2",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ruta-azul_10077",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10077",
+  "name": "Freddy Mejía",
+  "email": "freddy.mejia76@example.com",
+  "phone": "829-555-1822",
+  "cedula": "000-5180853-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10078",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10078",
+  "name": "Leidy Tavárez",
+  "email": "leidy.tavarez77@example.com",
+  "phone": "849-555-9702",
+  "cedula": "000-6323376-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10079",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10079",
+  "name": "Margarita Mejía",
+  "email": "margarita.mejia78@example.com",
+  "phone": "829-555-9976",
+  "cedula": "000-8481188-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10080",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10080",
+  "name": "Yokasta Tavárez",
+  "email": "yokasta.tavarez79@example.com",
+  "phone": "829-555-5050",
+  "cedula": "000-5652512-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10081",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10081",
+  "name": "Rosa Almonte",
+  "email": "rosa.almonte80@example.com",
+  "phone": "829-555-2269",
+  "cedula": "000-5793722-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10082",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10082",
+  "name": "Ramón Núñez",
+  "email": "ramon.nunez81@example.com",
+  "phone": "809-555-3267",
+  "cedula": "000-3530518-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10083",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10083",
+  "name": "Luis Peña",
+  "email": "luis.pena82@example.com",
+  "phone": "809-555-7797",
+  "cedula": "000-7838382-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10084",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10084",
+  "name": "Mercedes Rodríguez",
+  "email": "mercedes.rodriguez83@example.com",
+  "phone": "809-555-7883",
+  "cedula": "000-7534336-9",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ruta-azul_10085",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10085",
+  "name": "María Paulino",
+  "email": "maria.paulino84@example.com",
+  "phone": "829-555-8814",
+  "cedula": "000-1098919-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10086",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10086",
+  "name": "Francisco Polanco",
+  "email": "francisco.polanco85@example.com",
+  "phone": "849-555-9947",
+  "cedula": "000-4700025-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10087",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10087",
+  "name": "Mercedes Guzmán",
+  "email": "mercedes.guzman86@example.com",
+  "phone": "809-555-7371",
+  "cedula": "000-6639317-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10088",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10088",
+  "name": "Starlin Tavárez",
+  "email": "starlin.tavarez87@example.com",
+  "phone": "809-555-9751",
+  "cedula": "000-1452421-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10089",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10089",
+  "name": "Dulce Pérez",
+  "email": "dulce.perez88@example.com",
+  "phone": "809-555-8022",
+  "cedula": "000-3276659-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10090",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10090",
+  "name": "Miguel Castillo",
+  "email": "miguel.castillo89@example.com",
+  "phone": "829-555-4467",
+  "cedula": "000-8628588-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10091",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10091",
+  "name": "Joel Castillo",
+  "email": "joel.castillo90@example.com",
+  "phone": "829-555-7906",
+  "cedula": "000-5232413-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10092",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10092",
+  "name": "Margarita Núñez",
+  "email": "margarita.nunez91@example.com",
+  "phone": "809-555-6733",
+  "cedula": "000-4761823-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10093",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10093",
+  "name": "Héctor Rodríguez",
+  "email": "hector.rodriguez92@example.com",
+  "phone": "809-555-5051",
+  "cedula": "000-4344717-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10094",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10094",
+  "name": "Rosa Reyes",
+  "email": "rosa.reyes93@example.com",
+  "phone": "829-555-2874",
+  "cedula": "000-4656838-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10095",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10095",
+  "name": "Danilo De la Cruz",
+  "email": "danilo.de.la.cruz94@example.com",
+  "phone": "809-555-2876",
+  "cedula": "000-3747534-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10096",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10096",
+  "name": "María Báez",
+  "email": "maria.baez95@example.com",
+  "phone": "849-555-7149",
+  "cedula": "000-7654757-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10097",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10097",
+  "name": "Freddy Rosario",
+  "email": "freddy.rosario96@example.com",
+  "phone": "809-555-5941",
+  "cedula": "000-3030966-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10098",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10098",
+  "name": "Altagracia Núñez",
+  "email": "altagracia.nunez97@example.com",
+  "phone": "829-555-7071",
+  "cedula": "000-2156902-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10099",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10099",
+  "name": "María Polanco",
+  "email": "maria.polanco98@example.com",
+  "phone": "829-555-2729",
+  "cedula": "000-8273315-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10100",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10100",
+  "name": "Starlin Tavárez",
+  "email": "starlin.tavarez99@example.com",
+  "phone": "849-555-3506",
+  "cedula": "000-8306261-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10101",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10101",
+  "name": "Héctor Almonte",
+  "email": "hector.almonte100@example.com",
+  "phone": "849-555-9817",
+  "cedula": "000-9111742-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10102",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10102",
+  "name": "Margarita Paulino",
+  "email": "margarita.paulino101@example.com",
+  "phone": "829-555-6280",
+  "cedula": "000-5118725-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10103",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10103",
+  "name": "Rafael Rosario",
+  "email": "rafael.rosario102@example.com",
+  "phone": "829-555-7209",
+  "cedula": "000-6643798-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10104",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10104",
+  "name": "Ramón Jiménez",
+  "email": "ramon.jimenez103@example.com",
+  "phone": "829-555-4475",
+  "cedula": "000-6952975-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10105",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10105",
+  "name": "Joel Batista",
+  "email": "joel.batista104@example.com",
+  "phone": "849-555-5526",
+  "cedula": "000-1170307-8",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ruta-azul_10106",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10106",
+  "name": "Juan Rosario",
+  "email": "juan.rosario105@example.com",
+  "phone": "849-555-7658",
+  "cedula": "000-9196976-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10107",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10107",
+  "name": "Freddy Guzmán",
+  "email": "freddy.guzman106@example.com",
+  "phone": "849-555-9041",
+  "cedula": "000-8519121-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10108",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10108",
+  "name": "Rosa Castillo",
+  "email": "rosa.castillo107@example.com",
+  "phone": "849-555-4986",
+  "cedula": "000-6137284-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10109",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10109",
+  "name": "Esperanza Mejía",
+  "email": "esperanza.mejia108@example.com",
+  "phone": "829-555-7971",
+  "cedula": "000-6549757-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10110",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10110",
+  "name": "Miguel Báez",
+  "email": "miguel.baez109@example.com",
+  "phone": "829-555-4777",
+  "cedula": "000-3024269-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10111",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10111",
+  "name": "Margarita Núñez",
+  "email": "margarita.nunez110@example.com",
+  "phone": "849-555-4033",
+  "cedula": "000-4213524-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10112",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10112",
+  "name": "Miguel Paulino",
+  "email": "miguel.paulino111@example.com",
+  "phone": "849-555-5636",
+  "cedula": "000-2686548-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10113",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10113",
+  "name": "Altagracia Jiménez",
+  "email": "altagracia.jimenez112@example.com",
+  "phone": "829-555-1231",
+  "cedula": "000-9961299-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10114",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10114",
+  "name": "José Núñez",
+  "email": "jose.nunez113@example.com",
+  "phone": "829-555-3068",
+  "cedula": "000-9235577-1",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ruta-azul_10115",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10115",
+  "name": "Wilson Báez",
+  "email": "wilson.baez114@example.com",
+  "phone": "829-555-8843",
+  "cedula": "000-8389840-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10116",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10116",
+  "name": "José Almonte",
+  "email": "jose.almonte115@example.com",
+  "phone": "829-555-2869",
+  "cedula": "000-2096280-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10117",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10117",
+  "name": "Wilson Rodríguez",
+  "email": "wilson.rodriguez116@example.com",
+  "phone": "809-555-3444",
+  "cedula": "000-6097514-1",
+  "tier": "business"
+ },
+ {
+  "id": "cl_ruta-azul_10118",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10118",
+  "name": "Ana Núñez",
+  "email": "ana.nunez117@example.com",
+  "phone": "829-555-4697",
+  "cedula": "000-9767312-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10119",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10119",
+  "name": "Rafael Báez",
+  "email": "rafael.baez118@example.com",
+  "phone": "849-555-8025",
+  "cedula": "000-6123430-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ruta-azul_10120",
+  "tenant_id": "ruta-azul",
+  "casillero": "RA-10120",
+  "name": "Yaneris Santos",
+  "email": "yaneris.santos119@example.com",
+  "phone": "809-555-4457",
+  "cedula": "000-5440025-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10001",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10001",
+  "name": "Carmen Núñez",
+  "email": "carmen.nunez0@example.com",
+  "phone": "809-555-3564",
+  "cedula": "000-1044891-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10002",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10002",
+  "name": "Yaneris Guzmán",
+  "email": "yaneris.guzman1@example.com",
+  "phone": "829-555-1534",
+  "cedula": "000-4883526-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10003",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10003",
+  "name": "Freddy Tavárez",
+  "email": "freddy.tavarez2@example.com",
+  "phone": "809-555-4824",
+  "cedula": "000-5438490-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10004",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10004",
+  "name": "Yohanna Peña",
+  "email": "yohanna.pena3@example.com",
+  "phone": "829-555-2880",
+  "cedula": "000-4771676-2",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ambar-box_10005",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10005",
+  "name": "Starlin Reyes",
+  "email": "starlin.reyes4@example.com",
+  "phone": "809-555-1977",
+  "cedula": "000-3783722-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10006",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10006",
+  "name": "Starlin Paulino",
+  "email": "starlin.paulino5@example.com",
+  "phone": "829-555-8195",
+  "cedula": "000-3086308-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10007",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10007",
+  "name": "Freddy Castillo",
+  "email": "freddy.castillo6@example.com",
+  "phone": "829-555-9199",
+  "cedula": "000-9284509-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10008",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10008",
+  "name": "José Polanco",
+  "email": "jose.polanco7@example.com",
+  "phone": "849-555-6280",
+  "cedula": "000-5200476-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10009",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10009",
+  "name": "Dulce Paulino",
+  "email": "dulce.paulino8@example.com",
+  "phone": "849-555-1339",
+  "cedula": "000-5521644-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10010",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10010",
+  "name": "Danilo Jiménez",
+  "email": "danilo.jimenez9@example.com",
+  "phone": "829-555-9502",
+  "cedula": "000-8419378-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10011",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10011",
+  "name": "Wilson Polanco",
+  "email": "wilson.polanco10@example.com",
+  "phone": "849-555-9056",
+  "cedula": "000-2530793-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10012",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10012",
+  "name": "Ramón Vargas",
+  "email": "ramon.vargas11@example.com",
+  "phone": "849-555-2713",
+  "cedula": "000-3698193-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10013",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10013",
+  "name": "Yokasta Báez",
+  "email": "yokasta.baez12@example.com",
+  "phone": "849-555-7561",
+  "cedula": "000-1615675-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10014",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10014",
+  "name": "Miguel Vargas",
+  "email": "miguel.vargas13@example.com",
+  "phone": "809-555-7622",
+  "cedula": "000-9633492-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10015",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10015",
+  "name": "Esperanza Tavárez",
+  "email": "esperanza.tavarez14@example.com",
+  "phone": "829-555-1888",
+  "cedula": "000-4147112-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10016",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10016",
+  "name": "Danilo Guzmán",
+  "email": "danilo.guzman15@example.com",
+  "phone": "849-555-8242",
+  "cedula": "000-1865901-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10017",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10017",
+  "name": "Luis Báez",
+  "email": "luis.baez16@example.com",
+  "phone": "829-555-8941",
+  "cedula": "000-3037191-0",
+  "tier": "business"
+ },
+ {
+  "id": "cl_ambar-box_10018",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10018",
+  "name": "Yaneris Rosario",
+  "email": "yaneris.rosario17@example.com",
+  "phone": "849-555-3594",
+  "cedula": "000-6213522-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10019",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10019",
+  "name": "Mercedes Martínez",
+  "email": "mercedes.martinez18@example.com",
+  "phone": "809-555-2858",
+  "cedula": "000-8741810-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10020",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10020",
+  "name": "Luis Guzmán",
+  "email": "luis.guzman19@example.com",
+  "phone": "849-555-5781",
+  "cedula": "000-9537455-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10021",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10021",
+  "name": "Yokasta Guzmán",
+  "email": "yokasta.guzman20@example.com",
+  "phone": "809-555-8483",
+  "cedula": "000-3426689-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10022",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10022",
+  "name": "Yaneris Mejía",
+  "email": "yaneris.mejia21@example.com",
+  "phone": "849-555-3236",
+  "cedula": "000-2171218-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10023",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10023",
+  "name": "Nathalie Polanco",
+  "email": "nathalie.polanco22@example.com",
+  "phone": "829-555-9318",
+  "cedula": "000-5482413-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10024",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10024",
+  "name": "Yudelka Paulino",
+  "email": "yudelka.paulino23@example.com",
+  "phone": "849-555-9022",
+  "cedula": "000-3493017-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10025",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10025",
+  "name": "Altagracia Vargas",
+  "email": "altagracia.vargas24@example.com",
+  "phone": "849-555-9903",
+  "cedula": "000-7328534-7",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ambar-box_10026",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10026",
+  "name": "Nathalie Peña",
+  "email": "nathalie.pena25@example.com",
+  "phone": "849-555-4912",
+  "cedula": "000-7425184-3",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ambar-box_10027",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10027",
+  "name": "Mercedes Rodríguez",
+  "email": "mercedes.rodriguez26@example.com",
+  "phone": "829-555-8749",
+  "cedula": "000-7395997-6",
+  "tier": "business"
+ },
+ {
+  "id": "cl_ambar-box_10028",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10028",
+  "name": "Leidy Reyes",
+  "email": "leidy.reyes27@example.com",
+  "phone": "829-555-1606",
+  "cedula": "000-3118060-8",
+  "tier": "business"
+ },
+ {
+  "id": "cl_ambar-box_10029",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10029",
+  "name": "Ramón Santos",
+  "email": "ramon.santos28@example.com",
+  "phone": "829-555-2633",
+  "cedula": "000-9823994-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10030",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10030",
+  "name": "Luis Polanco",
+  "email": "luis.polanco29@example.com",
+  "phone": "849-555-3529",
+  "cedula": "000-2255409-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10031",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10031",
+  "name": "Miguel Vargas",
+  "email": "miguel.vargas30@example.com",
+  "phone": "849-555-7512",
+  "cedula": "000-2347467-5",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ambar-box_10032",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10032",
+  "name": "Nathalie Núñez",
+  "email": "nathalie.nunez31@example.com",
+  "phone": "829-555-6188",
+  "cedula": "000-9186400-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10033",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10033",
+  "name": "Juan Rosario",
+  "email": "juan.rosario32@example.com",
+  "phone": "849-555-5708",
+  "cedula": "000-4816586-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10034",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10034",
+  "name": "Ana Santos",
+  "email": "ana.santos33@example.com",
+  "phone": "829-555-3725",
+  "cedula": "000-6024207-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10035",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10035",
+  "name": "Leidy Rodríguez",
+  "email": "leidy.rodriguez34@example.com",
+  "phone": "829-555-6873",
+  "cedula": "000-7288789-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10036",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10036",
+  "name": "Manuel Polanco",
+  "email": "manuel.polanco35@example.com",
+  "phone": "849-555-3950",
+  "cedula": "000-3851852-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10037",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10037",
+  "name": "Nathalie Castillo",
+  "email": "nathalie.castillo36@example.com",
+  "phone": "849-555-4945",
+  "cedula": "000-9349470-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10038",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10038",
+  "name": "Rafael Almonte",
+  "email": "rafael.almonte37@example.com",
+  "phone": "829-555-5183",
+  "cedula": "000-1157662-7",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ambar-box_10039",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10039",
+  "name": "Dulce Núñez",
+  "email": "dulce.nunez38@example.com",
+  "phone": "809-555-2210",
+  "cedula": "000-8410995-5",
+  "tier": "business"
+ },
+ {
+  "id": "cl_ambar-box_10040",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10040",
+  "name": "Yudelka Polanco",
+  "email": "yudelka.polanco39@example.com",
+  "phone": "849-555-5097",
+  "cedula": "000-8664433-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10041",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10041",
+  "name": "Francisco Guzmán",
+  "email": "francisco.guzman40@example.com",
+  "phone": "809-555-4886",
+  "cedula": "000-7398231-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10042",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10042",
+  "name": "Yudelka Báez",
+  "email": "yudelka.baez41@example.com",
+  "phone": "809-555-7484",
+  "cedula": "000-5605016-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10043",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10043",
+  "name": "Dulce Rodríguez",
+  "email": "dulce.rodriguez42@example.com",
+  "phone": "849-555-9138",
+  "cedula": "000-5801541-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10044",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10044",
+  "name": "Altagracia Rosario",
+  "email": "altagracia.rosario43@example.com",
+  "phone": "849-555-4115",
+  "cedula": "000-5204819-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10045",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10045",
+  "name": "Joel Rodríguez",
+  "email": "joel.rodriguez44@example.com",
+  "phone": "829-555-8222",
+  "cedula": "000-1559763-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10046",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10046",
+  "name": "Luis Martínez",
+  "email": "luis.martinez45@example.com",
+  "phone": "829-555-6352",
+  "cedula": "000-7970985-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10047",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10047",
+  "name": "Leidy Núñez",
+  "email": "leidy.nunez46@example.com",
+  "phone": "829-555-9697",
+  "cedula": "000-9418719-4",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ambar-box_10048",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10048",
+  "name": "Miguel Guzmán",
+  "email": "miguel.guzman47@example.com",
+  "phone": "829-555-6549",
+  "cedula": "000-2932227-7",
+  "tier": "business"
+ },
+ {
+  "id": "cl_ambar-box_10049",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10049",
+  "name": "Luis Rosario",
+  "email": "luis.rosario48@example.com",
+  "phone": "849-555-7511",
+  "cedula": "000-7136687-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10050",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10050",
+  "name": "María Almonte",
+  "email": "maria.almonte49@example.com",
+  "phone": "849-555-3024",
+  "cedula": "000-8630043-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10051",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10051",
+  "name": "Dulce Almonte",
+  "email": "dulce.almonte50@example.com",
+  "phone": "849-555-7242",
+  "cedula": "000-7232293-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10052",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10052",
+  "name": "Yokasta Pérez",
+  "email": "yokasta.perez51@example.com",
+  "phone": "849-555-6374",
+  "cedula": "000-4713925-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10053",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10053",
+  "name": "Rafael Báez",
+  "email": "rafael.baez52@example.com",
+  "phone": "849-555-7689",
+  "cedula": "000-2957497-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10054",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10054",
+  "name": "José Báez",
+  "email": "jose.baez53@example.com",
+  "phone": "829-555-2902",
+  "cedula": "000-2630611-3",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ambar-box_10055",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10055",
+  "name": "Luis Castillo",
+  "email": "luis.castillo54@example.com",
+  "phone": "829-555-7078",
+  "cedula": "000-8031780-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10056",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10056",
+  "name": "Luis Polanco",
+  "email": "luis.polanco55@example.com",
+  "phone": "849-555-2622",
+  "cedula": "000-9209880-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10057",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10057",
+  "name": "Miguel Rodríguez",
+  "email": "miguel.rodriguez56@example.com",
+  "phone": "849-555-7070",
+  "cedula": "000-4645180-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10058",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10058",
+  "name": "Rosa De la Cruz",
+  "email": "rosa.de.la.cruz57@example.com",
+  "phone": "809-555-7018",
+  "cedula": "000-7017548-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10059",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10059",
+  "name": "Pedro Santos",
+  "email": "pedro.santos58@example.com",
+  "phone": "829-555-2501",
+  "cedula": "000-4558545-9",
+  "tier": "business"
+ },
+ {
+  "id": "cl_ambar-box_10060",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10060",
+  "name": "José Vargas",
+  "email": "jose.vargas59@example.com",
+  "phone": "809-555-3063",
+  "cedula": "000-4442778-1",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ambar-box_10061",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10061",
+  "name": "Esperanza Peña",
+  "email": "esperanza.pena60@example.com",
+  "phone": "849-555-4538",
+  "cedula": "000-4909069-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10062",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10062",
+  "name": "Leidy Batista",
+  "email": "leidy.batista61@example.com",
+  "phone": "809-555-5542",
+  "cedula": "000-3427461-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10063",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10063",
+  "name": "Leidy Jiménez",
+  "email": "leidy.jimenez62@example.com",
+  "phone": "809-555-1422",
+  "cedula": "000-3211291-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10064",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10064",
+  "name": "Leidy Rosario",
+  "email": "leidy.rosario63@example.com",
+  "phone": "849-555-6304",
+  "cedula": "000-1264762-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10065",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10065",
+  "name": "Luis Polanco",
+  "email": "luis.polanco64@example.com",
+  "phone": "849-555-2862",
+  "cedula": "000-2066326-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10066",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10066",
+  "name": "Altagracia Mejía",
+  "email": "altagracia.mejia65@example.com",
+  "phone": "849-555-2786",
+  "cedula": "000-8583392-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10067",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10067",
+  "name": "Yaneris Rodríguez",
+  "email": "yaneris.rodriguez66@example.com",
+  "phone": "849-555-9543",
+  "cedula": "000-6060517-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10068",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10068",
+  "name": "María Rodríguez",
+  "email": "maria.rodriguez67@example.com",
+  "phone": "829-555-7580",
+  "cedula": "000-8151684-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10069",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10069",
+  "name": "Yohanna Tavárez",
+  "email": "yohanna.tavarez68@example.com",
+  "phone": "809-555-2323",
+  "cedula": "000-6404139-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10070",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10070",
+  "name": "Luis Almonte",
+  "email": "luis.almonte69@example.com",
+  "phone": "849-555-9984",
+  "cedula": "000-6455706-6",
+  "tier": "business"
+ },
+ {
+  "id": "cl_ambar-box_10071",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10071",
+  "name": "Manuel Báez",
+  "email": "manuel.baez70@example.com",
+  "phone": "829-555-9282",
+  "cedula": "000-8217547-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10072",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10072",
+  "name": "Ana Núñez",
+  "email": "ana.nunez71@example.com",
+  "phone": "849-555-4522",
+  "cedula": "000-8215376-7",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ambar-box_10073",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10073",
+  "name": "Mercedes Vargas",
+  "email": "mercedes.vargas72@example.com",
+  "phone": "829-555-7532",
+  "cedula": "000-7979148-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10074",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10074",
+  "name": "Ramón Almonte",
+  "email": "ramon.almonte73@example.com",
+  "phone": "829-555-3500",
+  "cedula": "000-8956894-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10075",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10075",
+  "name": "Juan Martínez",
+  "email": "juan.martinez74@example.com",
+  "phone": "829-555-2582",
+  "cedula": "000-7251976-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10076",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10076",
+  "name": "Wilson Núñez",
+  "email": "wilson.nunez75@example.com",
+  "phone": "849-555-6400",
+  "cedula": "000-3050700-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10077",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10077",
+  "name": "Dulce Polanco",
+  "email": "dulce.polanco76@example.com",
+  "phone": "849-555-1842",
+  "cedula": "000-5825620-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10078",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10078",
+  "name": "Ana Paulino",
+  "email": "ana.paulino77@example.com",
+  "phone": "849-555-4485",
+  "cedula": "000-3595941-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10079",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10079",
+  "name": "Ana De la Cruz",
+  "email": "ana.de.la.cruz78@example.com",
+  "phone": "849-555-7022",
+  "cedula": "000-2927455-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10080",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10080",
+  "name": "Leidy Polanco",
+  "email": "leidy.polanco79@example.com",
+  "phone": "849-555-1430",
+  "cedula": "000-5487028-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10081",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10081",
+  "name": "Freddy Báez",
+  "email": "freddy.baez80@example.com",
+  "phone": "829-555-6751",
+  "cedula": "000-1102438-2",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ambar-box_10082",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10082",
+  "name": "Wilson Castillo",
+  "email": "wilson.castillo81@example.com",
+  "phone": "809-555-3324",
+  "cedula": "000-1514340-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10083",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10083",
+  "name": "Pedro Castillo",
+  "email": "pedro.castillo82@example.com",
+  "phone": "829-555-8432",
+  "cedula": "000-6719285-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10084",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10084",
+  "name": "Margarita Vargas",
+  "email": "margarita.vargas83@example.com",
+  "phone": "849-555-2391",
+  "cedula": "000-1882629-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10085",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10085",
+  "name": "Yaneris Rodríguez",
+  "email": "yaneris.rodriguez84@example.com",
+  "phone": "849-555-2336",
+  "cedula": "000-5565128-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10086",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10086",
+  "name": "Yokasta Batista",
+  "email": "yokasta.batista85@example.com",
+  "phone": "829-555-7785",
+  "cedula": "000-5582979-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10087",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10087",
+  "name": "Ana De la Cruz",
+  "email": "ana.de.la.cruz86@example.com",
+  "phone": "829-555-2816",
+  "cedula": "000-5752087-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10088",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10088",
+  "name": "Dulce Báez",
+  "email": "dulce.baez87@example.com",
+  "phone": "809-555-4612",
+  "cedula": "000-7631419-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10089",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10089",
+  "name": "Pedro Báez",
+  "email": "pedro.baez88@example.com",
+  "phone": "809-555-3248",
+  "cedula": "000-5286905-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10090",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10090",
+  "name": "María Guzmán",
+  "email": "maria.guzman89@example.com",
+  "phone": "849-555-8055",
+  "cedula": "000-3947669-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10091",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10091",
+  "name": "Freddy Rosario",
+  "email": "freddy.rosario90@example.com",
+  "phone": "849-555-6802",
+  "cedula": "000-2209226-6",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ambar-box_10092",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10092",
+  "name": "José Polanco",
+  "email": "jose.polanco91@example.com",
+  "phone": "809-555-8532",
+  "cedula": "000-2306317-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10093",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10093",
+  "name": "Wilson Castillo",
+  "email": "wilson.castillo92@example.com",
+  "phone": "849-555-7843",
+  "cedula": "000-5857259-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10094",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10094",
+  "name": "Ramón Jiménez",
+  "email": "ramon.jimenez93@example.com",
+  "phone": "849-555-8538",
+  "cedula": "000-7070880-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10095",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10095",
+  "name": "Ana Rosario",
+  "email": "ana.rosario94@example.com",
+  "phone": "829-555-7560",
+  "cedula": "000-9790632-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10096",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10096",
+  "name": "Yudelka Vargas",
+  "email": "yudelka.vargas95@example.com",
+  "phone": "809-555-6456",
+  "cedula": "000-3820798-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10097",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10097",
+  "name": "Ana Mejía",
+  "email": "ana.mejia96@example.com",
+  "phone": "849-555-4176",
+  "cedula": "000-6861544-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10098",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10098",
+  "name": "Starlin Reyes",
+  "email": "starlin.reyes97@example.com",
+  "phone": "809-555-2684",
+  "cedula": "000-3456926-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10099",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10099",
+  "name": "Yaneris Reyes",
+  "email": "yaneris.reyes98@example.com",
+  "phone": "849-555-2234",
+  "cedula": "000-3972018-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10100",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10100",
+  "name": "Wilson Paulino",
+  "email": "wilson.paulino99@example.com",
+  "phone": "829-555-6295",
+  "cedula": "000-6303930-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10101",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10101",
+  "name": "Yokasta Tavárez",
+  "email": "yokasta.tavarez100@example.com",
+  "phone": "849-555-5961",
+  "cedula": "000-5608259-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10102",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10102",
+  "name": "Manuel Martínez",
+  "email": "manuel.martinez101@example.com",
+  "phone": "829-555-8565",
+  "cedula": "000-8581856-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10103",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10103",
+  "name": "Starlin Báez",
+  "email": "starlin.baez102@example.com",
+  "phone": "809-555-2479",
+  "cedula": "000-9507186-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10104",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10104",
+  "name": "Esperanza Rodríguez",
+  "email": "esperanza.rodriguez103@example.com",
+  "phone": "829-555-4084",
+  "cedula": "000-6394323-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10105",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10105",
+  "name": "Luis Rodríguez",
+  "email": "luis.rodriguez104@example.com",
+  "phone": "829-555-2695",
+  "cedula": "000-6761929-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10106",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10106",
+  "name": "Carmen Rodríguez",
+  "email": "carmen.rodriguez105@example.com",
+  "phone": "809-555-8172",
+  "cedula": "000-8372274-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10107",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10107",
+  "name": "Carmen De la Cruz",
+  "email": "carmen.de.la.cruz106@example.com",
+  "phone": "829-555-5634",
+  "cedula": "000-7499771-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10108",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10108",
+  "name": "Dulce Batista",
+  "email": "dulce.batista107@example.com",
+  "phone": "809-555-6482",
+  "cedula": "000-2105817-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10109",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10109",
+  "name": "Dulce Castillo",
+  "email": "dulce.castillo108@example.com",
+  "phone": "829-555-5128",
+  "cedula": "000-3522845-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10110",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10110",
+  "name": "Dulce Reyes",
+  "email": "dulce.reyes109@example.com",
+  "phone": "829-555-6082",
+  "cedula": "000-7575963-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10111",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10111",
+  "name": "Juan Báez",
+  "email": "juan.baez110@example.com",
+  "phone": "849-555-7171",
+  "cedula": "000-6510922-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10112",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10112",
+  "name": "Starlin Mejía",
+  "email": "starlin.mejia111@example.com",
+  "phone": "809-555-7937",
+  "cedula": "000-9531021-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10113",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10113",
+  "name": "Yudelka Jiménez",
+  "email": "yudelka.jimenez112@example.com",
+  "phone": "809-555-6598",
+  "cedula": "000-9158272-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10114",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10114",
+  "name": "Luis Reyes",
+  "email": "luis.reyes113@example.com",
+  "phone": "809-555-5846",
+  "cedula": "000-2696860-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10115",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10115",
+  "name": "Starlin Mejía",
+  "email": "starlin.mejia114@example.com",
+  "phone": "809-555-6517",
+  "cedula": "000-3198638-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10116",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10116",
+  "name": "Carmen Jiménez",
+  "email": "carmen.jimenez115@example.com",
+  "phone": "849-555-3712",
+  "cedula": "000-8342941-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10117",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10117",
+  "name": "Dulce Rosario",
+  "email": "dulce.rosario116@example.com",
+  "phone": "829-555-5668",
+  "cedula": "000-8531761-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10118",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10118",
+  "name": "Yudelka Guzmán",
+  "email": "yudelka.guzman117@example.com",
+  "phone": "809-555-7026",
+  "cedula": "000-8391997-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_ambar-box_10119",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10119",
+  "name": "Danilo Castillo",
+  "email": "danilo.castillo118@example.com",
+  "phone": "849-555-9641",
+  "cedula": "000-8023963-2",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_ambar-box_10120",
+  "tenant_id": "ambar-box",
+  "casillero": "AB-10120",
+  "name": "Leidy Batista",
+  "email": "leidy.batista119@example.com",
+  "phone": "809-555-5096",
+  "cedula": "000-1875431-7",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10001",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10001",
+  "name": "Esperanza Santos",
+  "email": "esperanza.santos0@example.com",
+  "phone": "849-555-9452",
+  "cedula": "000-3091745-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10002",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10002",
+  "name": "Carmen Almonte",
+  "email": "carmen.almonte1@example.com",
+  "phone": "829-555-9410",
+  "cedula": "000-3472100-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10003",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10003",
+  "name": "Yohanna Rosario",
+  "email": "yohanna.rosario2@example.com",
+  "phone": "829-555-6727",
+  "cedula": "000-1447451-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10004",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10004",
+  "name": "Manuel De la Cruz",
+  "email": "manuel.de.la.cruz3@example.com",
+  "phone": "809-555-7326",
+  "cedula": "000-2369112-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10005",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10005",
+  "name": "Ramón Santos",
+  "email": "ramon.santos4@example.com",
+  "phone": "849-555-6493",
+  "cedula": "000-3450300-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10006",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10006",
+  "name": "Yohanna Guzmán",
+  "email": "yohanna.guzman5@example.com",
+  "phone": "849-555-3273",
+  "cedula": "000-8870361-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10007",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10007",
+  "name": "Joel Martínez",
+  "email": "joel.martinez6@example.com",
+  "phone": "809-555-5193",
+  "cedula": "000-4618086-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10008",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10008",
+  "name": "Margarita Batista",
+  "email": "margarita.batista7@example.com",
+  "phone": "849-555-7934",
+  "cedula": "000-2865405-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10009",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10009",
+  "name": "Ana Rodríguez",
+  "email": "ana.rodriguez8@example.com",
+  "phone": "809-555-7878",
+  "cedula": "000-8669093-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10010",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10010",
+  "name": "Joel Guzmán",
+  "email": "joel.guzman9@example.com",
+  "phone": "849-555-9782",
+  "cedula": "000-1275739-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10011",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10011",
+  "name": "Freddy Reyes",
+  "email": "freddy.reyes10@example.com",
+  "phone": "829-555-8032",
+  "cedula": "000-1026245-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10012",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10012",
+  "name": "Wilson Polanco",
+  "email": "wilson.polanco11@example.com",
+  "phone": "809-555-2402",
+  "cedula": "000-9782613-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10013",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10013",
+  "name": "Manuel Núñez",
+  "email": "manuel.nunez12@example.com",
+  "phone": "849-555-9316",
+  "cedula": "000-1341153-6",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10014",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10014",
+  "name": "José Castillo",
+  "email": "jose.castillo13@example.com",
+  "phone": "829-555-5155",
+  "cedula": "000-1272499-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10015",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10015",
+  "name": "Altagracia Rosario",
+  "email": "altagracia.rosario14@example.com",
+  "phone": "849-555-2698",
+  "cedula": "000-6578736-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10016",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10016",
+  "name": "Esperanza Vargas",
+  "email": "esperanza.vargas15@example.com",
+  "phone": "849-555-3868",
+  "cedula": "000-8795078-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10017",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10017",
+  "name": "Leidy Reyes",
+  "email": "leidy.reyes16@example.com",
+  "phone": "809-555-8498",
+  "cedula": "000-1620485-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10018",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10018",
+  "name": "Leidy Peña",
+  "email": "leidy.pena17@example.com",
+  "phone": "809-555-6170",
+  "cedula": "000-6202210-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10019",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10019",
+  "name": "Starlin Núñez",
+  "email": "starlin.nunez18@example.com",
+  "phone": "829-555-5150",
+  "cedula": "000-1614394-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10020",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10020",
+  "name": "Nathalie Rodríguez",
+  "email": "nathalie.rodriguez19@example.com",
+  "phone": "849-555-6438",
+  "cedula": "000-5583814-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10021",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10021",
+  "name": "Mercedes Castillo",
+  "email": "mercedes.castillo20@example.com",
+  "phone": "849-555-8204",
+  "cedula": "000-7486822-5",
+  "tier": "business"
+ },
+ {
+  "id": "cl_coral-cargo_10022",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10022",
+  "name": "Yokasta Guzmán",
+  "email": "yokasta.guzman21@example.com",
+  "phone": "829-555-9507",
+  "cedula": "000-5474830-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10023",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10023",
+  "name": "Juan Polanco",
+  "email": "juan.polanco22@example.com",
+  "phone": "849-555-3956",
+  "cedula": "000-5928582-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10024",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10024",
+  "name": "Ramón Báez",
+  "email": "ramon.baez23@example.com",
+  "phone": "829-555-8305",
+  "cedula": "000-8149041-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10025",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10025",
+  "name": "Altagracia Tavárez",
+  "email": "altagracia.tavarez24@example.com",
+  "phone": "809-555-6776",
+  "cedula": "000-8297090-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10026",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10026",
+  "name": "Leidy Rodríguez",
+  "email": "leidy.rodriguez25@example.com",
+  "phone": "809-555-7655",
+  "cedula": "000-7095349-8",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10027",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10027",
+  "name": "Dulce Jiménez",
+  "email": "dulce.jimenez26@example.com",
+  "phone": "809-555-3339",
+  "cedula": "000-8351320-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10028",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10028",
+  "name": "Rosa De la Cruz",
+  "email": "rosa.de.la.cruz27@example.com",
+  "phone": "829-555-7272",
+  "cedula": "000-1543335-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10029",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10029",
+  "name": "Rafael De la Cruz",
+  "email": "rafael.de.la.cruz28@example.com",
+  "phone": "829-555-8273",
+  "cedula": "000-2289923-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10030",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10030",
+  "name": "Altagracia Castillo",
+  "email": "altagracia.castillo29@example.com",
+  "phone": "829-555-5566",
+  "cedula": "000-5187788-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10031",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10031",
+  "name": "Carmen Guzmán",
+  "email": "carmen.guzman30@example.com",
+  "phone": "849-555-7340",
+  "cedula": "000-2975701-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10032",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10032",
+  "name": "Freddy Tavárez",
+  "email": "freddy.tavarez31@example.com",
+  "phone": "809-555-5678",
+  "cedula": "000-9240971-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10033",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10033",
+  "name": "Nathalie Martínez",
+  "email": "nathalie.martinez32@example.com",
+  "phone": "829-555-3828",
+  "cedula": "000-8467726-1",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10034",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10034",
+  "name": "Nathalie Vargas",
+  "email": "nathalie.vargas33@example.com",
+  "phone": "849-555-6692",
+  "cedula": "000-2089496-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10035",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10035",
+  "name": "Joel Báez",
+  "email": "joel.baez34@example.com",
+  "phone": "809-555-3852",
+  "cedula": "000-7064832-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10036",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10036",
+  "name": "Pedro Reyes",
+  "email": "pedro.reyes35@example.com",
+  "phone": "809-555-9094",
+  "cedula": "000-1440972-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10037",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10037",
+  "name": "Altagracia Tavárez",
+  "email": "altagracia.tavarez36@example.com",
+  "phone": "849-555-3126",
+  "cedula": "000-2446455-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10038",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10038",
+  "name": "Freddy Guzmán",
+  "email": "freddy.guzman37@example.com",
+  "phone": "849-555-7730",
+  "cedula": "000-7869154-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10039",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10039",
+  "name": "Ramón Martínez",
+  "email": "ramon.martinez38@example.com",
+  "phone": "829-555-8632",
+  "cedula": "000-9679860-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10040",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10040",
+  "name": "Starlin Núñez",
+  "email": "starlin.nunez39@example.com",
+  "phone": "849-555-3981",
+  "cedula": "000-3164813-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10041",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10041",
+  "name": "Nathalie Rodríguez",
+  "email": "nathalie.rodriguez40@example.com",
+  "phone": "809-555-9488",
+  "cedula": "000-3567173-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10042",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10042",
+  "name": "Ramón Rosario",
+  "email": "ramon.rosario41@example.com",
+  "phone": "829-555-9501",
+  "cedula": "000-5765539-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10043",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10043",
+  "name": "Héctor Núñez",
+  "email": "hector.nunez42@example.com",
+  "phone": "829-555-3050",
+  "cedula": "000-6080553-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10044",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10044",
+  "name": "Manuel Jiménez",
+  "email": "manuel.jimenez43@example.com",
+  "phone": "849-555-3526",
+  "cedula": "000-3872269-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10045",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10045",
+  "name": "Yaneris Vargas",
+  "email": "yaneris.vargas44@example.com",
+  "phone": "849-555-1674",
+  "cedula": "000-1476028-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10046",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10046",
+  "name": "Héctor Paulino",
+  "email": "hector.paulino45@example.com",
+  "phone": "829-555-4453",
+  "cedula": "000-7989166-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10047",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10047",
+  "name": "Yokasta Núñez",
+  "email": "yokasta.nunez46@example.com",
+  "phone": "829-555-5949",
+  "cedula": "000-9102469-3",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10048",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10048",
+  "name": "Dulce Castillo",
+  "email": "dulce.castillo47@example.com",
+  "phone": "829-555-8430",
+  "cedula": "000-2224284-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10049",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10049",
+  "name": "Mercedes Guzmán",
+  "email": "mercedes.guzman48@example.com",
+  "phone": "829-555-4342",
+  "cedula": "000-6707484-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10050",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10050",
+  "name": "Nathalie Vargas",
+  "email": "nathalie.vargas49@example.com",
+  "phone": "849-555-6658",
+  "cedula": "000-7689354-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10051",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10051",
+  "name": "Manuel Núñez",
+  "email": "manuel.nunez50@example.com",
+  "phone": "809-555-6228",
+  "cedula": "000-5055688-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10052",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10052",
+  "name": "Rafael Rosario",
+  "email": "rafael.rosario51@example.com",
+  "phone": "809-555-2586",
+  "cedula": "000-1849015-4",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10053",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10053",
+  "name": "Nathalie Batista",
+  "email": "nathalie.batista52@example.com",
+  "phone": "829-555-5067",
+  "cedula": "000-3679315-5",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10054",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10054",
+  "name": "Margarita Vargas",
+  "email": "margarita.vargas53@example.com",
+  "phone": "809-555-3610",
+  "cedula": "000-9359508-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10055",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10055",
+  "name": "Joel Báez",
+  "email": "joel.baez54@example.com",
+  "phone": "829-555-1379",
+  "cedula": "000-2510773-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10056",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10056",
+  "name": "Rosa Peña",
+  "email": "rosa.pena55@example.com",
+  "phone": "849-555-6781",
+  "cedula": "000-1816348-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10057",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10057",
+  "name": "Yaneris Guzmán",
+  "email": "yaneris.guzman56@example.com",
+  "phone": "829-555-9793",
+  "cedula": "000-1137194-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10058",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10058",
+  "name": "Joel Almonte",
+  "email": "joel.almonte57@example.com",
+  "phone": "849-555-6992",
+  "cedula": "000-7765480-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10059",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10059",
+  "name": "José Paulino",
+  "email": "jose.paulino58@example.com",
+  "phone": "849-555-4189",
+  "cedula": "000-7082139-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10060",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10060",
+  "name": "Francisco Mejía",
+  "email": "francisco.mejia59@example.com",
+  "phone": "829-555-5582",
+  "cedula": "000-2993318-2",
+  "tier": "business"
+ },
+ {
+  "id": "cl_coral-cargo_10061",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10061",
+  "name": "Francisco De la Cruz",
+  "email": "francisco.de.la.cruz60@example.com",
+  "phone": "829-555-6990",
+  "cedula": "000-3420404-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10062",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10062",
+  "name": "Francisco Mejía",
+  "email": "francisco.mejia61@example.com",
+  "phone": "809-555-1742",
+  "cedula": "000-1652868-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10063",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10063",
+  "name": "Leidy Guzmán",
+  "email": "leidy.guzman62@example.com",
+  "phone": "849-555-8487",
+  "cedula": "000-3498809-9",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10064",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10064",
+  "name": "Luis Vargas",
+  "email": "luis.vargas63@example.com",
+  "phone": "849-555-6218",
+  "cedula": "000-3726331-6",
+  "tier": "business"
+ },
+ {
+  "id": "cl_coral-cargo_10065",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10065",
+  "name": "Margarita Báez",
+  "email": "margarita.baez64@example.com",
+  "phone": "849-555-6511",
+  "cedula": "000-9511333-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10066",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10066",
+  "name": "Freddy Paulino",
+  "email": "freddy.paulino65@example.com",
+  "phone": "829-555-8780",
+  "cedula": "000-1279121-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10067",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10067",
+  "name": "Ana Polanco",
+  "email": "ana.polanco66@example.com",
+  "phone": "849-555-6040",
+  "cedula": "000-1447065-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10068",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10068",
+  "name": "Héctor Paulino",
+  "email": "hector.paulino67@example.com",
+  "phone": "849-555-4728",
+  "cedula": "000-1861596-9",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10069",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10069",
+  "name": "Manuel Batista",
+  "email": "manuel.batista68@example.com",
+  "phone": "829-555-3421",
+  "cedula": "000-5063384-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10070",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10070",
+  "name": "Freddy Santos",
+  "email": "freddy.santos69@example.com",
+  "phone": "809-555-1310",
+  "cedula": "000-8399399-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10071",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10071",
+  "name": "Mercedes Peña",
+  "email": "mercedes.pena70@example.com",
+  "phone": "829-555-9221",
+  "cedula": "000-8912226-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10072",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10072",
+  "name": "Manuel Peña",
+  "email": "manuel.pena71@example.com",
+  "phone": "849-555-6325",
+  "cedula": "000-9025733-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10073",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10073",
+  "name": "Carmen Tavárez",
+  "email": "carmen.tavarez72@example.com",
+  "phone": "849-555-6608",
+  "cedula": "000-6943949-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10074",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10074",
+  "name": "Pedro Rosario",
+  "email": "pedro.rosario73@example.com",
+  "phone": "829-555-5890",
+  "cedula": "000-4772642-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10075",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10075",
+  "name": "Freddy Peña",
+  "email": "freddy.pena74@example.com",
+  "phone": "849-555-9011",
+  "cedula": "000-6319061-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10076",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10076",
+  "name": "Yohanna Almonte",
+  "email": "yohanna.almonte75@example.com",
+  "phone": "829-555-2996",
+  "cedula": "000-7370211-6",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10077",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10077",
+  "name": "Danilo Reyes",
+  "email": "danilo.reyes76@example.com",
+  "phone": "829-555-1689",
+  "cedula": "000-5825636-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10078",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10078",
+  "name": "Rafael Almonte",
+  "email": "rafael.almonte77@example.com",
+  "phone": "849-555-8849",
+  "cedula": "000-4590102-3",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10079",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10079",
+  "name": "Miguel Núñez",
+  "email": "miguel.nunez78@example.com",
+  "phone": "849-555-5450",
+  "cedula": "000-3303058-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10080",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10080",
+  "name": "Wilson Rosario",
+  "email": "wilson.rosario79@example.com",
+  "phone": "809-555-1831",
+  "cedula": "000-9909397-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10081",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10081",
+  "name": "José Santos",
+  "email": "jose.santos80@example.com",
+  "phone": "829-555-6411",
+  "cedula": "000-8925622-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10082",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10082",
+  "name": "Luis Pérez",
+  "email": "luis.perez81@example.com",
+  "phone": "849-555-3587",
+  "cedula": "000-7826774-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10083",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10083",
+  "name": "Pedro Báez",
+  "email": "pedro.baez82@example.com",
+  "phone": "829-555-5676",
+  "cedula": "000-1992583-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10084",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10084",
+  "name": "Rosa Núñez",
+  "email": "rosa.nunez83@example.com",
+  "phone": "849-555-1611",
+  "cedula": "000-3937099-6",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10085",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10085",
+  "name": "Carmen Rodríguez",
+  "email": "carmen.rodriguez84@example.com",
+  "phone": "829-555-9116",
+  "cedula": "000-4125790-4",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10086",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10086",
+  "name": "María Báez",
+  "email": "maria.baez85@example.com",
+  "phone": "849-555-2758",
+  "cedula": "000-6621073-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10087",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10087",
+  "name": "Héctor Núñez",
+  "email": "hector.nunez86@example.com",
+  "phone": "849-555-9092",
+  "cedula": "000-3251501-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10088",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10088",
+  "name": "Pedro Santos",
+  "email": "pedro.santos87@example.com",
+  "phone": "829-555-3662",
+  "cedula": "000-8699307-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10089",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10089",
+  "name": "María Vargas",
+  "email": "maria.vargas88@example.com",
+  "phone": "829-555-4164",
+  "cedula": "000-3944316-9",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10090",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10090",
+  "name": "Joel Castillo",
+  "email": "joel.castillo89@example.com",
+  "phone": "829-555-9442",
+  "cedula": "000-6501696-1",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10091",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10091",
+  "name": "Ana Jiménez",
+  "email": "ana.jimenez90@example.com",
+  "phone": "809-555-8822",
+  "cedula": "000-6429135-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10092",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10092",
+  "name": "Francisco Rosario",
+  "email": "francisco.rosario91@example.com",
+  "phone": "829-555-5374",
+  "cedula": "000-6530194-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10093",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10093",
+  "name": "Wilson Pérez",
+  "email": "wilson.perez92@example.com",
+  "phone": "829-555-6890",
+  "cedula": "000-4964499-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10094",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10094",
+  "name": "Rafael Báez",
+  "email": "rafael.baez93@example.com",
+  "phone": "809-555-7642",
+  "cedula": "000-9430894-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10095",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10095",
+  "name": "Héctor Báez",
+  "email": "hector.baez94@example.com",
+  "phone": "829-555-4618",
+  "cedula": "000-4676367-2",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10096",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10096",
+  "name": "Rafael Batista",
+  "email": "rafael.batista95@example.com",
+  "phone": "829-555-7813",
+  "cedula": "000-8899184-8",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10097",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10097",
+  "name": "Starlin Peña",
+  "email": "starlin.pena96@example.com",
+  "phone": "809-555-2341",
+  "cedula": "000-9816538-7",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10098",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10098",
+  "name": "Altagracia Martínez",
+  "email": "altagracia.martinez97@example.com",
+  "phone": "849-555-2838",
+  "cedula": "000-2036128-8",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10099",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10099",
+  "name": "Pedro Paulino",
+  "email": "pedro.paulino98@example.com",
+  "phone": "849-555-3455",
+  "cedula": "000-3760475-5",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10100",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10100",
+  "name": "Rafael Santos",
+  "email": "rafael.santos99@example.com",
+  "phone": "849-555-4365",
+  "cedula": "000-9201172-1",
+  "tier": "premium"
+ },
+ {
+  "id": "cl_coral-cargo_10101",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10101",
+  "name": "Rafael Rodríguez",
+  "email": "rafael.rodriguez100@example.com",
+  "phone": "829-555-3161",
+  "cedula": "000-9610869-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10102",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10102",
+  "name": "José Núñez",
+  "email": "jose.nunez101@example.com",
+  "phone": "829-555-6049",
+  "cedula": "000-1365247-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10103",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10103",
+  "name": "María Peña",
+  "email": "maria.pena102@example.com",
+  "phone": "849-555-2196",
+  "cedula": "000-1759836-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10104",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10104",
+  "name": "Juan Núñez",
+  "email": "juan.nunez103@example.com",
+  "phone": "809-555-2130",
+  "cedula": "000-8920040-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10105",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10105",
+  "name": "Carmen Reyes",
+  "email": "carmen.reyes104@example.com",
+  "phone": "849-555-7887",
+  "cedula": "000-7282411-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10106",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10106",
+  "name": "Yohanna Castillo",
+  "email": "yohanna.castillo105@example.com",
+  "phone": "829-555-2314",
+  "cedula": "000-3231198-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10107",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10107",
+  "name": "Esperanza Castillo",
+  "email": "esperanza.castillo106@example.com",
+  "phone": "849-555-3086",
+  "cedula": "000-4736121-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10108",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10108",
+  "name": "Yudelka Tavárez",
+  "email": "yudelka.tavarez107@example.com",
+  "phone": "849-555-9920",
+  "cedula": "000-8115687-8",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10109",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10109",
+  "name": "Rosa Rosario",
+  "email": "rosa.rosario108@example.com",
+  "phone": "829-555-6671",
+  "cedula": "000-3602504-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10110",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10110",
+  "name": "Joel Santos",
+  "email": "joel.santos109@example.com",
+  "phone": "809-555-7868",
+  "cedula": "000-1262492-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10111",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10111",
+  "name": "Ana Batista",
+  "email": "ana.batista110@example.com",
+  "phone": "809-555-8314",
+  "cedula": "000-1816653-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10112",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10112",
+  "name": "Francisco Tavárez",
+  "email": "francisco.tavarez111@example.com",
+  "phone": "809-555-9843",
+  "cedula": "000-4645172-0",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10113",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10113",
+  "name": "Yudelka Rosario",
+  "email": "yudelka.rosario112@example.com",
+  "phone": "849-555-6224",
+  "cedula": "000-6379867-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10114",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10114",
+  "name": "Luis Mejía",
+  "email": "luis.mejia113@example.com",
+  "phone": "809-555-7775",
+  "cedula": "000-6041569-4",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10115",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10115",
+  "name": "Wilson Jiménez",
+  "email": "wilson.jimenez114@example.com",
+  "phone": "849-555-7999",
+  "cedula": "000-9315137-0",
+  "tier": "business"
+ },
+ {
+  "id": "cl_coral-cargo_10116",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10116",
+  "name": "Héctor Castillo",
+  "email": "hector.castillo115@example.com",
+  "phone": "849-555-6222",
+  "cedula": "000-7984768-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10117",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10117",
+  "name": "Francisco Jiménez",
+  "email": "francisco.jimenez116@example.com",
+  "phone": "849-555-8758",
+  "cedula": "000-5042775-3",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10118",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10118",
+  "name": "Freddy Reyes",
+  "email": "freddy.reyes117@example.com",
+  "phone": "829-555-1944",
+  "cedula": "000-7923579-6",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10119",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10119",
+  "name": "Luis Castillo",
+  "email": "luis.castillo118@example.com",
+  "phone": "809-555-5177",
+  "cedula": "000-4411424-5",
+  "tier": "standard"
+ },
+ {
+  "id": "cl_coral-cargo_10120",
+  "tenant_id": "coral-cargo",
+  "casillero": "CC-10120",
+  "name": "Yohanna Tavárez",
+  "email": "yohanna.tavarez119@example.com",
+  "phone": "829-555-2514",
+  "cedula": "000-9986473-3",
+  "tier": "standard"
+ }
+]

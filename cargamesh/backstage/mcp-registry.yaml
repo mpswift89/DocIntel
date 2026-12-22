@@ -1,0 +1,87 @@
+# MCP Registry: the three CargaMesh MCP servers as catalog APIs. Transport: Streamable HTTP
+# (stateless, JSON responses). Auth: local = static bearer service token; GCP = Cloud Run IAM ID token.
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: mcp-crm-read
+  title: MCP · CRM read
+  description: Read-only courier CRM tools for agents.
+  tags: [mcp, streamable-http, read-only]
+  annotations:
+    mcp/transport: streamable-http
+    mcp/endpoint-local: http://127.0.0.1:8101/mcp
+spec:
+  type: mcp
+  lifecycle: experimental
+  owner: group:courier-platform
+  system: cargamesh
+  definition: |
+    server: mcp-crm-read
+    tools:
+      - get_tenant(tenant_id)
+      - resolve_consignee(tenant_id, consignee_label)        # messy warehouse labels -> casillero/client
+      - get_client_by_casillero(tenant_id, casillero)
+      - search_clients(tenant_id, query, limit)
+      - find_prealert(tenant_id, tracking)
+      - get_package(tenant_id, package_id?, tracking?)
+      - list_packages(tenant_id, status?, client_id?, query?, limit)
+      - find_related_shipments(tenant_id, client_id, window_hours, merchant?, exclude_tracking?)   # split-shipment detection
+      - get_rate_card(tenant_id)
+      - get_ops_stats(tenant_id)
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: mcp-crm-write
+  title: MCP · CRM write (guarded)
+  description: Idempotent CRM writes; guarded writes require a payload-bound HITL approval token.
+  tags: [mcp, streamable-http, writes, hitl]
+  annotations:
+    mcp/transport: streamable-http
+    mcp/endpoint-local: http://127.0.0.1:8102/mcp
+spec:
+  type: mcp
+  lifecycle: experimental
+  owner: group:courier-platform
+  system: cargamesh
+  definition: |
+    server: mcp-crm-write
+    conventions:
+      idempotency_key: required on every tool, >= 8 chars (run_id:action[:payload-digest])
+      errors: { ok: false, code: blocked | approval_required | invalid_request | crm_error, reasons, detail }
+    tools:
+      - register_package(...)
+      - set_package_hold(tenant_id, package_id, reason, note)
+      - mark_awaiting_approval(tenant_id, package_id)
+      - apply_valuation(tenant_id, package_id, payload, approval_token?)          # GUARDED
+      - create_billing_invoice(tenant_id, package_id, payload, approval_token?)   # GUARDED
+      - add_package_note(tenant_id, package_id, body, author?)
+      - get_write_policy()
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: mcp-tariff-kb
+  title: MCP · Tariff knowledge base
+  description: Hybrid RAG over synthetic DR customs rules (not legal advice) + duty/billing calculators.
+  tags: [mcp, streamable-http, rag]
+  annotations:
+    mcp/transport: streamable-http
+    mcp/endpoint-local: http://127.0.0.1:8103/mcp
+spec:
+  type: mcp
+  lifecycle: experimental
+  owner: group:courier-platform
+  system: cargamesh
+  definition: |
+    server: mcp-tariff-kb
+    tools:
+      - classify_item(description, k)
+      - search_tariff_kb(query, k)
+      - get_category(category)
+      - get_rules_summary()
+      - quote_duties(items, freight_usd)
+      - quote_billing(tenant_id, weight_lb, customs_value_usd, duties_usd, dims)
+    resources:
+      - kb://rules
+      - kb://policies/{id}

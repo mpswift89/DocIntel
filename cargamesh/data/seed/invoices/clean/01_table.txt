@@ -1,0 +1,10 @@
+COMMERCIAL INVOICE
+Merchant: ToyVerse (demo)
+Invoice No: INV-276-5585548
+Date: 12/14/2026
+
+Qty  Description                          Unit       Total
+1    Plush Teddy Bear                        15.30      15.30
+Subtotal                                                15.30
+Sales Tax                                                1.07
+TOTAL                                                   16.37

@@ -1,0 +1,5 @@
+[
+  {"id": "ruta-azul", "name": "Ruta Azul Courier (demo)", "city": "Santo Domingo", "casillero_prefix": "RA", "ncf_prefix": "B02", "active": true},
+  {"id": "ambar-box", "name": "Ámbar Box (demo)", "city": "Santiago de los Caballeros", "casillero_prefix": "AB", "ncf_prefix": "B02", "active": true},
+  {"id": "coral-cargo", "name": "Coral Cargo (demo)", "city": "Punta Cana", "casillero_prefix": "CC", "ncf_prefix": "B02", "active": true}
+]

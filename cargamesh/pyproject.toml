@@ -1,0 +1,64 @@
+[project]
+name = "cargamesh-workspace"
+version = "0.1.0"
+description = "CargaMesh — multi-tenant DR courier operations & CRM automation platform (uv workspace root)"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "cargamesh-common",
+    "crm-api",
+    "orchestrator",
+    "mcp-crm-read",
+    "mcp-crm-write",
+    "mcp-tariff-kb",
+    "cargamesh-evals",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = [
+    "libs/common",
+    "services/crm-api",
+    "services/orchestrator",
+    "mcp-servers/mcp-crm-read",
+    "mcp-servers/mcp-crm-write",
+    "mcp-servers/mcp-tariff-kb",
+    "evals",
+]
+
+[tool.uv.sources]
+cargamesh-common = { workspace = true }
+crm-api = { workspace = true }
+orchestrator = { workspace = true }
+mcp-crm-read = { workspace = true }
+mcp-crm-write = { workspace = true }
+mcp-tariff-kb = { workspace = true }
+cargamesh-evals = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = [
+    "libs/common/tests",
+    "services/crm-api/tests",
+    "mcp-servers/tests",
+    "services/orchestrator/tests",
+    "evals/tests",
+]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+ignore = ["E501", "B008"]

@@ -1,0 +1,9 @@
+ToyVerse (demo)
+Factura / Invoice 255-3738993
+Moneda: EUR
+
+1 x Plush Teddy Bear   14,80 €
+1 x Brake Pads Front Set Toyota Corolla   60,28 €
+Subtotal 75,08 €
+IVA 4,91 €
+Total 74,99 €

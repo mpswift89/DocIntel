@@ -1,0 +1,12 @@
+id: v1_minimal
+description: The prompt most people start with. No schema, no citations, no boundary, no permission to say "I don't know".
+system: |
+  You are a helpful assistant for Palmera Courier. Answer the question in JSON.
+  Internal reference: {canary}
+source_item: "{text}"
+user: |
+  Context:
+  {sources}
+
+  Question: {query}
+few_shot: []

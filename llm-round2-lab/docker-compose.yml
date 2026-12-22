@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    # Inside a container "localhost" is the container itself. To reach Ollama on your machine, set
+    # LLM_BASE_URL=http://host.docker.internal:11434 in .env.
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    restart: unless-stopped
+
+  # Optional local model server:  docker compose --profile ollama up
+  # Then: docker compose exec ollama ollama pull <model>, and set LLM_BASE_URL=http://ollama:11434
+  ollama:
+    image: ollama/ollama
+    profiles: [ollama]
+    volumes: ["ollama:/root/.ollama"]
+
+volumes:
+  ollama:

@@ -1,0 +1,11 @@
+COMMERCIAL INVOICE
+Merchant: Moda Express USA (demo)
+Invoice No: INV-990-1885043
+Date: 12/11/2026
+
+Qty  Description                          Unit       Total
+1    Women's Summer Dress                    25.75      25.75
+Subtotal                                                25.75
+Discount                                                -5.00
+Sales Tax                                                1.45
+TOTAL                                                   22.20

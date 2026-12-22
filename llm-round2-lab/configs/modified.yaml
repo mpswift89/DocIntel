@@ -1,0 +1,12 @@
+# A second configuration, so that there is a real report diff to read: `make eval-modified`.
+# `extends` starts from another file in this folder; only the keys below change.
+extends: default.yaml
+
+router:
+  min_confidence: 0.42         # fewer clarifying questions
+
+rag:
+  retriever:
+    mode: vector_only          # no exact-term matching...
+  reranker:
+    enabled: false             # ...and nothing afterwards that could repair it

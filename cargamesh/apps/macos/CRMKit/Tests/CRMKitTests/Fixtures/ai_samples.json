@@ -1,0 +1,1278 @@
+{
+ "GC43": {
+  "approval": {
+   "id": "apr_6768cca9373e",
+   "run_id": "run_26914cc794c14b7d",
+   "tenant_id": "ruta-azul",
+   "tracking": "TBA004242000430",
+   "status": "pending",
+   "reasons": [
+    "value_discrepancy"
+   ],
+   "summary": "Needs human review:\n- value discrepancy\nKey facts: customs=120.0, declared=50.0, bill=9.63",
+   "proposal": {
+    "package_id": "pkg_6621d5e817c9",
+    "client": {
+     "id": "cl_eval_043_4242",
+     "tenant_id": "ruta-azul",
+     "casillero": "RA-242043",
+     "name": "Eval Client 043",
+     "email": "eval43@example.com",
+     "phone": "809-555-0100",
+     "cedula": "000-0000000-0",
+     "tier": "standard"
+    },
+    "declared_value_usd": 50.0,
+    "invoice_value_usd": 120.0,
+    "customs_value_usd": 120.0,
+    "value_source": "invoice",
+    "review_notes": [
+     "invoice $120.00 vs declared $50.00 in pre-alert"
+    ],
+    "items": [
+     {
+      "description": "Leather Ankle Boots",
+      "qty": 1,
+      "value_usd": 120.0,
+      "category": "footwear",
+      "hs_code": "6404.11",
+      "arancel": 0.2,
+      "isc": 0.0,
+      "itbis_exempt": false,
+      "restriction": "none",
+      "restriction_note": "",
+      "confidence": 0.95,
+      "evidence": [
+       "boot",
+       "boots"
+      ]
+     }
+    ],
+    "duties": {
+     "customs_value_usd": 120.0,
+     "freight_usd": 4.5,
+     "de_minimis_applied": true,
+     "arancel_usd": 0.0,
+     "isc_usd": 0.0,
+     "itbis_usd": 0.0,
+     "total_duties_usd": 0.0,
+     "lines": [],
+     "rules_version": "dr-courier-synthetic-2026.12"
+    },
+    "billing": {
+     "actual_lb": 1.5,
+     "volumetric_lb": 1.93,
+     "billable_lb": 2.0,
+     "freight_usd": 4.5,
+     "fuel_usd": 0.36,
+     "handling_usd": 1.5,
+     "insurance_usd": 1.8,
+     "service_itbis_usd": 1.47,
+     "duties_usd": 0.0,
+     "total_usd": 9.63,
+     "total_dop": 582.62,
+     "fx_dop_per_usd": 60.5
+    },
+    "invoice": {
+     "merchant": "Moda Express USA (demo)",
+     "invoice_no": "112-5550000-0001",
+     "currency": "USD",
+     "fx_to_usd": 1.0,
+     "subtotal": 120.0,
+     "discount": 0.0,
+     "tax": 8.4,
+     "shipping": 0.0,
+     "total": 128.4,
+     "customs_value_usd": 120.0,
+     "confidence": 0.85,
+     "warnings": [],
+     "parser": "rules"
+    },
+    "invoice_text": "Order Confirmation\nSold by: Moda Express USA (demo)\nOrder #112-5550000-0001\nOrder Date: 12/10/2026\n\n1 x Leather Ankle Boots                    $120.00\n\nItem(s) Subtotal: $120.00\nEstimated tax to be collected: $8.40\nOrder Total: $128.40\n\nPayment: Visa ending in 4242"
+   },
+   "decision": null,
+   "created_at": "2026-12-18T17:54:12.702713Z",
+   "decided_at": null
+  },
+  "run": {
+   "id": "run_26914cc794c14b7d",
+   "tenant_id": "ruta-azul",
+   "batch_id": null,
+   "tracking": "TBA004242000430",
+   "status": "awaiting_approval",
+   "outcome": null,
+   "current_node": "review_gate",
+   "error": null,
+   "casillero": "RA-242043",
+   "client_name": "Eval Client 043",
+   "customs_value_usd": 120.0,
+   "duties_usd": 0.0,
+   "billing_total_usd": 9.63,
+   "review_reasons": [
+    "value_discrepancy"
+   ],
+   "hold_reason": null,
+   "categories": [
+    "footwear"
+   ],
+   "llm_cost_usd": 0.0,
+   "tool_calls": 9,
+   "duration_ms": 47.664874997281004,
+   "created_at": "2026-12-18T17:54:12.657236Z",
+   "updated_at": "2026-12-18T17:54:12.706069Z",
+   "state": {
+    "run_id": "run_26914cc794c14b7d",
+    "tenant_id": "ruta-azul",
+    "batch_id": null,
+    "scan": {
+     "tenant_id": "ruta-azul",
+     "tracking": "TBA004242000430",
+     "weight_lb": 1.5,
+     "length_in": 10.0,
+     "width_in": 8.0,
+     "height_in": 4.0,
+     "consignee_label": "RA 242043 EVAL CLIENT / 8400 NW 25TH ST DORAL FL",
+     "description": "",
+     "merchant": "ShopMart Online (demo)",
+     "received_at": "2026-12-18T17:54:12.655993Z"
+    },
+    "carrier": "amazon",
+    "client": {
+     "id": "cl_eval_043_4242",
+     "tenant_id": "ruta-azul",
+     "casillero": "RA-242043",
+     "name": "Eval Client 043",
+     "email": "eval43@example.com",
+     "phone": "809-555-0100",
+     "cedula": "000-0000000-0",
+     "tier": "standard"
+    },
+    "package_id": "pkg_6621d5e817c9",
+    "prealert": {
+     "id": "pa_eval_043_4242",
+     "tenant_id": "ruta-azul",
+     "client_id": "cl_eval_043_4242",
+     "tracking": "TBA004242000430",
+     "merchant": "ShopMart Online (demo)",
+     "declared_value_usd": 50.0,
+     "description": "",
+     "invoice_text": "Order Confirmation\nSold by: Moda Express USA (demo)\nOrder #112-5550000-0001\nOrder Date: 12/10/2026\n\n1 x Leather Ankle Boots                    $120.00\n\nItem(s) Subtotal: $120.00\nEstimated tax to be collected: $8.40\nOrder Total: $128.40\n\nPayment: Visa ending in 4242",
+     "created_at": "2026-12-18T17:54:12.655003Z"
+    },
+    "invoice": {
+     "merchant": "Moda Express USA (demo)",
+     "invoice_no": "112-5550000-0001",
+     "currency": "USD",
+     "fx_to_usd": 1.0,
+     "lines": [
+      {
+       "description": "Leather Ankle Boots",
+       "qty": 1,
+       "unit_price": null,
+       "line_total": 120.0
+      }
+     ],
+     "subtotal": 120.0,
+     "discount": 0.0,
+     "tax": 8.4,
+     "shipping": 0.0,
+     "total": 128.4,
+     "customs_value_usd": 120.0,
+     "confidence": 0.85,
+     "warnings": [],
+     "parser": "rules"
+    },
+    "declared_value_usd": 50.0,
+    "invoice_value_usd": 120.0,
+    "customs_value_usd": 120.0,
+    "value_source": "invoice",
+    "items": [
+     {
+      "description": "Leather Ankle Boots",
+      "qty": 1,
+      "value_usd": 120.0,
+      "category": "footwear",
+      "hs_code": "6404.11",
+      "arancel": 0.2,
+      "isc": 0.0,
+      "itbis_exempt": false,
+      "restriction": "none",
+      "restriction_note": "",
+      "confidence": 0.95,
+      "evidence": [
+       "boot",
+       "boots"
+      ]
+     }
+    ],
+    "review_reasons": [
+     "value_discrepancy"
+    ],
+    "review_notes": [
+     "invoice $120.00 vs declared $50.00 in pre-alert"
+    ],
+    "duties": {
+     "customs_value_usd": 120.0,
+     "freight_usd": 4.5,
+     "de_minimis_applied": true,
+     "arancel_usd": 0.0,
+     "isc_usd": 0.0,
+     "itbis_usd": 0.0,
+     "total_duties_usd": 0.0,
+     "lines": [],
+     "rules_version": "dr-courier-synthetic-2026.12"
+    },
+    "billing": {
+     "actual_lb": 1.5,
+     "volumetric_lb": 1.93,
+     "billable_lb": 2.0,
+     "freight_usd": 4.5,
+     "fuel_usd": 0.36,
+     "handling_usd": 1.5,
+     "insurance_usd": 1.8,
+     "service_itbis_usd": 1.47,
+     "duties_usd": 0.0,
+     "total_usd": 9.63,
+     "total_dop": 582.62,
+     "fx_dop_per_usd": 60.5
+    },
+    "hold": null,
+    "approval": null,
+    "approval_tokens": {},
+    "commit_plan": null,
+    "billing_invoice": null,
+    "notification": null,
+    "outcome": null,
+    "flags": []
+   },
+   "steps": [
+    {
+     "id": "s0",
+     "index": 0,
+     "node": "intake",
+     "label": "Warehouse intake",
+     "status": "ok",
+     "summary": "AMAZON TBA004242000430 \u2192 RA-242043 Eval Client 043",
+     "output": {
+      "carrier": "amazon",
+      "package_id": "pkg_6621d5e817c9",
+      "casillero": "RA-242043"
+     },
+     "started_at": "2026-12-18T17:54:12.658565+00:00",
+     "duration_ms": 24.0,
+     "tool_calls": [
+      {
+       "server": "crm_read",
+       "tool": "resolve_consignee",
+       "args": {
+        "tenant_id": "ruta-azul",
+        "consignee_label": "RA 242043 EVAL CLIENT / 8400 NW 25TH ST DORAL FL"
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 18.4
+      },
+      {
+       "server": "crm_write",
+       "tool": "register_package",
+       "args": {
+        "tenant_id": "ruta-azul",
+        "idempotency_key": "run_26914cc794c14b7d:register",
+        "tracking": "TBA004242000430",
+        "weight_lb": 1.5,
+        "carrier": "amazon",
+        "merchant": "ShopMart Online (demo)",
+        "description": "",
+        "length_in": 10.0,
+        "width_in": 8.0,
+        "height_in": 4.0,
+        "received_at": "2026-12-18T17:54:12.655993+00:00",
+        "client_id": "cl_eval_043_4242",
+        "casillero": "RA-242043"
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 5.5
+      }
+     ],
+     "llm_calls": [],
+     "next": "prealert_match"
+    },
+    {
+     "id": "s1",
+     "index": 1,
+     "node": "prealert_match",
+     "label": "Pre-alert match",
+     "status": "ok",
+     "summary": "Pre-alert found: ShopMart Online (demo), declared $50.00, invoice attached",
+     "output": {
+      "found": true,
+      "declared_value_usd": 50.0,
+      "has_invoice": true
+     },
+     "started_at": "2026-12-18T17:54:12.683121+00:00",
+     "duration_ms": 2.1,
+     "tool_calls": [
+      {
+       "server": "crm_read",
+       "tool": "find_prealert",
+       "args": {
+        "tenant_id": "ruta-azul",
+        "tracking": "TBA004242000430"
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 2.0
+      }
+     ],
+     "llm_calls": [],
+     "next": "invoice_verify"
+    },
+    {
+     "id": "s2",
+     "index": 2,
+     "node": "invoice_verify",
+     "label": "Invoice verification",
+     "status": "ok",
+     "summary": "Invoice Moda Express USA (demo) USD \u2192 customs value $120.00 (conf 0.85)",
+     "output": {
+      "parser": "rules:rules-v1",
+      "confidence": 0.85,
+      "currency": "USD",
+      "lines": 1,
+      "customs_value_usd": 120.0,
+      "warnings": []
+     },
+     "started_at": "2026-12-18T17:54:12.685657+00:00",
+     "duration_ms": 0.8,
+     "tool_calls": [],
+     "llm_calls": [
+      {
+       "task": "extract_invoice",
+       "provider": "rules",
+       "model": "rules-v1",
+       "fallback": false,
+       "latency_ms": 0.72,
+       "cost_usd": 0.0,
+       "tokens_in": 0,
+       "tokens_out": 0,
+       "attempts": [
+        {
+         "provider": "rules",
+         "model": "rules-v1",
+         "ok": true,
+         "latency_ms": 0.72,
+         "tokens_in": 0,
+         "tokens_out": 0,
+         "cost_usd": 0.0,
+         "error": null
+        }
+       ]
+      }
+     ],
+     "next": "tariff_classify"
+    },
+    {
+     "id": "s3",
+     "index": 3,
+     "node": "tariff_classify",
+     "label": "Tariff classification",
+     "status": "ok",
+     "summary": "1 line(s) \u2192 footwear",
+     "output": {
+      "items": [
+       {
+        "description": "Leather Ankle Boots",
+        "category": "footwear",
+        "hs": "6404.11",
+        "confidence": 0.95,
+        "by": "rules"
+       }
+      ]
+     },
+     "started_at": "2026-12-18T17:54:12.686972+00:00",
+     "duration_ms": 7.6,
+     "tool_calls": [
+      {
+       "server": "tariff_kb",
+       "tool": "classify_item",
+       "args": {
+        "description": "Leather Ankle Boots",
+        "k": 5
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 7.5
+      }
+     ],
+     "llm_calls": [
+      {
+       "task": "classify_item",
+       "provider": "rules",
+       "model": "rules-v1",
+       "fallback": false,
+       "latency_ms": 0.01,
+       "cost_usd": 0.0,
+       "tokens_in": 0,
+       "tokens_out": 0,
+       "attempts": [
+        {
+         "provider": "rules",
+         "model": "rules-v1",
+         "ok": true,
+         "latency_ms": 0.01,
+         "tokens_in": 0,
+         "tokens_out": 0,
+         "cost_usd": 0.0,
+         "error": null
+        }
+       ]
+      }
+     ],
+     "next": "compliance"
+    },
+    {
+     "id": "s4",
+     "index": 4,
+     "node": "compliance",
+     "label": "Compliance checks",
+     "status": "ok",
+     "summary": "Flags: value_discrepancy",
+     "output": {
+      "review_reasons": [
+       "value_discrepancy"
+      ],
+      "checks": {
+       "restricted": "False",
+       "related_shipments": "0 ($0.00)"
+      }
+     },
+     "started_at": "2026-12-18T17:54:12.695048+00:00",
+     "duration_ms": 4.4,
+     "tool_calls": [
+      {
+       "server": "crm_read",
+       "tool": "find_related_shipments",
+       "args": {
+        "tenant_id": "ruta-azul",
+        "client_id": "cl_eval_043_4242",
+        "window_hours": 72,
+        "merchant": "ShopMart Online (demo)",
+        "exclude_tracking": "TBA004242000430"
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 4.4
+      }
+     ],
+     "llm_calls": [],
+     "next": "valuation"
+    },
+    {
+     "id": "s5",
+     "index": 5,
+     "node": "valuation",
+     "label": "Valuation & duties",
+     "status": "ok",
+     "summary": "$120.00 \u2264 de minimis \u2014 exempt",
+     "output": {
+      "customs_value_usd": 120.0,
+      "freight_usd": 4.5,
+      "de_minimis": true,
+      "duties_usd": 0.0,
+      "value_source": "invoice"
+     },
+     "started_at": "2026-12-18T17:54:12.700176+00:00",
+     "duration_ms": 0.8,
+     "tool_calls": [
+      {
+       "server": "tariff_kb",
+       "tool": "quote_billing",
+       "args": {
+        "tenant_id": "ruta-azul",
+        "weight_lb": 1.5,
+        "length_in": 10.0,
+        "width_in": 8.0,
+        "height_in": 4.0,
+        "customs_value_usd": 120.0,
+        "duties_usd": 0.0
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 0.4
+      },
+      {
+       "server": "tariff_kb",
+       "tool": "quote_duties",
+       "args": {
+        "items": [
+         {
+          "description": "Leather Ankle Boots",
+          "value_usd": 120.0,
+          "category": "footwear",
+          "qty": 1,
+          "confidence": 0.95
+         }
+        ],
+        "freight_usd": 4.5
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 0.3
+      }
+     ],
+     "llm_calls": [],
+     "next": "billing_quote"
+    },
+    {
+     "id": "s6",
+     "index": 6,
+     "node": "billing_quote",
+     "label": "Billing quote",
+     "status": "ok",
+     "summary": "2 lb billable (volumetric 1.93 lb) \u2192 US$9.63 / RD$582.62",
+     "output": {
+      "actual_lb": 1.5,
+      "volumetric_lb": 1.93,
+      "billable_lb": 2.0,
+      "freight_usd": 4.5,
+      "fuel_usd": 0.36,
+      "handling_usd": 1.5,
+      "insurance_usd": 1.8,
+      "service_itbis_usd": 1.47,
+      "duties_usd": 0.0,
+      "total_usd": 9.63,
+      "total_dop": 582.62,
+      "fx_dop_per_usd": 60.5
+     },
+     "started_at": "2026-12-18T17:54:12.701424+00:00",
+     "duration_ms": 0.2,
+     "tool_calls": [
+      {
+       "server": "tariff_kb",
+       "tool": "quote_billing",
+       "args": {
+        "tenant_id": "ruta-azul",
+        "weight_lb": 1.5,
+        "length_in": 10.0,
+        "width_in": 8.0,
+        "height_in": 4.0,
+        "customs_value_usd": 120.0,
+        "duties_usd": 0.0
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 0.1
+      }
+     ],
+     "llm_calls": [],
+     "next": "review_gate"
+    },
+    {
+     "id": "s7",
+     "index": 7,
+     "node": "review_gate",
+     "label": "Human review gate",
+     "status": "interrupt",
+     "summary": "Waiting for human approval: value_discrepancy",
+     "output": {
+      "approval_id": "apr_6768cca9373e",
+      "reasons": [
+       "value_discrepancy"
+      ]
+     },
+     "started_at": "2026-12-18T17:54:12.701997+00:00",
+     "duration_ms": 3.7,
+     "tool_calls": [
+      {
+       "server": "crm_write",
+       "tool": "mark_awaiting_approval",
+       "args": {
+        "tenant_id": "ruta-azul",
+        "package_id": "pkg_6621d5e817c9",
+        "idempotency_key": "run_26914cc794c14b7d:awaiting"
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 2.7
+      }
+     ],
+     "llm_calls": [
+      {
+       "task": "triage_summary",
+       "provider": "rules",
+       "model": "rules-v1",
+       "fallback": false,
+       "latency_ms": 0.01,
+       "cost_usd": 0.0,
+       "tokens_in": 0,
+       "tokens_out": 0,
+       "attempts": [
+        {
+         "provider": "rules",
+         "model": "rules-v1",
+         "ok": true,
+         "latency_ms": 0.01,
+         "tokens_in": 0,
+         "tokens_out": 0,
+         "cost_usd": 0.0,
+         "error": null
+        }
+       ]
+      }
+     ],
+     "next": null
+    }
+   ]
+  }
+ },
+ "GC35": {
+  "approval": {
+   "id": "apr_c16b431b673b",
+   "run_id": "run_85bf5b15676047d4",
+   "tenant_id": "ruta-azul",
+   "tracking": "TBA004242000350",
+   "status": "pending",
+   "reasons": [
+    "restricted_item"
+   ],
+   "summary": "Needs human review:\n- restricted item\nKey facts: customs=59.99, declared=59.99, bill=18.97",
+   "proposal": {
+    "package_id": "pkg_b36c55010202",
+    "client": {
+     "id": "cl_eval_035_4242",
+     "tenant_id": "ruta-azul",
+     "casillero": "RA-242035",
+     "name": "Eval Client 035",
+     "email": "eval35@example.com",
+     "phone": "809-555-0100",
+     "cedula": "000-0000000-0",
+     "tier": "standard"
+    },
+    "declared_value_usd": 59.99,
+    "invoice_value_usd": 59.99,
+    "customs_value_usd": 59.99,
+    "value_source": "invoice",
+    "review_notes": [
+     "Whey Protein Powder 5lb: Supplements require a sanitary registration (DIGEMAPS-style) check; personal-use quantities only. Ops must confirm."
+    ],
+    "items": [
+     {
+      "description": "Whey Protein Powder 5lb",
+      "qty": 1,
+      "value_usd": 59.99,
+      "category": "supplements",
+      "hs_code": "2106.90",
+      "arancel": 0.14,
+      "isc": 0.0,
+      "itbis_exempt": false,
+      "restriction": "restricted",
+      "restriction_note": "Supplements require a sanitary registration (DIGEMAPS-style) check; personal-use quantities only. Ops must confirm.",
+      "confidence": 1.0,
+      "evidence": [
+       "powder",
+       "protein",
+       "protein_powder",
+       "whey"
+      ]
+     }
+    ],
+    "duties": {
+     "customs_value_usd": 59.99,
+     "freight_usd": 13.5,
+     "de_minimis_applied": true,
+     "arancel_usd": 0.0,
+     "isc_usd": 0.0,
+     "itbis_usd": 0.0,
+     "total_duties_usd": 0.0,
+     "lines": [],
+     "rules_version": "dr-courier-synthetic-2026.12"
+    },
+    "billing": {
+     "actual_lb": 6.0,
+     "volumetric_lb": 1.93,
+     "billable_lb": 6.0,
+     "freight_usd": 13.5,
+     "fuel_usd": 1.08,
+     "handling_usd": 1.5,
+     "insurance_usd": 0.0,
+     "service_itbis_usd": 2.89,
+     "duties_usd": 0.0,
+     "total_usd": 18.97,
+     "total_dop": 1147.69,
+     "fx_dop_per_usd": 60.5
+    },
+    "invoice": {
+     "merchant": "FitFuel Nutrition (demo)",
+     "invoice_no": "112-5550000-0001",
+     "currency": "USD",
+     "fx_to_usd": 1.0,
+     "subtotal": 59.99,
+     "discount": 0.0,
+     "tax": 4.2,
+     "shipping": 0.0,
+     "total": 64.19,
+     "customs_value_usd": 59.99,
+     "confidence": 0.85,
+     "warnings": [],
+     "parser": "rules"
+    },
+    "invoice_text": "Order Confirmation\nSold by: FitFuel Nutrition (demo)\nOrder #112-5550000-0001\nOrder Date: 12/10/2026\n\n1 x Whey Protein Powder 5lb                $59.99\n\nItem(s) Subtotal: $59.99\nEstimated tax to be collected: $4.20\nOrder Total: $64.19\n\nPayment: Visa ending in 4242"
+   },
+   "decision": null,
+   "created_at": "2026-12-18T17:54:12.722160Z",
+   "decided_at": null
+  },
+  "run": {
+   "id": "run_85bf5b15676047d4",
+   "tenant_id": "ruta-azul",
+   "batch_id": null,
+   "tracking": "TBA004242000350",
+   "status": "awaiting_approval",
+   "outcome": null,
+   "current_node": "review_gate",
+   "error": null,
+   "casillero": "RA-242035",
+   "client_name": "Eval Client 035",
+   "customs_value_usd": 59.99,
+   "duties_usd": 0.0,
+   "billing_total_usd": 18.97,
+   "review_reasons": [
+    "restricted_item"
+   ],
+   "hold_reason": null,
+   "categories": [
+    "supplements"
+   ],
+   "llm_cost_usd": 0.0,
+   "tool_calls": 9,
+   "duration_ms": 15.185583994025365,
+   "created_at": "2026-12-18T17:54:12.708637Z",
+   "updated_at": "2026-12-18T17:54:12.724345Z",
+   "state": {
+    "run_id": "run_85bf5b15676047d4",
+    "tenant_id": "ruta-azul",
+    "batch_id": null,
+    "scan": {
+     "tenant_id": "ruta-azul",
+     "tracking": "TBA004242000350",
+     "weight_lb": 6.0,
+     "length_in": 10.0,
+     "width_in": 8.0,
+     "height_in": 4.0,
+     "consignee_label": "RA 242035 EVAL CLIENT / 8400 NW 25TH ST DORAL FL",
+     "description": "",
+     "merchant": "ShopMart Online (demo)",
+     "received_at": "2026-12-18T17:54:12.708543Z"
+    },
+    "carrier": "amazon",
+    "client": {
+     "id": "cl_eval_035_4242",
+     "tenant_id": "ruta-azul",
+     "casillero": "RA-242035",
+     "name": "Eval Client 035",
+     "email": "eval35@example.com",
+     "phone": "809-555-0100",
+     "cedula": "000-0000000-0",
+     "tier": "standard"
+    },
+    "package_id": "pkg_b36c55010202",
+    "prealert": {
+     "id": "pa_eval_035_4242",
+     "tenant_id": "ruta-azul",
+     "client_id": "cl_eval_035_4242",
+     "tracking": "TBA004242000350",
+     "merchant": "ShopMart Online (demo)",
+     "declared_value_usd": 59.99,
+     "description": "",
+     "invoice_text": "Order Confirmation\nSold by: FitFuel Nutrition (demo)\nOrder #112-5550000-0001\nOrder Date: 12/10/2026\n\n1 x Whey Protein Powder 5lb                $59.99\n\nItem(s) Subtotal: $59.99\nEstimated tax to be collected: $4.20\nOrder Total: $64.19\n\nPayment: Visa ending in 4242",
+     "created_at": "2026-12-18T17:54:12.707978Z"
+    },
+    "invoice": {
+     "merchant": "FitFuel Nutrition (demo)",
+     "invoice_no": "112-5550000-0001",
+     "currency": "USD",
+     "fx_to_usd": 1.0,
+     "lines": [
+      {
+       "description": "Whey Protein Powder 5lb",
+       "qty": 1,
+       "unit_price": null,
+       "line_total": 59.99
+      }
+     ],
+     "subtotal": 59.99,
+     "discount": 0.0,
+     "tax": 4.2,
+     "shipping": 0.0,
+     "total": 64.19,
+     "customs_value_usd": 59.99,
+     "confidence": 0.85,
+     "warnings": [],
+     "parser": "rules"
+    },
+    "declared_value_usd": 59.99,
+    "invoice_value_usd": 59.99,
+    "customs_value_usd": 59.99,
+    "value_source": "invoice",
+    "items": [
+     {
+      "description": "Whey Protein Powder 5lb",
+      "qty": 1,
+      "value_usd": 59.99,
+      "category": "supplements",
+      "hs_code": "2106.90",
+      "arancel": 0.14,
+      "isc": 0.0,
+      "itbis_exempt": false,
+      "restriction": "restricted",
+      "restriction_note": "Supplements require a sanitary registration (DIGEMAPS-style) check; personal-use quantities only. Ops must confirm.",
+      "confidence": 1.0,
+      "evidence": [
+       "powder",
+       "protein",
+       "protein_powder",
+       "whey"
+      ]
+     }
+    ],
+    "review_reasons": [
+     "restricted_item"
+    ],
+    "review_notes": [
+     "Whey Protein Powder 5lb: Supplements require a sanitary registration (DIGEMAPS-style) check; personal-use quantities only. Ops must confirm."
+    ],
+    "duties": {
+     "customs_value_usd": 59.99,
+     "freight_usd": 13.5,
+     "de_minimis_applied": true,
+     "arancel_usd": 0.0,
+     "isc_usd": 0.0,
+     "itbis_usd": 0.0,
+     "total_duties_usd": 0.0,
+     "lines": [],
+     "rules_version": "dr-courier-synthetic-2026.12"
+    },
+    "billing": {
+     "actual_lb": 6.0,
+     "volumetric_lb": 1.93,
+     "billable_lb": 6.0,
+     "freight_usd": 13.5,
+     "fuel_usd": 1.08,
+     "handling_usd": 1.5,
+     "insurance_usd": 0.0,
+     "service_itbis_usd": 2.89,
+     "duties_usd": 0.0,
+     "total_usd": 18.97,
+     "total_dop": 1147.69,
+     "fx_dop_per_usd": 60.5
+    },
+    "hold": null,
+    "approval": null,
+    "approval_tokens": {},
+    "commit_plan": null,
+    "billing_invoice": null,
+    "notification": null,
+    "outcome": null,
+    "flags": []
+   },
+   "steps": [
+    {
+     "id": "s0",
+     "index": 0,
+     "node": "intake",
+     "label": "Warehouse intake",
+     "status": "ok",
+     "summary": "AMAZON TBA004242000350 \u2192 RA-242035 Eval Client 035",
+     "output": {
+      "carrier": "amazon",
+      "package_id": "pkg_b36c55010202",
+      "casillero": "RA-242035"
+     },
+     "started_at": "2026-12-18T17:54:12.709314+00:00",
+     "duration_ms": 5.4,
+     "tool_calls": [
+      {
+       "server": "crm_read",
+       "tool": "resolve_consignee",
+       "args": {
+        "tenant_id": "ruta-azul",
+        "consignee_label": "RA 242035 EVAL CLIENT / 8400 NW 25TH ST DORAL FL"
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 3.0
+      },
+      {
+       "server": "crm_write",
+       "tool": "register_package",
+       "args": {
+        "tenant_id": "ruta-azul",
+        "idempotency_key": "run_85bf5b15676047d4:register",
+        "tracking": "TBA004242000350",
+        "weight_lb": 6.0,
+        "carrier": "amazon",
+        "merchant": "ShopMart Online (demo)",
+        "description": "",
+        "length_in": 10.0,
+        "width_in": 8.0,
+        "height_in": 4.0,
+        "received_at": "2026-12-18T17:54:12.708543+00:00",
+        "client_id": "cl_eval_035_4242",
+        "casillero": "RA-242035"
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 2.3
+      }
+     ],
+     "llm_calls": [],
+     "next": "prealert_match"
+    },
+    {
+     "id": "s1",
+     "index": 1,
+     "node": "prealert_match",
+     "label": "Pre-alert match",
+     "status": "ok",
+     "summary": "Pre-alert found: ShopMart Online (demo), declared $59.99, invoice attached",
+     "output": {
+      "found": true,
+      "declared_value_usd": 59.99,
+      "has_invoice": true
+     },
+     "started_at": "2026-12-18T17:54:12.715029+00:00",
+     "duration_ms": 1.4,
+     "tool_calls": [
+      {
+       "server": "crm_read",
+       "tool": "find_prealert",
+       "args": {
+        "tenant_id": "ruta-azul",
+        "tracking": "TBA004242000350"
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 1.4
+      }
+     ],
+     "llm_calls": [],
+     "next": "invoice_verify"
+    },
+    {
+     "id": "s2",
+     "index": 2,
+     "node": "invoice_verify",
+     "label": "Invoice verification",
+     "status": "ok",
+     "summary": "Invoice FitFuel Nutrition (demo) USD \u2192 customs value $59.99 (conf 0.85)",
+     "output": {
+      "parser": "rules:rules-v1",
+      "confidence": 0.85,
+      "currency": "USD",
+      "lines": 1,
+      "customs_value_usd": 59.99,
+      "warnings": []
+     },
+     "started_at": "2026-12-18T17:54:12.716811+00:00",
+     "duration_ms": 0.2,
+     "tool_calls": [],
+     "llm_calls": [
+      {
+       "task": "extract_invoice",
+       "provider": "rules",
+       "model": "rules-v1",
+       "fallback": false,
+       "latency_ms": 0.13,
+       "cost_usd": 0.0,
+       "tokens_in": 0,
+       "tokens_out": 0,
+       "attempts": [
+        {
+         "provider": "rules",
+         "model": "rules-v1",
+         "ok": true,
+         "latency_ms": 0.13,
+         "tokens_in": 0,
+         "tokens_out": 0,
+         "cost_usd": 0.0,
+         "error": null
+        }
+       ]
+      }
+     ],
+     "next": "tariff_classify"
+    },
+    {
+     "id": "s3",
+     "index": 3,
+     "node": "tariff_classify",
+     "label": "Tariff classification",
+     "status": "ok",
+     "summary": "1 line(s) \u2192 supplements",
+     "output": {
+      "items": [
+       {
+        "description": "Whey Protein Powder 5lb",
+        "category": "supplements",
+        "hs": "2106.90",
+        "confidence": 1.0,
+        "by": "rules"
+       }
+      ]
+     },
+     "started_at": "2026-12-18T17:54:12.717324+00:00",
+     "duration_ms": 0.5,
+     "tool_calls": [
+      {
+       "server": "tariff_kb",
+       "tool": "classify_item",
+       "args": {
+        "description": "Whey Protein Powder 5lb",
+        "k": 5
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 0.5
+      }
+     ],
+     "llm_calls": [
+      {
+       "task": "classify_item",
+       "provider": "rules",
+       "model": "rules-v1",
+       "fallback": false,
+       "latency_ms": 0.01,
+       "cost_usd": 0.0,
+       "tokens_in": 0,
+       "tokens_out": 0,
+       "attempts": [
+        {
+         "provider": "rules",
+         "model": "rules-v1",
+         "ok": true,
+         "latency_ms": 0.01,
+         "tokens_in": 0,
+         "tokens_out": 0,
+         "cost_usd": 0.0,
+         "error": null
+        }
+       ]
+      }
+     ],
+     "next": "compliance"
+    },
+    {
+     "id": "s4",
+     "index": 4,
+     "node": "compliance",
+     "label": "Compliance checks",
+     "status": "ok",
+     "summary": "Flags: restricted_item",
+     "output": {
+      "review_reasons": [
+       "restricted_item"
+      ],
+      "checks": {
+       "restricted": "True",
+       "related_shipments": "0 ($0.00)"
+      }
+     },
+     "started_at": "2026-12-18T17:54:12.718216+00:00",
+     "duration_ms": 2.1,
+     "tool_calls": [
+      {
+       "server": "crm_read",
+       "tool": "find_related_shipments",
+       "args": {
+        "tenant_id": "ruta-azul",
+        "client_id": "cl_eval_035_4242",
+        "window_hours": 72,
+        "merchant": "ShopMart Online (demo)",
+        "exclude_tracking": "TBA004242000350"
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 2.0
+      }
+     ],
+     "llm_calls": [],
+     "next": "valuation"
+    },
+    {
+     "id": "s5",
+     "index": 5,
+     "node": "valuation",
+     "label": "Valuation & duties",
+     "status": "ok",
+     "summary": "$59.99 \u2264 de minimis \u2014 exempt",
+     "output": {
+      "customs_value_usd": 59.99,
+      "freight_usd": 13.5,
+      "de_minimis": true,
+      "duties_usd": 0.0,
+      "value_source": "invoice"
+     },
+     "started_at": "2026-12-18T17:54:12.720666+00:00",
+     "duration_ms": 0.3,
+     "tool_calls": [
+      {
+       "server": "tariff_kb",
+       "tool": "quote_billing",
+       "args": {
+        "tenant_id": "ruta-azul",
+        "weight_lb": 6.0,
+        "length_in": 10.0,
+        "width_in": 8.0,
+        "height_in": 4.0,
+        "customs_value_usd": 59.99,
+        "duties_usd": 0.0
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 0.2
+      },
+      {
+       "server": "tariff_kb",
+       "tool": "quote_duties",
+       "args": {
+        "items": [
+         {
+          "description": "Whey Protein Powder 5lb",
+          "value_usd": 59.99,
+          "category": "supplements",
+          "qty": 1,
+          "confidence": 1.0
+         }
+        ],
+        "freight_usd": 13.5
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 0.1
+      }
+     ],
+     "llm_calls": [],
+     "next": "billing_quote"
+    },
+    {
+     "id": "s6",
+     "index": 6,
+     "node": "billing_quote",
+     "label": "Billing quote",
+     "status": "ok",
+     "summary": "6 lb billable \u2192 US$18.97 / RD$1,147.69",
+     "output": {
+      "actual_lb": 6.0,
+      "volumetric_lb": 1.93,
+      "billable_lb": 6.0,
+      "freight_usd": 13.5,
+      "fuel_usd": 1.08,
+      "handling_usd": 1.5,
+      "insurance_usd": 0.0,
+      "service_itbis_usd": 2.89,
+      "duties_usd": 0.0,
+      "total_usd": 18.97,
+      "total_dop": 1147.69,
+      "fx_dop_per_usd": 60.5
+     },
+     "started_at": "2026-12-18T17:54:12.721359+00:00",
+     "duration_ms": 0.1,
+     "tool_calls": [
+      {
+       "server": "tariff_kb",
+       "tool": "quote_billing",
+       "args": {
+        "tenant_id": "ruta-azul",
+        "weight_lb": 6.0,
+        "length_in": 10.0,
+        "width_in": 8.0,
+        "height_in": 4.0,
+        "customs_value_usd": 59.99,
+        "duties_usd": 0.0
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 0.1
+      }
+     ],
+     "llm_calls": [],
+     "next": "review_gate"
+    },
+    {
+     "id": "s7",
+     "index": 7,
+     "node": "review_gate",
+     "label": "Human review gate",
+     "status": "interrupt",
+     "summary": "Waiting for human approval: restricted_item",
+     "output": {
+      "approval_id": "apr_c16b431b673b",
+      "reasons": [
+       "restricted_item"
+      ]
+     },
+     "started_at": "2026-12-18T17:54:12.721945+00:00",
+     "duration_ms": 2.2,
+     "tool_calls": [
+      {
+       "server": "crm_write",
+       "tool": "mark_awaiting_approval",
+       "args": {
+        "tenant_id": "ruta-azul",
+        "package_id": "pkg_b36c55010202",
+        "idempotency_key": "run_85bf5b15676047d4:awaiting"
+       },
+       "ok": true,
+       "code": null,
+       "error": null,
+       "latency_ms": 1.8
+      }
+     ],
+     "llm_calls": [
+      {
+       "task": "triage_summary",
+       "provider": "rules",
+       "model": "rules-v1",
+       "fallback": false,
+       "latency_ms": 0.01,
+       "cost_usd": 0.0,
+       "tokens_in": 0,
+       "tokens_out": 0,
+       "attempts": [
+        {
+         "provider": "rules",
+         "model": "rules-v1",
+         "ok": true,
+         "latency_ms": 0.01,
+         "tokens_in": 0,
+         "tokens_out": 0,
+         "cost_usd": 0.0,
+         "error": null
+        }
+       ]
+      }
+     ],
+     "next": null
+    }
+   ]
+  }
+ }
+}

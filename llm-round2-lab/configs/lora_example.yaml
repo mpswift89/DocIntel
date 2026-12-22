@@ -1,0 +1,38 @@
+# LoRA / QLoRA example. Check it locally first:  python -m app.finetuning.train_lora --dry-run
+# Then on a rented GPU (RunPod, Colab, ...):     python -m app.finetuning.train_lora
+method: sft                    # sft | dpo   (run sft first; dpo then refines preferences)
+
+model:
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  # Copied from the model's config.json so that --dry-run needs no download. Update these if you change `name`.
+  architecture:
+    hidden_size: 1536
+    num_hidden_layers: 28
+    num_attention_heads: 12
+    num_key_value_heads: 2
+    intermediate_size: 8960
+    vocab_size: 151936
+    tie_word_embeddings: true
+
+lora:
+  r: 16                        # TRY CHANGING: 64 trains 4x the parameters; with ~90 examples it mostly memorizes faster
+  alpha: 32                    # updates are scaled by alpha / r; change r and alpha together to keep the scale
+  dropout: 0.05
+  # TRY CHANGING: keep only q_proj and v_proj and compare the trainable parameters in --dry-run.
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+quantization:
+  load_in_4bit: false          # true = QLoRA; needs an NVIDIA GPU and `pip install bitsandbytes`
+
+training:
+  output_dir: outputs/lora-support
+  max_seq_length: 512
+  batch_size: 4
+  gradient_accumulation: 2     # effective batch = batch_size x gradient_accumulation
+  epochs: 3
+  max_steps: -1                # -1 = use epochs; a positive number stops early
+  learning_rate: 0.0002        # typical for SFT with LoRA; DPO usually wants 10-100x less (see dpo_learning_rate)
+  dpo_learning_rate: 0.000005
+  dpo_beta: 0.1                # higher = stay closer to the SFT model
+  warmup_share: 0.05           # share of all steps with a rising learning rate
+  seed: 7

@@ -1,0 +1,6 @@
+.DS_Store
+.build/
+DeskKit/.build/
+IntegratorDesk.xcodeproj/
+App/Info.plist
+__pycache__/

@@ -1,0 +1,112 @@
+# Development only: demo data, demo passwords, ports open to this machine. For a customer use docker-compose.prod.yml.
+# Container path for Phase 1: Postgres-backed CRM + run store, every service in its own container,
+# MCP over Streamable HTTP between containers. `make up` / `make down`.
+# Ollama stays on the host (Metal GPU); containers reach it through host.docker.internal.
+
+x-python: &python
+  build: &python-build
+    context: .
+    dockerfile: Dockerfile
+  env_file:
+    - path: .env
+      required: false
+  restart: unless-stopped
+
+x-common-env: &common-env
+  APP_ENV: local
+  CRM_API_URL: http://crm-api:8100
+  MCP_ALLOWED_HOSTS: crm-api:*,mcp-crm-read:*,mcp-crm-write:*,mcp-tariff-kb:*,orchestrator:*
+  SERVICE_TOKEN: ${SERVICE_TOKEN:-local-dev-service-token}
+  CRM_API_KEY: ${CRM_API_KEY:-local-dev-crm-key}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: cargamesh
+      POSTGRES_PASSWORD: cargamesh
+      POSTGRES_DB: cargamesh
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cargamesh"]
+      interval: 3s
+      retries: 20
+
+  crm-api:
+    <<: *python
+    build:
+      <<: *python-build
+      args: { PACKAGE: crm-api, APP_CMD: crm-api, EXTRAS: "--extra postgres" }
+    environment:
+      <<: *common-env
+      PORT: "8100"
+      ORCHESTRATOR_URL: http://orchestrator:8000
+      CRM_DATABASE_URL: postgresql+psycopg://cargamesh:cargamesh@postgres:5432/cargamesh
+    ports: ["127.0.0.1:8100:8100"]
+    depends_on: { postgres: { condition: service_healthy } }
+    healthcheck: &health
+      test: ["CMD", "python", "-c", "import os,urllib.request;urllib.request.urlopen(f'http://127.0.0.1:{os.environ[\"PORT\"]}/healthz')"]
+      interval: 5s
+      retries: 20
+
+  mcp-crm-read:
+    <<: *python
+    build: { <<: *python-build, args: { PACKAGE: mcp-crm-read, APP_CMD: mcp-crm-read } }
+    environment: { <<: *common-env, PORT: "8101" }
+    ports: ["127.0.0.1:8101:8101"]
+    depends_on: { crm-api: { condition: service_healthy } }
+    healthcheck: *health
+
+  mcp-crm-write:
+    <<: *python
+    build: { <<: *python-build, args: { PACKAGE: mcp-crm-write, APP_CMD: mcp-crm-write } }
+    environment:
+      <<: *common-env
+      PORT: "8102"
+      HITL_SIGNING_KEY: ${HITL_SIGNING_KEY:-local-dev-hitl-signing-key-change-me}
+    ports: ["127.0.0.1:8102:8102"]
+    depends_on: { crm-api: { condition: service_healthy } }
+    healthcheck: *health
+
+  mcp-tariff-kb:
+    <<: *python
+    build: { <<: *python-build, args: { PACKAGE: mcp-tariff-kb, APP_CMD: mcp-tariff-kb } }
+    environment: { <<: *common-env, PORT: "8103" }
+    ports: ["127.0.0.1:8103:8103"]
+    healthcheck: *health
+
+  orchestrator:
+    <<: *python
+    build:
+      <<: *python-build
+      args: { PACKAGE: orchestrator, APP_CMD: orchestrator, EXTRAS: "--extra gcp" }
+    environment:
+      <<: *common-env
+      PORT: "8000"
+      MCP_CRM_READ_URL: http://mcp-crm-read:8101/mcp
+      MCP_CRM_WRITE_URL: http://mcp-crm-write:8102/mcp
+      MCP_TARIFF_KB_URL: http://mcp-tariff-kb:8103/mcp
+      RUN_STORE_URL: postgresql+psycopg://cargamesh:cargamesh@postgres:5432/cargamesh
+      HITL_SIGNING_KEY: ${HITL_SIGNING_KEY:-local-dev-hitl-signing-key-change-me}
+      OLLAMA_URL: http://host.docker.internal:11434
+      LLM_PROFILE: ${LLM_PROFILE:-local-rules}
+      CORS_ORIGINS: http://localhost:5173
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["./evals/reports:/app/evals/reports:ro"]
+    depends_on:
+      mcp-crm-read: { condition: service_healthy }
+      mcp-crm-write: { condition: service_healthy }
+      mcp-tariff-kb: { condition: service_healthy }
+    healthcheck: *health
+
+  dashboard:
+    build: { context: web/crm-dashboard }
+    environment: { ORCHESTRATOR_URL: "http://orchestrator:8000", PORT: "8080" }
+    ports: ["127.0.0.1:5173:8080"]
+    depends_on: { orchestrator: { condition: service_healthy } }
+    restart: unless-stopped
+
+volumes:
+  pgdata:

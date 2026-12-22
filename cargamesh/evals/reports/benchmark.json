@@ -1,0 +1,48 @@
+{
+ "created_at": "2026-12-18T13:26:47.551424+00:00",
+ "transport": "inprocess",
+ "profiles": [
+  {
+   "profile": "local-rules",
+   "report_id": "60674885b2",
+   "summary": {
+    "cases": 50,
+    "passed": 50,
+    "pass_rate": 1.0,
+    "hitl_precision": 1.0,
+    "hitl_recall": 1.0,
+    "hitl_f1": 1.0,
+    "straight_through_rate": 0.56,
+    "latency_p50_ms": 18.4,
+    "latency_p95_ms": 26.0,
+    "wall_clock_s": 1.45,
+    "llm_calls": 148,
+    "llm_fallback_rate": 0.0068,
+    "llm_cost_usd": 0.0,
+    "tool_calls": 484
+   },
+   "failed_cases": []
+  },
+  {
+   "profile": "local-ollama",
+   "report_id": "6c16c8da96",
+   "summary": {
+    "cases": 50,
+    "passed": 50,
+    "pass_rate": 1.0,
+    "hitl_precision": 1.0,
+    "hitl_recall": 1.0,
+    "hitl_f1": 1.0,
+    "straight_through_rate": 0.56,
+    "latency_p50_ms": 828.0,
+    "latency_p95_ms": 1858.4,
+    "wall_clock_s": 43.19,
+    "llm_calls": 148,
+    "llm_fallback_rate": 0.027,
+    "llm_cost_usd": 0.0,
+    "tool_calls": 484
+   },
+   "failed_cases": []
+  }
+ ]
+}

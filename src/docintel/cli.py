@@ -1,4 +1,4 @@
-"""Command line: extract | serve | synth | eval | doctor.
+"""Command line: extract | serve | key | purge | audit | synth | eval | doctor.
 
     uv run docintel doctor
     uv run docintel synth --out data/synthetic
@@ -87,10 +87,66 @@ def cmd_serve(args: argparse.Namespace) -> int:
     import uvicorn
 
     from docintel.api.app import create_app
+    from docintel.api.auth import is_loopback
 
-    app = create_app(_settings(args.provider))
+    settings = _settings(args.provider)
+    if not settings.auth_enabled and not is_loopback(args.host):
+        _err(f"refusing to listen on {args.host} without authentication: set DOCINTEL_API_KEYS (see `docintel key`)"
+             " or DOCINTEL_OIDC_ISSUER")  # fmt: skip
+        return 2
+    app = create_app(settings)
     uvicorn.run(app, host=args.host, port=args.port, log_config=None)
     return 0
+
+
+def cmd_key(args: argparse.Namespace) -> int:
+    from docintel.api.auth import new_key
+
+    key, digest = new_key()
+    print(f"key (give it to {args.name}; it is not stored anywhere):\n  {key}\n")
+    print("add to DOCINTEL_API_KEYS on the server:")
+    print("  " + json.dumps({"name": args.name, "role": args.role, "sha256": digest}))
+    return 0
+
+
+def _store(provider: str | None):
+    from docintel.api.jobs import JobStore
+
+    settings = _settings(provider)
+    return settings, JobStore(settings.data_dir / "jobs.sqlite3")
+
+
+def cmd_purge(args: argparse.Namespace) -> int:
+    settings, store = _store(args.provider)
+    days = args.days or settings.retention_days
+    if not days:
+        _err("give --days, or set DOCINTEL_RETENTION_DAYS")
+        return 2
+    ids, waiting = store.expired(days)
+    if args.dry_run:
+        print(f"would erase {len(ids)} document(s) older than {days} days; {waiting} older one(s) wait for review")
+        return 0
+    print(json.dumps(store.purge(days, "cli")))
+    return 0
+
+
+def cmd_audit(args: argparse.Namespace) -> int:
+    _, store = _store(args.provider)
+    if args.csv:
+        import csv
+
+        out = csv.writer(sys.stdout)
+        out.writerow(["id", "ts", "actor", "action", "job_id", "detail", "hash"])
+        after = 0
+        while rows := store.audit_entries(after=after, limit=1000):
+            for r in rows:
+                out.writerow(
+                    [r["id"], r["ts"], r["actor"], r["action"], r["job_id"], json.dumps(r["detail"]), r["hash"]]
+                )
+            after = rows[-1]["id"]
+    chain = store.verify_audit()
+    _err(json.dumps(chain))
+    return 0 if chain["ok"] else 1
 
 
 def cmd_synth(args: argparse.Namespace) -> int:
@@ -191,6 +247,20 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--host", default=os.environ.get("DOCINTEL_HOST", "127.0.0.1"))
     p.add_argument("--port", type=int, default=int(os.environ.get("DOCINTEL_PORT", "8000")))
     p.set_defaults(func=cmd_serve)
+
+    p = sub.add_parser("key", help="create a named API key")
+    p.add_argument("--name", required=True, help="the system that will use it, e.g. erp")
+    p.add_argument("--role", required=True, choices=["uploader", "reviewer", "auditor", "admin"])
+    p.set_defaults(func=cmd_key)
+
+    p = sub.add_parser("purge", help="erase documents past their retention period")
+    p.add_argument("--days", type=int)
+    p.add_argument("--dry-run", action="store_true")
+    p.set_defaults(func=cmd_purge)
+
+    p = sub.add_parser("audit", help="check the audit log, and optionally export it")
+    p.add_argument("--csv", action="store_true", help="write every entry to standard output")
+    p.set_defaults(func=cmd_audit)
 
     p = sub.add_parser("synth", help="generate the synthetic messy test set")
     p.add_argument("--out", default="data/synthetic")

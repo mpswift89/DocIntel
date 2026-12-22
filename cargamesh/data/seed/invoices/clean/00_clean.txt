@@ -1,0 +1,15 @@
+Order Confirmation
+Sold by: Moda Express USA (demo)
+Order #629-8244130
+Order Date: 12/14/2026
+
+Items Ordered                                   Price
+1 x Slim Fit Denim Jeans                     $41.98
+1 x Blender Professional 1200W               $79.40
+
+Item(s) Subtotal: $121.38
+Promotion Applied: -$5.00
+Estimated tax to be collected: $8.15
+Order Total: $124.53
+
+Payment: Visa ending in 8257  $124.53

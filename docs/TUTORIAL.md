@@ -751,6 +751,8 @@ are at `/docs`.
 | GET | `/v1/jobs/{id}` | job state + result |
 | GET | `/v1/jobs/{id}/document` | the original upload (for a review UI) |
 | POST | `/v1/jobs/{id}/review` | human decision: approve (with corrections) or reject |
+| DELETE | `/v1/jobs/{id}?reason=...` | erase the document and its data; the audit log keeps that it happened |
+| GET | `/v1/audit` | who did what, and when |
 
 ```bash
 # synchronous
@@ -766,10 +768,9 @@ curl -H 'content-type: application/json' \
 
 Behaviour worth knowing:
 
-- **Auth**: if `DOCINTEL_API_KEY` is set, every `/v1/*` route requires `X-API-Key` (compared
-  in constant time). The probes stay open for load balancers.
-- **Errors** have one shape: `{"error": {"code", "message", "hint"}}` with the status from the
-  error class (413, 415, 422, 502, 503).
+- **Auth**: named API keys with roles (`X-API-Key`), single sign-on tokens (`Authorization: Bearer`), or one
+  shared `DOCINTEL_API_KEY`. The rules are in `api/auth.py`; how to configure them is in `docs/SECURITY.md`.
+  With none configured, only the same machine is served.
 - **Uploads are streamed in 1 MB chunks** and rejected as soon as they pass the limit.
 - **Concurrency**: one semaphore (`DOCINTEL_MAX_CONCURRENCY`, 2) is shared by synchronous
   requests and job workers, so a burst cannot overload the model or the CPU. The synchronous
@@ -796,6 +797,10 @@ docintel [--provider ollama|anthropic|rules] <command>
                                  human-readable summary (or full JSON) for one document
   eval  [--data DIR] [--out DIR] [--ids ...] [--limit N] [--gate] [--min-field-accuracy X]
   serve [--host H] [--port P]
+  key   --name NAME --role uploader|reviewer|auditor|admin
+                                 create a named API key
+  purge [--days N] [--dry-run]   erase documents past their retention period
+  audit [--csv]                  check that the audit log was not altered, and export it
 ```
 
 `make` shortcuts: `make test`, `make lint`, `make eval` (rules + gate, as CI runs it),
@@ -931,6 +936,7 @@ git: they hold personal and financial data.
 | `test_llm_providers.py` | schema limits guard, prompts, Ollama via `httpx.MockTransport` (request shape, think levels, retries, error mapping, health), Claude via a fake client (no sampling params, `output_config`, fallbacks only on Sonnet, refusal, error mapping, cost), factory, rules |
 | `test_pipeline.py` | escalation with feedback, careless citations, failed attempts, unavailable provider, rules baseline never auto-approves a wrong digital document, scanned end to end |
 | `test_api_and_eval.py` | probes, auth, 413/415/422, sync extract, jobs + review queue + validation + 409, failed jobs, eval metrics and gates, CLI |
+| `test_auth_audit.py` | named keys and roles, single sign-on tokens, the audit chain, erasing, retention |
 | `test_live_ollama.py` | opt-in: real qwen4 (`DOCINTEL_LIVE_TESTS=1 uv run pytest -m live`) |
 
 Test helpers (`tests/conftest.py`):
@@ -1071,7 +1077,10 @@ All settings are environment variables with the `DOCINTEL_` prefix, or lines in 
 | `AUTO_APPROVE_THRESHOLD` | `0.85` | |
 | `REQUIRED_FIELDS` | `["vendor_name","invoice_number","invoice_date","total"]` | JSON list |
 | `MATH_TOLERANCE`, `DATE_ORDER`, `DOLLAR_CURRENCY` | `0.01`, `MDY`, `USD` | |
-| `API_KEY` | unset | enables `X-API-Key` on `/v1/*` |
+| `API_KEY` | unset | one shared key with every permission |
+| `API_KEYS` | `[]` | named keys: `[{"name","role","sha256"}]` (`docintel key`) |
+| `OIDC_ISSUER`, `_AUDIENCE`, `_JWKS_URL`, `_ROLE_CLAIM`, `_ROLE_MAP` | unset | single sign-on tokens (docs/SECURITY.md) |
+| `RETENTION_DAYS` | unset | erase finished documents after this many days |
 | `DATA_DIR`, `MAX_CONCURRENCY` | `data/runtime`, `2` | |
 | `LOG_LEVEL`, `LOG_JSON` | `INFO`, `true` | |
 
@@ -1091,7 +1100,7 @@ All settings are environment variables with the `DOCINTEL_` prefix, or lines in 
   Tesseract parse untrusted files. For a public deployment, run the service in a container
   with no extra privileges and resource limits.
 - **Bind address**: `serve` defaults to `127.0.0.1`. Expose it behind a reverse proxy with
-  TLS, and set `DOCINTEL_API_KEY`.
+  TLS, and configure authentication (docs/SECURITY.md).
 - **Data leaves the machine only with `anthropic`**: Ollama and rules are fully local.
 - **Scaling out**: the SQLite store and in-process worker pool suit one instance. For
   several instances, replace `api/jobs.py` with Postgres (same methods), move uploads to

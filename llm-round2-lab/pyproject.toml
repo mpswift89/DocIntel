@@ -1,0 +1,48 @@
+[project]
+name = "llm-round2-lab"
+version = "0.1.0"
+description = "Inspectable AI engineering workbench: LLM systems, prompting, RAG and fine-tuning with no framework magic."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "httpx",
+    "numpy",
+    "pydantic>=2.7",
+    "python-dotenv",
+    "pyyaml",
+    "structlog",
+    "uvicorn[standard]",
+]
+
+[project.optional-dependencies]
+# Real semantic embeddings + cross-encoder reranker (downloads torch and ~200 MB of models).
+semantic = ["sentence-transformers"]
+# Real LoRA training. QLoRA additionally needs an NVIDIA GPU and `pip install bitsandbytes`.
+train = ["torch", "transformers", "peft", "trl", "datasets", "accelerate"]
+
+[dependency-groups]
+dev = ["pytest", "ruff", "mypy", "types-pyyaml"]
+
+[tool.uv]
+package = false # run from the repo root with `python -m app.…`; nothing to install or rebuild after an edit
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+markers = ["live: calls a real model server (run with LAB_LIVE_TESTS=1)"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["app"]
+ignore_missing_imports = true
+disallow_untyped_defs = true

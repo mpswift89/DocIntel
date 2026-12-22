@@ -1,0 +1,14 @@
+.git
+.venv
+.env
+.env.*
+data
+reports
+tests
+**/__pycache__
+.DS_Store
+cargamesh
+llm-round2-lab
+integrator-desk
+practice
+scripts

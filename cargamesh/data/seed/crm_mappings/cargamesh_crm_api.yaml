@@ -1,0 +1,51 @@
+# Generic REST CRM mapping for CargaMesh's own crm-api.
+# Used to prove the generic adapter end-to-end (tests run both adapters against the same CRM).
+# Copy this file to onboard a courier's cloud CRM: change base_url/auth/paths and the entity maps.
+name: cargamesh-crm-api
+base_url: "${CRM_API_URL:-http://127.0.0.1:8100}"
+health_path: /healthz
+timeout_s: 15
+auth:
+  type: bearer            # bearer | header | none
+  header: Authorization
+tenant:
+  header: X-Tenant-ID     # or `query: tenant` for CRMs that scope by query param
+idempotency_header: Idempotency-Key
+
+# domain_field: vendor JSON path (omit an entity to use the vendor payload as-is)
+entities:
+  client:
+    id: id
+    tenant_id: tenant_id
+    casillero: casillero
+    name: name
+    email: email
+    phone: phone
+    cedula: cedula
+    tier: tier
+
+operations:
+  get_tenant:              {method: GET, path: "/v1/tenants/{tenant_id}", entity: tenant, not_found_ok: true}
+  get_client_by_casillero: {method: GET, path: /v1/clients, query: {casillero: "$casillero", limit: 1}, result: items.0, entity: client}
+  get_client:              {method: GET, path: "/v1/clients/{client_id}", entity: client, not_found_ok: true}
+  search_clients:          {method: GET, path: /v1/clients, query: {q: "$q", limit: "$limit"}, result: items, entity: client, many: true}
+  find_prealert:           {method: GET, path: /v1/prealerts, query: {tracking: "$tracking", limit: 1}, result: items.0, entity: prealert}
+  create_prealert:         {method: POST, path: /v1/prealerts, body: "$data", entity: prealert}
+  list_prealerts:          {method: GET, path: /v1/prealerts, query: {client_id: "$client_id", limit: "$limit"}, result: items, entity: prealert, many: true}
+  get_package:             {method: GET, path: "/v1/packages/{package_id}", entity: package, not_found_ok: true}
+  get_package_by_tracking: {method: GET, path: "/v1/packages/by-tracking/{tracking}", entity: package, not_found_ok: true}
+  list_packages:
+    method: GET
+    path: /v1/packages
+    query: {status: "$status", client_id: "$client_id", q: "$q", received_since: "$received_since", limit: "$limit", offset: "$offset"}
+    result: items
+    entity: package
+    many: true
+  get_rate_card:           {method: GET, path: /v1/rate-card, entity: rate_card, not_found_ok: true}
+  get_stats:               {method: GET, path: /v1/stats}
+  register_package:        {method: POST, path: /v1/packages, body: "$data", entity: package}
+  set_package_hold:        {method: POST, path: "/v1/packages/{package_id}/hold", body: {reason: "$reason", note: "$note"}, entity: package}
+  update_package_status:   {method: POST, path: "/v1/packages/{package_id}/status", body: {status: "$status"}, entity: package}
+  apply_valuation:         {method: POST, path: "/v1/packages/{package_id}/valuation", body: "$valuation", entity: package}
+  create_billing_invoice:  {method: POST, path: /v1/billing-invoices, body: {package_id: "$package_id", billing: "$billing"}}
+  add_note:                {method: POST, path: "/v1/packages/{package_id}/notes", body: {author: "$author", body: "$body"}}

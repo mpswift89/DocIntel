@@ -1,0 +1,26 @@
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# runtime state (CRM db, run store, vectors)
+data/runtime/
+# env + secrets
+.env
+.env.prod
+*.pem
+*-key.json
+# web
+web/crm-dashboard/node_modules/
+web/crm-dashboard/dist/
+# eval run artifacts (latest.* and benchmark.json are kept for the dashboard)
+evals/reports/*.json
+!evals/reports/latest.json
+!evals/reports/benchmark.json
+# terraform
+infra/terraform/**/.terraform/
+infra/terraform/**/*.tfstate*
+infra/terraform/**/*.tfvars
+!infra/terraform/**/*.tfvars.example
+.DS_Store

@@ -1,0 +1,124 @@
+# Backstage Scaffolder: onboard a new courier company as a CargaMesh tenant.
+# Produces a tenant pack (data/tenants/<id>/tenant.json + optional CRM mapping) and opens a pull request.
+# On merge, crm-api upserts the tenant on its next start and the agents serve it; no code change needed.
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: onboard-courier-tenant
+  title: Onboard Courier Tenant
+  description: Add a Dominican courier company (casillero prefix, rate card, CRM connection) to CargaMesh.
+  tags: [cargamesh, onboarding, courier]
+spec:
+  owner: group:courier-platform
+  type: tenant
+
+  parameters:
+    - title: Courier company
+      required: [tenantId, name, city, casilleroPrefix]
+      properties:
+        tenantId:
+          title: Tenant id
+          type: string
+          pattern: "^[a-z][a-z0-9-]{2,30}$"
+          ui:help: "lowercase, e.g. caribe-express"
+        name:
+          title: Display name
+          type: string
+        city:
+          title: City (RD)
+          type: string
+          enum: [Santo Domingo, Santiago de los Caballeros, Punta Cana, La Romana, San Pedro de Macorís, Puerto Plata, La Vega]
+        casilleroPrefix:
+          title: Casillero prefix
+          type: string
+          pattern: "^[A-Z]{2,3}$"
+          ui:help: "Printed on warehouse labels, e.g. CE → CE-10234. Must be unique across tenants."
+        ncfPrefix:
+          title: NCF series prefix
+          type: string
+          default: B02
+          enum: [B01, B02, B14, B15]
+
+    - title: Rate card
+      required: [ratePerLb]
+      properties:
+        ratePerLb: { title: Freight US$ per lb, type: number, default: 2.5, minimum: 0.5, maximum: 20 }
+        minLb: { title: Minimum billable lb, type: number, default: 1 }
+        volumetricDivisor: { title: Volumetric divisor, type: number, default: 166, enum: [139, 166] }
+        fuelPct: { title: Fuel surcharge (fraction), type: number, default: 0.08, minimum: 0, maximum: 0.5 }
+        handlingFeeUsd: { title: Handling fee US$, type: number, default: 1.5 }
+        insurancePct: { title: Insurance (fraction of customs value), type: number, default: 0.015 }
+        insuranceMinValueUsd: { title: Insure above US$, type: number, default: 100 }
+        fxDopPerUsd: { title: FX DOP per USD, type: number, default: 60.5 }
+
+    - title: CRM connection
+      properties:
+        crmAdapter:
+          title: CRM adapter
+          type: string
+          default: local_mock
+          enum: [local_mock, generic_rest_crm]
+          enumNames: ["CargaMesh demo CRM (crm-api)", "Courier's own REST CRM (YAML mapping)"]
+        crmBaseUrl:
+          title: CRM base URL (generic_rest_crm)
+          type: string
+          default: ""
+
+    - title: Repository
+      required: [repoUrl]
+      properties:
+        repoUrl:
+          title: CargaMesh repository
+          type: string
+          ui:field: RepoUrlPicker
+          ui:options:
+            allowedHosts: [github.com]
+
+  steps:
+    - id: render
+      name: Render tenant pack
+      action: fetch:template
+      input:
+        url: ./skeleton
+        targetPath: ./data/tenants/${{ parameters.tenantId }}
+        values:
+          tenantId: ${{ parameters.tenantId }}
+          name: ${{ parameters.name }}
+          city: ${{ parameters.city }}
+          casilleroPrefix: ${{ parameters.casilleroPrefix }}
+          ncfPrefix: ${{ parameters.ncfPrefix }}
+          ratePerLb: ${{ parameters.ratePerLb }}
+          minLb: ${{ parameters.minLb }}
+          volumetricDivisor: ${{ parameters.volumetricDivisor }}
+          fuelPct: ${{ parameters.fuelPct }}
+          handlingFeeUsd: ${{ parameters.handlingFeeUsd }}
+          insurancePct: ${{ parameters.insurancePct }}
+          insuranceMinValueUsd: ${{ parameters.insuranceMinValueUsd }}
+          fxDopPerUsd: ${{ parameters.fxDopPerUsd }}
+          crmAdapter: ${{ parameters.crmAdapter }}
+          crmBaseUrl: ${{ parameters.crmBaseUrl }}
+
+    - id: pr
+      name: Open pull request
+      action: publish:github:pull-request
+      input:
+        repoUrl: ${{ parameters.repoUrl }}
+        branchName: onboard-${{ parameters.tenantId }}
+        title: "Onboard courier tenant: ${{ parameters.name }}"
+        description: |
+          Adds tenant pack `data/tenants/${{ parameters.tenantId }}` (casillero prefix ${{ parameters.casilleroPrefix }},
+          US$${{ parameters.ratePerLb }}/lb, CRM adapter ${{ parameters.crmAdapter }}).
+          CI runs the test suite and golden evals; crm-api upserts the tenant on its next start.
+
+    - id: register
+      name: Register tenant in the catalog
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps.pr.output.remoteUrl }}
+        catalogInfoPath: /data/tenants/${{ parameters.tenantId }}/catalog-info.yaml
+        optional: true
+
+  output:
+    links:
+      - title: Pull request
+        url: ${{ steps.pr.output.remoteUrl }}

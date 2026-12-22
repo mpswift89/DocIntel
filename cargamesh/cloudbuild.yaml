@@ -1,0 +1,81 @@
+# Phase 2 CI/CD: test -> build every image -> push to Artifact Registry -> roll out Cloud Run revisions.
+# Infra (services, IAM, Pub/Sub, BigQuery, secrets) is owned by Terraform; this pipeline only ships images.
+#   gcloud builds submit --config cloudbuild.yaml --substitutions=_REGION=us-east1,_ENV=dev
+substitutions:
+  _REGION: us-east1
+  _ENV: dev
+  _REPO: cargamesh
+  _MIN_PASS_RATE: "0.95"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: E2_HIGHCPU_8
+
+steps:
+  # ---- quality gates: unit/integration tests + golden-set evals (hermetic, rules profile, no cloud calls)
+  - id: test
+    name: ghcr.io/astral-sh/uv:python3.13-bookworm-slim
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        uv sync --frozen
+        uv run ruff check .
+        uv run pytest -q
+        uv run cargamesh-evals --min-pass-rate ${_MIN_PASS_RATE}
+
+  # ---- images (one Dockerfile, one image per workspace package)
+  - id: build-crm-api
+    name: gcr.io/cloud-builders/docker
+    waitFor: [test]
+    args: [build, -t, "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/crm-api:$SHORT_SHA",
+           --build-arg, PACKAGE=crm-api, --build-arg, APP_CMD=crm-api, --build-arg, EXTRAS=--extra postgres, .]
+  - id: build-mcp-crm-read
+    name: gcr.io/cloud-builders/docker
+    waitFor: [test]
+    args: [build, -t, "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/mcp-crm-read:$SHORT_SHA",
+           --build-arg, PACKAGE=mcp-crm-read, --build-arg, APP_CMD=mcp-crm-read, --build-arg, EXTRAS=--extra gcp, .]
+  - id: build-mcp-crm-write
+    name: gcr.io/cloud-builders/docker
+    waitFor: [test]
+    args: [build, -t, "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/mcp-crm-write:$SHORT_SHA",
+           --build-arg, PACKAGE=mcp-crm-write, --build-arg, APP_CMD=mcp-crm-write, --build-arg, EXTRAS=--extra gcp, .]
+  - id: build-mcp-tariff-kb
+    name: gcr.io/cloud-builders/docker
+    waitFor: [test]
+    args: [build, -t, "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/mcp-tariff-kb:$SHORT_SHA",
+           --build-arg, PACKAGE=mcp-tariff-kb, --build-arg, APP_CMD=mcp-tariff-kb, --build-arg, EXTRAS=--extra gcp, .]
+  - id: build-orchestrator
+    name: gcr.io/cloud-builders/docker
+    waitFor: [test]
+    args: [build, -t, "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/orchestrator:$SHORT_SHA",
+           --build-arg, PACKAGE=orchestrator, --build-arg, APP_CMD=orchestrator, --build-arg, EXTRAS=--extra gcp, .]
+  - id: build-dashboard
+    name: gcr.io/cloud-builders/docker
+    waitFor: [test]
+    args: [build, -t, "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/crm-dashboard:$SHORT_SHA", web/crm-dashboard]
+
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        for img in crm-api mcp-crm-read mcp-crm-write mcp-tariff-kb orchestrator crm-dashboard; do
+          docker push "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/$${img}:$SHORT_SHA"
+        done
+
+  # ---- roll out (services were created by Terraform with the right SA, secrets and env)
+  - id: deploy
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        for img in crm-api mcp-crm-read mcp-crm-write mcp-tariff-kb orchestrator crm-dashboard; do
+          gcloud run deploy "cargamesh-${_ENV}-$${img}" --region "${_REGION}" --quiet \
+            --image "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/$${img}:$SHORT_SHA"
+        done
+
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/orchestrator:$SHORT_SHA

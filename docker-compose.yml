@@ -1,0 +1,37 @@
+# cp .env.example .env, set at least one kind of authentication (`docintel key`), then: docker compose up -d
+#
+# The service listens on this server only. For other computers, set DOCINTEL_DOMAIN and start the HTTPS proxy too:
+#   docker compose --profile https up -d
+# A local model runs on the host (`ollama serve`); the container reaches it as host.docker.internal.
+
+services:
+  docintel:
+    build: .
+    restart: unless-stopped
+    env_file: [{ path: .env, required: false }]
+    environment:
+      DOCINTEL_HOST: 0.0.0.0
+      DOCINTEL_PORT: "8000"
+      DOCINTEL_DATA_DIR: /data
+      DOCINTEL_OLLAMA_BASE_URL: ${DOCKER_OLLAMA_URL:-http://host.docker.internal:11434}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [data:/data]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: { driver: json-file, options: { max-size: 20m, max-file: "5" } }
+
+  caddy:
+    profiles: [https]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOCINTEL_DOMAIN:-localhost} --to docintel:8000
+    ports: ["80:80", "443:443"]
+    volumes: [caddy:/data]
+    depends_on: { docintel: { condition: service_healthy } }
+
+volumes:
+  data:
+  caddy:

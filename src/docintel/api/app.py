@@ -9,6 +9,10 @@
     GET  /v1/jobs/{id}               job + result
     GET  /v1/jobs/{id}/document      the original upload (for a review UI)
     POST /v1/jobs/{id}/review        human decision on a needs_review job
+    DELETE /v1/jobs/{id}             erase a document and its data (admin)
+    GET  /v1/audit                   who did what (auditor, admin)
+
+Callers and roles: api/auth.py.
 
 Run:  uv run docintel serve   (or: uvicorn docintel.api.app:app)
 """
@@ -16,7 +20,6 @@ Run:  uv run docintel serve   (or: uvicorn docintel.api.app:app)
 from __future__ import annotations
 
 import hashlib
-import hmac
 import logging
 import threading
 import time
@@ -26,11 +29,12 @@ from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from typing import Literal
 
-from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, Request, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse
 
 from docintel import PIPELINE_VERSION, __version__
+from docintel.api.auth import Authenticator, Principal
 from docintel.api.jobs import JobStore
 from docintel.api.schemas import JobAccepted, JobSummary, JobView, ReviewRequest, summary
 from docintel.config import Settings, get_settings
@@ -62,8 +66,14 @@ def _safe_name(name: str | None) -> str:
     return "".join(c for c in base if c.isprintable())[:200] or "document"
 
 
-def create_app(settings: Settings | None = None, pipeline: Pipeline | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None, pipeline: Pipeline | None = None, auth: Authenticator | None = None
+) -> FastAPI:
     settings = settings or get_settings()
+    auth = auth or Authenticator(settings)
+    submitter, reader, reviewer, auditor, eraser = (
+        Depends(auth.require(p)) for p in ("submit", "read", "review", "audit", "erase")
+    )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -77,7 +87,11 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
         for job_id in app.state.store.unfinished():  # crash recovery
             app.state.executor.submit(_run_job, app, job_id)
         log.info("service started", extra={"provider": settings.llm_provider, "version": __version__})
+        stop = threading.Event()
+        if settings.retention_days:
+            threading.Thread(target=_purge_daily, args=(app, settings.retention_days, stop), daemon=True).start()
         yield
+        stop.set()
         app.state.executor.shutdown(wait=False, cancel_futures=True)
         app.state.store.close()
         app.state.pipeline.provider.close()
@@ -113,13 +127,6 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
     async def docintel_error(_: Request, exc: DocIntelError):
         return JSONResponse(status_code=exc.http_status, content={"error": exc.to_dict()})
 
-    def require_key(x_api_key: str | None = Header(default=None)) -> None:
-        if settings.api_key is None:
-            return
-        expected = settings.api_key.get_secret_value()
-        if not x_api_key or not hmac.compare_digest(x_api_key.encode(), expected.encode()):
-            raise HTTPException(status_code=401, detail="missing or invalid X-API-Key")
-
     def process_guarded(data: bytes, filename: str) -> ExtractionResult:
         with app.state.slots:  # shared by sync requests and job workers
             return app.state.pipeline.process(data, filename)
@@ -143,11 +150,12 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
         ok = all(c.get("ok") for c in checks.values())
         return JSONResponse(status_code=200 if ok else 503, content={"ready": ok, "checks": checks})
 
-    @app.get("/v1/info", tags=["ops"], dependencies=[Depends(require_key)])
-    def info() -> dict:
+    @app.get("/v1/info", tags=["ops"])
+    def info(who: Principal = reader) -> dict:
         provider = app.state.pipeline.provider
         return {
             "version": __version__,
+            "you": {"name": who.name, "role": who.role},
             "pipeline_version": PIPELINE_VERSION,
             "provider": provider.name,
             "models": {"fast": provider.model_for(Tier.FAST), "strong": provider.model_for(Tier.STRONG)},
@@ -160,25 +168,29 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
 
     # -- extraction ---------------------------------------------------------------------
 
-    @app.post("/v1/extract", tags=["extraction"], response_model=ExtractionResult, dependencies=[Depends(require_key)])
-    async def extract(file: UploadFile = File(...)) -> ExtractionResult:
+    @app.post("/v1/extract", tags=["extraction"], response_model=ExtractionResult)
+    async def extract(who: Principal = submitter, file: UploadFile = File(...)) -> ExtractionResult:
         data = await read_upload(file, settings.max_upload_bytes)
-        return await run_in_threadpool(process_guarded, data, _safe_name(file.filename))
+        result = await run_in_threadpool(process_guarded, data, _safe_name(file.filename))
+        await run_in_threadpool(app.state.store.audit, who.name, "document.extracted", sha256=result.document_id,
+                                decision=result.decision.status)  # fmt: skip
+        return result
 
-    @app.post("/v1/jobs", tags=["jobs"], status_code=202, response_model=JobAccepted,
-              dependencies=[Depends(require_key)])  # fmt: skip
-    async def submit(file: UploadFile = File(...)) -> JobAccepted:
+    @app.post("/v1/jobs", tags=["jobs"], status_code=202, response_model=JobAccepted)
+    async def submit(who: Principal = submitter, file: UploadFile = File(...)) -> JobAccepted:
         data = await read_upload(file, settings.max_upload_bytes)
         sniff_type(data)  # reject unsupported files now, not in the worker
         sha = hashlib.sha256(data).hexdigest()
         path = app.state.uploads / f"{uuid.uuid4().hex}.bin"
         path.write_bytes(data)
         job_id = app.state.store.create(_safe_name(file.filename), sha, path)
+        app.state.store.audit(who.name, "document.submitted", job_id, sha256=sha)
         app.state.executor.submit(_run_job, app, job_id)
         return JobAccepted(job_id=job_id, state="queued", status_url=f"/v1/jobs/{job_id}")
 
-    @app.get("/v1/jobs", tags=["jobs"], response_model=list[JobSummary], dependencies=[Depends(require_key)])
+    @app.get("/v1/jobs", tags=["jobs"], response_model=list[JobSummary])
     def list_jobs(
+        _: Principal = reader,
         decision: Literal["auto_approved", "needs_review"] | None = None,
         state: Literal["queued", "processing", "done", "failed"] | None = None,
         reviewed: bool | None = None,
@@ -194,33 +206,68 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
             raise HTTPException(status_code=404, detail="job not found")
         return job
 
-    @app.get("/v1/jobs/{job_id}", tags=["jobs"], response_model=JobView, dependencies=[Depends(require_key)])
-    def get_job(job_id: str) -> dict:
+    @app.get("/v1/jobs/{job_id}", tags=["jobs"], response_model=JobView)
+    def get_job(job_id: str, _: Principal = reader) -> dict:
+        return _view(job_id)
+
+    def _view(job_id: str) -> dict:
         job = _job_or_404(job_id)
         return {**summary(job), "error": job.get("error"), "result": job.get("result"), "review": job.get("review")}
 
-    @app.get("/v1/jobs/{job_id}/document", tags=["jobs"], dependencies=[Depends(require_key)])
-    def get_document(job_id: str) -> FileResponse:
+    @app.get("/v1/jobs/{job_id}/document", tags=["jobs"])
+    def get_document(job_id: str, who: Principal = reader) -> FileResponse:
         job = _job_or_404(job_id)
+        app.state.store.audit(who.name, "document.viewed", job_id)
         return FileResponse(job["upload_path"], filename=job["filename"], media_type="application/octet-stream")
 
-    @app.post("/v1/jobs/{job_id}/review", tags=["jobs"], response_model=JobView, dependencies=[Depends(require_key)])
-    def review(job_id: str, body: ReviewRequest) -> dict:
+    @app.post("/v1/jobs/{job_id}/review", tags=["jobs"], response_model=JobView)
+    def review(job_id: str, body: ReviewRequest, who: Principal = reviewer) -> dict:
         job = _job_or_404(job_id)
         if job["state"] != "done":
             raise HTTPException(status_code=409, detail=f"job is {job['state']}; only finished jobs can be reviewed")
         values = {k: (f["value"] if f["found"] else None) for k, f in job["result"]["fields"].items()}
         record = {
             **body.model_dump(),
+            # The name comes from the sign-in. Without authentication (one local user) the caller may give it.
+            "reviewer": who.name if settings.auth_enabled else body.reviewer or who.name,
             "reviewed_at": datetime.now(UTC).isoformat(timespec="seconds"),
             "pipeline_decision": job["decision"],
             "final_values": {**values, **body.corrections} if body.action == "approve" else None,
         }
         app.state.store.set_review(job_id, record)
+        action = "job.approved" if body.action == "approve" else "job.rejected"
+        replaced = job.get("review") is not None
+        app.state.store.audit(record["reviewer"], action, job_id, corrected=sorted(body.corrections), replaced=replaced)
         log.info("job reviewed", extra={"job_id": job_id, "action": body.action, "corrected": sorted(body.corrections)})
-        return get_job(job_id)
+        return _view(job_id)
+
+    @app.delete("/v1/jobs/{job_id}", tags=["jobs"], status_code=204)
+    def erase(job_id: str, reason: str = Query(min_length=3, max_length=200), who: Principal = eraser) -> None:
+        """Erase one document on request (Law 172-13 gives people that right). The audit log records who and why."""
+        if _job_or_404(job_id)["state"] == "processing":
+            raise HTTPException(status_code=409, detail="the job is being processed; try again in a moment")
+        app.state.store.erase(job_id)
+        app.state.store.audit(who.name, "job.erased", job_id, reason=reason)
+
+    @app.get("/v1/audit", tags=["audit"])
+    def audit(
+        _: Principal = auditor, job_id: str | None = None, after: int = 0, limit: int = Query(200, ge=1, le=1000)
+    ) -> dict:
+        entries = app.state.store.audit_entries(job_id=job_id, after=after, limit=limit)
+        return {"entries": entries, "chain": app.state.store.verify_audit()}
 
     return app
+
+
+def _purge_daily(app: FastAPI, days: int, stop: threading.Event) -> None:
+    while True:
+        try:
+            outcome = app.state.store.purge(days, "retention")
+            log.info("retention", extra={"days": days, **outcome})
+        except Exception:  # keep trying tomorrow; the failure is in the log
+            log.exception("retention failed")
+        if stop.wait(24 * 3600):
+            return
 
 
 def _run_job(app: FastAPI, job_id: str) -> None:

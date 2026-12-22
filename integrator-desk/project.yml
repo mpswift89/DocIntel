@@ -1,0 +1,36 @@
+# XcodeGen spec: `make project` creates IntegratorDesk.xcodeproj. Never edit the .xcodeproj by hand.
+name: IntegratorDesk
+options:
+  bundleIdPrefix: do.integratordesk
+  deploymentTarget: { macOS: "15.0" }
+  createIntermediateGroups: true
+packages:
+  DeskKit: { path: DeskKit }
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  IntegratorDesk:
+    type: application
+    platform: macOS
+    sources: [App]
+    info:
+      path: App/Info.plist
+      properties:
+        DeskRoot: $(DESK_ROOT)  # this folder: the cases and tools/desk.py. The settings can point somewhere else.
+        CFBundleDisplayName: Integrator Desk
+        LSApplicationCategoryType: public.app-category.business
+    dependencies:
+      - package: DeskKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: do.integratordesk.app
+        PRODUCT_NAME: Integrator Desk
+        DESK_ROOT: $(SRCROOT)
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

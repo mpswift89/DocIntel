@@ -1,0 +1,9 @@
+project_id = "my-gcp-project"
+region     = "us-east1"
+env        = "dev"
+# image_tag      = "abc1234"         # set after the first Cloud Build run
+# llm_profile    = "gcp-vertex"
+# crm_adapter    = "generic_rest_crm"
+# external_crm_url = "https://crm.vendor.example/api"
+# crm_mapping_file = "data/seed/crm_mappings/example_vendor_crm.yaml"
+# public_dashboard = true            # demo only

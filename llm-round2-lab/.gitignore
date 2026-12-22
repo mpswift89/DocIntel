@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env
+.DS_Store
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+data/index/
+data/courier.db*
+data/finetuning/
+outputs/
+# Your lab runs stay local; the two seed reports are committed so a diff is ready on first clone.
+eval_reports/*.json
+!eval_reports/*_seed-*.json

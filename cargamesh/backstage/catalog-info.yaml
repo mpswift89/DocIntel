@@ -1,0 +1,219 @@
+# Backstage software catalog for CargaMesh. Register this file (or the repo root) in your Backstage instance.
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: cargamesh
+  title: CargaMesh
+  description: Multi-tenant AI operations platform for Dominican Republic courier companies (Miami intake → billing).
+  tags: [courier, dominican-republic, agents, mcp]
+  links:
+    - url: http://127.0.0.1:5173
+      title: Ops dashboard (local)
+spec:
+  owner: group:courier-platform
+  domain: logistics
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: cargamesh-orchestrator
+  title: Orchestrator
+  description: FastAPI + agent graph (intake → pre-alerta → invoice → tariff → compliance → valuation → billing → HITL → CRM), ADK ops copilot, SSE/WebSocket streams, multi-model router.
+  annotations:
+    backstage.io/source-location: url:./services/orchestrator
+  tags: [python, fastapi, google-adk, agents]
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:courier-platform
+  system: cargamesh
+  providesApis: [cargamesh-orchestrator-api]
+  consumesApis: [mcp-crm-read, mcp-crm-write, mcp-tariff-kb]
+  dependsOn: [resource:cargamesh-run-store, resource:cargamesh-event-bus]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: cargamesh-crm-api
+  title: Courier CRM server
+  description: Courier CRM (customers, packages Miami→RD, manifests, DGII e-CF invoicing, payments, 606/607/608) with staff auth/roles, agent API, Alembic migrations and audit log.
+  annotations:
+    backstage.io/source-location: url:./services/crm-api
+    backstage.io/techdocs-ref: dir:../docs/crm
+  tags: [python, fastapi, crm, dgii, e-cf]
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:courier-platform
+  system: cargamesh
+  providesApis: [cargamesh-crm-api]
+  dependsOn: [resource:cargamesh-crm-db]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: cargamesh-crm-macos
+  title: CargaMesh CRM (macOS app)
+  description: Native SwiftUI app for courier staff (Miami intake, manifests, DR delivery, e-CF invoicing, DGII reports, CargaMesh approvals).
+  annotations:
+    backstage.io/source-location: url:./apps/macos
+  tags: [swift, swiftui, macos]
+spec:
+  type: desktop-app
+  lifecycle: experimental
+  owner: group:courier-platform
+  system: cargamesh
+  consumesApis: [cargamesh-crm-api]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: mcp-crm-read
+  title: MCP server · CRM read
+  annotations:
+    backstage.io/source-location: url:./mcp-servers/mcp-crm-read
+  tags: [mcp, python]
+spec:
+  type: mcp-server
+  lifecycle: experimental
+  owner: group:courier-platform
+  system: cargamesh
+  providesApis: [mcp-crm-read]
+  consumesApis: [cargamesh-crm-api]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: mcp-crm-write
+  title: MCP server · CRM write (guarded)
+  description: Policy-guarded writes. Restricted / high-value / overridden writes require an HMAC approval token bound to the exact payload.
+  annotations:
+    backstage.io/source-location: url:./mcp-servers/mcp-crm-write
+  tags: [mcp, python, hitl]
+spec:
+  type: mcp-server
+  lifecycle: experimental
+  owner: group:courier-platform
+  system: cargamesh
+  providesApis: [mcp-crm-write]
+  consumesApis: [cargamesh-crm-api]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: mcp-tariff-kb
+  title: MCP server · tariff knowledge base
+  description: Hybrid RAG (BM25 + embeddings, RRF) over synthetic DR customs categories and policies; duty and billing quotes.
+  annotations:
+    backstage.io/source-location: url:./mcp-servers/mcp-tariff-kb
+  tags: [mcp, python, rag]
+spec:
+  type: mcp-server
+  lifecycle: experimental
+  owner: group:courier-platform
+  system: cargamesh
+  providesApis: [mcp-tariff-kb]
+  dependsOn: [resource:cargamesh-vector-store]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: cargamesh-crm-dashboard
+  title: Ops dashboard
+  annotations:
+    backstage.io/source-location: url:./web/crm-dashboard
+  tags: [react, typescript, react-flow]
+spec:
+  type: website
+  lifecycle: experimental
+  owner: group:courier-platform
+  system: cargamesh
+  consumesApis: [cargamesh-orchestrator-api]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: cargamesh-evals
+  title: Golden-set evals & benchmark
+  annotations:
+    backstage.io/source-location: url:./evals
+spec:
+  type: library
+  lifecycle: experimental
+  owner: group:courier-platform
+  system: cargamesh
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: cargamesh-orchestrator-api
+  title: Orchestrator API
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: group:courier-platform
+  system: cargamesh
+  definition:
+    $text: http://127.0.0.1:8000/openapi.json
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: cargamesh-crm-api
+  title: Courier CRM API
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: group:courier-platform
+  system: cargamesh
+  definition:
+    $text: http://127.0.0.1:8100/openapi.json
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: cargamesh-event-bus
+  description: In-memory bus locally; Pub/Sub topics cargamesh-<env>-package-ingest / -run-events on GCP.
+spec:
+  type: message-bus
+  owner: group:courier-platform
+  system: cargamesh
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: cargamesh-vector-store
+  description: Local JSON vectors; BigQuery table + VECTOR INDEX on GCP.
+spec:
+  type: database
+  owner: group:courier-platform
+  system: cargamesh
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: cargamesh-run-store
+  description: Agent runs, checkpoints and approvals (SQLite locally, Cloud SQL Postgres on GCP).
+spec:
+  type: database
+  owner: group:courier-platform
+  system: cargamesh
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: cargamesh-crm-db
+  description: Demo CRM storage (SQLite / Postgres).
+spec:
+  type: database
+  owner: group:courier-platform
+  system: cargamesh
+---
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: cargamesh-extras
+spec:
+  targets:
+    - ./mcp-registry.yaml
+    - ./templates/onboard-courier-tenant/template.yaml

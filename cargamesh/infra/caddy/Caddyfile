@@ -1,0 +1,15 @@
+# HTTPS certificates are obtained and renewed automatically: both names must point to this server (DNS A records).
+{$CRM_DOMAIN} {
+	# The agents' internal API and the API docs stay inside.
+	@internal path /docs* /redoc* /openapi.json /v1/admin/*
+	respond @internal 404
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy crm-api:8100
+}
+
+{$DASHBOARD_DOMAIN} {
+	@internal path /api/docs* /api/redoc* /api/openapi.json /api/internal/*
+	respond @internal 404
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy dashboard:8080
+}

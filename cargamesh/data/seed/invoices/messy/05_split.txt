@@ -1,0 +1,9 @@
+Gadget Depot (demo)
+Receipt 948-8492990
+
+Item: Nintendo Switch Controller
+   1   60.58   60.58
+
+Subtotal: 60.58
+Tax: 4.24
+Total: 64.82

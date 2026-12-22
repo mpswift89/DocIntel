@@ -1,0 +1,122 @@
+# One customer server: Postgres, the CRM, the agents and the dashboard behind HTTPS. Only Caddy is reachable from outside.
+#
+#   cp .env.prod.example .env.prod      fill in every value
+#   make prod-up
+#   docker compose -f docker-compose.prod.yml --env-file .env.prod exec crm-api \
+#     crm-admin create-admin --tenant <id> --email <email> --name "<name>"
+#
+# APP_ENV=server starts empty (no demo couriers or passwords) and refuses to start without its own secrets.
+# Backups, updates and restores: docs/crm/RUNBOOK.md.
+
+name: cargamesh-prod
+
+x-python: &python
+  restart: unless-stopped
+  networks: [inside]
+  logging: { driver: json-file, options: { max-size: 20m, max-file: "5" } }
+  security_opt: ["no-new-privileges:true"]
+  volumes: ["./data/tenants:/app/data/tenants:ro"]
+
+x-env: &env
+  APP_ENV: server
+  CRM_API_URL: http://crm-api:8100
+  MCP_ALLOWED_HOSTS: mcp-crm-read:*,mcp-crm-write:*,mcp-tariff-kb:*
+  SERVICE_TOKEN: ${SERVICE_TOKEN:?set SERVICE_TOKEN in .env.prod}
+  CRM_API_KEY: ${CRM_API_KEY:?set CRM_API_KEY in .env.prod}
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      CRM_DOMAIN: ${CRM_DOMAIN:?set CRM_DOMAIN in .env.prod}
+      DASHBOARD_DOMAIN: ${DASHBOARD_DOMAIN:?set DASHBOARD_DOMAIN in .env.prod}
+    volumes: ["./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    networks: [inside, outside]
+    depends_on: { crm-api: { condition: service_healthy }, dashboard: { condition: service_started } }
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cargamesh
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.prod}
+      POSTGRES_DB: cargamesh
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [inside]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U cargamesh"], interval: 3s, retries: 20 }
+
+  crm-api:
+    <<: *python
+    build: { context: ., args: { PACKAGE: crm-api, APP_CMD: crm-api, EXTRAS: "--extra postgres" } }
+    environment:
+      <<: *env
+      PORT: "8100"
+      ORCHESTRATOR_URL: http://orchestrator:8000
+      CRM_DATABASE_URL: postgresql+psycopg://cargamesh:${POSTGRES_PASSWORD}@postgres:5432/cargamesh
+      CRM_DATA_KEY: ${CRM_DATA_KEY:?set CRM_DATA_KEY in .env.prod}
+      CRM_PUBLIC_URL: https://${CRM_DOMAIN}
+      DGII_TRUSTED_CA_FILE: ${DGII_TRUSTED_CA_FILE:-}
+    networks: [inside, outside]  # calls DGII and other companies' receivers
+    depends_on: { postgres: { condition: service_healthy } }
+    healthcheck: &health
+      test: ["CMD", "python", "-c", "import os,urllib.request;urllib.request.urlopen(f'http://127.0.0.1:{os.environ[\"PORT\"]}/healthz')"]
+      interval: 5s
+      retries: 20
+
+  mcp-crm-read:
+    <<: *python
+    build: { context: ., args: { PACKAGE: mcp-crm-read, APP_CMD: mcp-crm-read } }
+    environment: { <<: *env, PORT: "8101" }
+    depends_on: { crm-api: { condition: service_healthy } }
+    healthcheck: *health
+
+  mcp-crm-write:
+    <<: *python
+    build: { context: ., args: { PACKAGE: mcp-crm-write, APP_CMD: mcp-crm-write } }
+    environment: { <<: *env, PORT: "8102", HITL_SIGNING_KEY: "${HITL_SIGNING_KEY:?set HITL_SIGNING_KEY in .env.prod}" }
+    depends_on: { crm-api: { condition: service_healthy } }
+    healthcheck: *health
+
+  mcp-tariff-kb:
+    <<: *python
+    build: { context: ., args: { PACKAGE: mcp-tariff-kb, APP_CMD: mcp-tariff-kb } }
+    environment: { <<: *env, PORT: "8103" }
+    healthcheck: *health
+
+  orchestrator:
+    <<: *python
+    build: { context: ., args: { PACKAGE: orchestrator, APP_CMD: orchestrator, EXTRAS: "--extra gcp" } }
+    environment:
+      <<: *env
+      PORT: "8000"
+      MCP_CRM_READ_URL: http://mcp-crm-read:8101/mcp
+      MCP_CRM_WRITE_URL: http://mcp-crm-write:8102/mcp
+      MCP_TARIFF_KB_URL: http://mcp-tariff-kb:8103/mcp
+      RUN_STORE_URL: postgresql+psycopg://cargamesh:${POSTGRES_PASSWORD}@postgres:5432/cargamesh
+      HITL_SIGNING_KEY: ${HITL_SIGNING_KEY}
+      LLM_PROFILE: ${LLM_PROFILE:-local-rules}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+    networks: [inside, outside]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on:
+      mcp-crm-read: { condition: service_healthy }
+      mcp-crm-write: { condition: service_healthy }
+      mcp-tariff-kb: { condition: service_healthy }
+    healthcheck: *health
+
+  dashboard:
+    build: { context: web/crm-dashboard }
+    restart: unless-stopped
+    environment: { ORCHESTRATOR_URL: "http://orchestrator:8000", PORT: "8080" }
+    networks: [inside]
+    depends_on: { orchestrator: { condition: service_healthy } }
+
+networks:
+  inside: { internal: true }
+  outside: {}
+
+volumes:
+  pgdata:
+  caddy:

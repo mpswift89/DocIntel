@@ -1,0 +1,60 @@
+{
+  "_comment": "Fictional CRM data for local development only (APP_ENV=local). RNCs start with 9 and names carry '(demo)' so nothing collides with a real taxpayer. Staff accounts use the password below; production never seeds users (create the first admin with `uv run crm-admin create-admin`).",
+  "demo_password": "Demo-Courier-2026!",
+  "tenants": {
+    "ruta-azul": {
+      "company": {"rnc": "900000011", "legal_name": "Ruta Azul Courier SRL (demo)", "trade_name": "Ruta Azul Courier (demo)",
+                  "address": "Av. Winston Churchill 1100, Piantini", "municipio_code": "010101", "provincia_code": "010000",
+                  "phone": "809-555-0100", "email": "facturacion@example.com", "website": "example.com",
+                  "economic_activity": "Servicios de courier y carga aérea",
+                  "invoice_footer": "Gracias por preferirnos. Datos de demostración: este documento no tiene validez fiscal."},
+      "branches": [
+        {"code": "MIA", "name": "Almacén Miami (demo)", "kind": "warehouse_mia", "address": "8400 NW 25th St, Doral, FL", "city": "Miami", "province": "FL", "phone": "305-555-0100"},
+        {"code": "SDQ-PIA", "name": "Sucursal Piantini (demo)", "kind": "branch", "address": "Av. Winston Churchill 1100", "city": "Santo Domingo", "province": "Distrito Nacional", "phone": "809-555-0101"},
+        {"code": "SDE-MEG", "name": "Sucursal Megacentro (demo)", "kind": "branch", "address": "Av. San Vicente de Paúl", "city": "Santo Domingo Este", "province": "Santo Domingo", "phone": "809-555-0102"},
+        {"code": "STI-CEN", "name": "Sucursal Santiago Centro (demo)", "kind": "branch", "address": "Av. 27 de Febrero 50", "city": "Santiago de los Caballeros", "province": "Santiago", "phone": "809-555-0103"}
+      ],
+      "users": [
+        {"email": "admin@ruta-azul.example.com", "full_name": "Admin Ruta Azul (demo)", "role": "admin"},
+        {"email": "miami@ruta-azul.example.com", "full_name": "Almacén Miami (demo)", "role": "warehouse_mia"},
+        {"email": "operaciones@ruta-azul.example.com", "full_name": "Operaciones RD (demo)", "role": "operations_dr"},
+        {"email": "caja@ruta-azul.example.com", "full_name": "Caja Piantini (demo)", "role": "cashier"},
+        {"email": "contabilidad@ruta-azul.example.com", "full_name": "Contabilidad (demo)", "role": "accounting"},
+        {"email": "servicio@ruta-azul.example.com", "full_name": "Servicio al Cliente (demo)", "role": "customer_service"}
+      ]
+    },
+    "ambar-box": {
+      "company": {"rnc": "900000022", "legal_name": "Ámbar Box SRL (demo)", "trade_name": "Ámbar Box (demo)",
+                  "address": "Calle del Sol 25, Santiago", "municipio_code": "250101", "provincia_code": "250000",
+                  "phone": "809-555-0200", "email": "facturacion@example.com", "economic_activity": "Servicios de courier"},
+      "branches": [
+        {"code": "MIA", "name": "Almacén Miami (demo)", "kind": "warehouse_mia", "address": "2000 NW 84th Ave, Doral, FL", "city": "Miami", "province": "FL"},
+        {"code": "STI", "name": "Sucursal Santiago (demo)", "kind": "branch", "address": "Calle del Sol 25", "city": "Santiago de los Caballeros", "province": "Santiago"}
+      ],
+      "users": [{"email": "admin@ambar-box.example.com", "full_name": "Admin Ámbar Box (demo)", "role": "admin"}]
+    },
+    "coral-cargo": {
+      "company": {"rnc": "900000033", "legal_name": "Coral Cargo SRL (demo)", "trade_name": "Coral Cargo (demo)",
+                  "address": "Av. Barceló, Bávaro", "municipio_code": "110201", "provincia_code": "110000",
+                  "phone": "809-555-0300", "email": "facturacion@example.com", "economic_activity": "Servicios de courier"},
+      "branches": [
+        {"code": "MIA", "name": "Almacén Miami (demo)", "kind": "warehouse_mia", "address": "7500 NW 25th St, Miami, FL", "city": "Miami", "province": "FL"},
+        {"code": "PUJ", "name": "Sucursal Bávaro (demo)", "kind": "branch", "address": "Av. Barceló", "city": "Punta Cana", "province": "La Altagracia"}
+      ],
+      "users": [{"email": "admin@coral-cargo.example.com", "full_name": "Admin Coral Cargo (demo)", "role": "admin"}]
+    }
+  },
+  "vendors": [
+    {"name": "Aerocarga Caribe SA (demo)", "kind": "airline", "rnc": "900000101", "default_expense_type": "02"},
+    {"name": "Agencia Aduanal Duarte SRL (demo)", "kind": "broker", "rnc": "900000102", "default_expense_type": "02"},
+    {"name": "Inmobiliaria Piantini SRL (demo)", "kind": "vendor", "rnc": "900000103", "default_expense_type": "03"},
+    {"name": "Distribuidora Eléctrica Demo SA", "kind": "vendor", "rnc": "900000104", "default_expense_type": "02"},
+    {"name": "Papelería Central (demo)", "kind": "vendor", "rnc": "900000105", "default_expense_type": "02"}
+  ],
+  "ncf_ranges": [
+    {"ecf_type": 31, "seq_from": 1, "seq_to": 5000, "expires_on": "2028-12-31", "authorization_ref": "DEMO-31"},
+    {"ecf_type": 32, "seq_from": 1, "seq_to": 50000, "expires_on": "2028-12-31", "authorization_ref": "DEMO-32"},
+    {"ecf_type": 34, "seq_from": 1, "seq_to": 2000, "expires_on": "2028-12-31", "authorization_ref": "DEMO-34"}
+  ],
+  "fx_usd_dop": "60.50"
+}

@@ -19,12 +19,18 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, SecretStr
+from pydantic import BaseModel, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ProviderName = Literal["ollama", "anthropic", "rules"]
 OllamaThink = Literal["false", "true", "low", "medium", "high", "xhigh", "max"]
 ClaudeEffort = Literal["low", "medium", "high", "xhigh", "max"]
+
+
+class ApiKey(BaseModel):
+    name: str = Field(min_length=1, max_length=100)
+    role: str
+    sha256: str = Field(pattern=r"^[0-9a-fA-F]{64}$")
 
 
 class Settings(BaseSettings):
@@ -92,11 +98,24 @@ class Settings(BaseSettings):
     dollar_currency: str = "USD"
 
     # ---- Service ---------------------------------------------------------------------
+    # Authentication: see api/auth.py. With none of these, only local calls are served.
     api_key: SecretStr | None = None
+    api_keys: list[ApiKey] = Field(default_factory=list)
+    oidc_issuer: str = ""  # e.g. https://login.microsoftonline.com/<tenant>/v2.0
+    oidc_audience: str = ""  # the application id registered at the identity provider
+    oidc_jwks_url: str = ""
+    oidc_role_claim: str = "roles"
+    oidc_role_map: dict[str, str] = Field(default_factory=dict)  # {"AP-Reviewers": "reviewer"}
+    # Delete finished documents and their extracted data after this many days (None = keep). The audit log stays.
+    retention_days: int | None = Field(default=None, ge=1)
     data_dir: Path = Path("data/runtime")
     max_concurrency: int = 2
     log_level: str = "INFO"
     log_json: bool = True
+
+    @property
+    def auth_enabled(self) -> bool:
+        return bool(self.api_key or self.api_keys or self.oidc_issuer)
 
     @property
     def max_upload_bytes(self) -> int:

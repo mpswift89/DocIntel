@@ -35,7 +35,7 @@ class JobView(JobSummary):
 
 class ReviewRequest(BaseModel):
     action: Literal["approve", "reject"]
-    reviewer: str = Field(min_length=1, max_length=200)
+    reviewer: str = Field(default="", max_length=200, description="ignored when the caller signed in")
     corrections: dict[str, str] = Field(default_factory=dict, description="field -> corrected normalized value")
     note: str = Field(default="", max_length=2000)
 

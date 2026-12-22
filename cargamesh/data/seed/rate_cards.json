@@ -1,0 +1,5 @@
+[
+  {"tenant_id": "ruta-azul", "rate_per_lb": 2.25, "min_lb": 1, "volumetric_divisor": 166, "fuel_pct": 0.08, "handling_fee_usd": 1.50, "insurance_pct": 0.015, "insurance_min_value_usd": 100, "service_itbis_pct": 0.18, "fx_dop_per_usd": 60.5},
+  {"tenant_id": "ambar-box", "rate_per_lb": 2.50, "min_lb": 1, "volumetric_divisor": 166, "fuel_pct": 0.06, "handling_fee_usd": 2.00, "insurance_pct": 0.0, "insurance_min_value_usd": 100, "service_itbis_pct": 0.18, "fx_dop_per_usd": 60.5},
+  {"tenant_id": "coral-cargo", "rate_per_lb": 2.75, "min_lb": 1, "volumetric_divisor": 139, "fuel_pct": 0.10, "handling_fee_usd": 1.00, "insurance_pct": 0.02, "insurance_min_value_usd": 150, "service_itbis_pct": 0.18, "fx_dop_per_usd": 60.5}
+]

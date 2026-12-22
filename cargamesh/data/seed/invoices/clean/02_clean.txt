@@ -1,0 +1,15 @@
+Order Confirmation
+Sold by: Gadget Depot (demo)
+Order #598-6305200
+Order Date: 12/16/2026
+
+Items Ordered                                   Price
+1 x 55 inch 4K Smart TV                      $460.51
+1 x Running Shoes Revolution 7               $69.40
+1 x Air Fryer 5.8 Qt                         $96.92
+
+Item(s) Subtotal: $626.83
+Estimated tax to be collected: $43.88
+Order Total: $670.71
+
+Payment: Visa ending in 2590  $670.71

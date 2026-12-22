@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: tenant-${{ values.tenantId }}
+  title: ${{ values.name }}
+  description: CargaMesh courier tenant (${{ values.city }}), casilleros ${{ values.casilleroPrefix }}-xxxxx
+  tags: [cargamesh-tenant]
+spec:
+  type: courier-tenant
+  owner: group:courier-platform
+  system: cargamesh

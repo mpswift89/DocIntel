@@ -1,0 +1,90 @@
+# Single source of truth for behaviour. Mirrored 1:1 by the Pydantic models in app/config.py
+# (extra keys are an error, so a typo here fails loudly instead of being ignored).
+# Environment variables in .env override the few deployment-specific values (see ENV_OVERRIDES).
+
+app:
+  as_of_date: "2026-12-21"     # "today" for overdue invoices and policy versions; fixed so evals are reproducible
+  log_level: INFO
+  docs_dir: data/docs
+  index_dir: data/index
+  db_path: data/courier.db
+  reports_dir: eval_reports
+  finetuning_dir: data/finetuning
+
+api:
+  cors_origins: ["http://localhost:5173", "http://127.0.0.1:5173"]
+  rate_limit_per_minute: 120
+  max_query_chars: 2000
+
+llm:
+  provider: mock               # mock | ollama | openai_compat
+  model: mock-courier-1
+  base_url: ""                 # blank = provider default
+  timeout_s: 60
+  max_retries: 3
+  backoff_base_s: 0.5
+  context_window: 4096
+  budget_policy: truncate      # truncate | compact | error
+  json_mode: true              # ask the server for JSON output when it supports it
+  # USD per 1M tokens. The mock price is notional so you can watch cost move. null = unknown, shown as such.
+  pricing:
+    mock: {input_per_1m: 0.50, output_per_1m: 1.50}
+    ollama: {input_per_1m: 0.0, output_per_1m: 0.0}
+    openai_compat: {input_per_1m: null, output_per_1m: null}
+
+mock:
+  malformed_rate: 0.25         # share of prompts for which the mock "prefers" broken JSON on the first try
+  prefill_ms_per_1k_tokens: 40
+  decode_ms_per_token: 6
+
+decoding:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 500
+  stop: []
+
+structured:
+  repair_enabled: true
+  max_repairs: 2
+
+router:
+  mode: hybrid                 # rules | llm | hybrid (rules first, LLM only when unsure)
+  min_confidence: 0.45
+  fallback_route: clarify
+
+prompt:
+  template: v3_few_shot_structured
+  max_history_turns: 6
+
+guardrails:
+  block_injection: true
+  redact_pii: true
+  check_grounding: true
+  min_claim_support: 0.5
+
+rag:
+  chunker: markdown_header     # fixed_size | recursive_sentence | markdown_header
+  chunk_size: 90               # in words
+  chunk_overlap: 20            # in words
+  embedding:
+    backend: hash              # hash (offline) | sentence_transformers (needs `make setup-semantic`) | auto
+    dim: 512
+    model: sentence-transformers/all-MiniLM-L6-v2
+  bm25: {k1: 1.5, b: 0.75}
+  retriever:
+    mode: hybrid_rrf           # vector_only | bm25_only | hybrid_rrf
+    top_k: 4
+    fetch_k: 10                # candidates per retriever; about a quarter of this small corpus
+    rrf_k: 60
+    alpha: 0.5                 # weight of the vector ranking; 1 - alpha goes to BM25
+    min_score: 0.0
+    only_current: true         # drop policy versions not in force on app.as_of_date
+  reranker:
+    enabled: true
+    kind: lexical              # lexical | cross_encoder
+    model: cross-encoder/ms-marco-MiniLM-L-6-v2
+    min_score: 0.0
+
+eval:
+  dataset: app/eval/datasets/gold_qa.jsonl
+  judge: auto                  # auto (rules for mock, llm otherwise) | rules | llm

@@ -1,0 +1,20 @@
+[
+  {"id": "cargamesh", "name": "CargaMesh", "folder": "cargamesh", "icon": "shippingbox.fill",
+   "tagline": "Courier CRM, DGII e-CF invoicing and AI agents, Miami to Dominican Republic",
+   "stack": "Python 3.13, FastAPI, SQLAlchemy, MCP, React, SwiftUI",
+   "setup": ["uv sync --frozen --offline || uv sync --frozen"],
+   "regression": ["uv run --no-sync ruff check .", "uv run --no-sync pytest -q -p no:cacheprovider"],
+   "ask_ai": "Read AGENTS.md first."},
+  {"id": "docintel", "name": "DocIntel", "folder": "docintel", "icon": "doc.text.viewfinder",
+   "tagline": "Reads invoices, proves every value, and sends doubtful ones to a person",
+   "stack": "Python 3.13, FastAPI, OpenCV, Tesseract, Ollama or Claude",
+   "setup": ["uv sync --frozen --offline || uv sync --frozen"],
+   "regression": ["uv run --no-sync ruff check src tests", "uv run --no-sync ruff format --check src tests", "uv run --no-sync pytest -q -p no:cacheprovider"],
+   "ask_ai": "Read docs/TUTORIAL.md first."},
+  {"id": "lab", "name": "Support AI Lab", "folder": "llm-round2-lab", "icon": "bubble.left.and.text.bubble.right.fill",
+   "tagline": "A customer-support assistant for a courier, built to be changed and measured",
+   "stack": "Python 3.13, FastAPI, RAG, SQL tools, React",
+   "setup": ["uv sync --frozen --offline || uv sync --frozen"],
+   "regression": ["uv run --no-sync ruff check app tests labs", "uv run --no-sync ruff format --check app tests labs", "uv run --no-sync mypy", "uv run --no-sync pytest -q -p no:cacheprovider"],
+   "ask_ai": "Read README.md and EXPERIMENTS.md first."}
+]

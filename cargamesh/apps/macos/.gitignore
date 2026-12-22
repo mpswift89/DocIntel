@@ -1,0 +1,6 @@
+.build/
+*.xcodeproj/
+build/
+DerivedData/
+CargaMeshCRM/Info.plist
+build-dist/

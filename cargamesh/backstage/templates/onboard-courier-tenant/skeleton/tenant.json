@@ -1,0 +1,26 @@
+{
+  "tenant": {
+    "id": "${{ values.tenantId }}",
+    "name": "${{ values.name }}",
+    "city": "${{ values.city }}",
+    "casillero_prefix": "${{ values.casilleroPrefix }}",
+    "ncf_prefix": "${{ values.ncfPrefix }}",
+    "active": true
+  },
+  "rate_card": {
+    "tenant_id": "${{ values.tenantId }}",
+    "rate_per_lb": ${{ values.ratePerLb }},
+    "min_lb": ${{ values.minLb }},
+    "volumetric_divisor": ${{ values.volumetricDivisor }},
+    "fuel_pct": ${{ values.fuelPct }},
+    "handling_fee_usd": ${{ values.handlingFeeUsd }},
+    "insurance_pct": ${{ values.insurancePct }},
+    "insurance_min_value_usd": ${{ values.insuranceMinValueUsd }},
+    "service_itbis_pct": 0.18,
+    "fx_dop_per_usd": ${{ values.fxDopPerUsd }}
+  },
+  "crm": {
+    "adapter": "${{ values.crmAdapter }}",
+    "base_url": "${{ values.crmBaseUrl }}"
+  }
+}
