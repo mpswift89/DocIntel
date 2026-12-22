@@ -131,3 +131,29 @@
       edits:
         - {file: data/docs/claims-2026.md, find: "within 15 calendar days", replace: "within 20 calendar days"}
       expect: {rag_after_change: same, sft_after_change: same}
+
+- id: 11
+  title: Give a weak search a second chance
+  setup:
+    - {file: configs/default.yaml, find: "mode: hybrid_rrf ", replace: "mode: bm25_only "}
+  variants:
+    - name: rewrite on
+      edits:
+        - {file: configs/default.yaml, find: "enabled: false\n    min_strength: 0.5 ", replace: "enabled: true\n    min_strength: 0.5 "}
+      expect: {"mrr:paraphrase": up, evidence_recall_at_k: up}
+    - name: rewrite on, but the first search is thrown away
+      edits:
+        - {file: configs/default.yaml, find: "enabled: false\n    min_strength: 0.5 ", replace: "enabled: true\n    min_strength: 0.5 "}
+        - {file: app/rag/agentic.py, find: "best = merge([leader, *results], settings.rag.retriever.top_k) if results else leader", replace: "best = leader"}
+      expect: {"mrr:paraphrase": up}
+
+- id: 12
+  title: A vector database without the metadata filter
+  setup:
+    - {file: configs/default.yaml, find: "kind: files ", replace: "kind: qdrant "}
+    - {file: configs/default.yaml, find: "mode: hybrid_rrf ", replace: "mode: vector_only "}
+  variants:
+    - name: the filter does not travel with the query
+      edits:
+        - {file: app/rag/qdrant_store.py, find: "query_filter=_filter(as_of, only_current, doc_types),", replace: "query_filter=None,"}
+      expect: {"pass:versioned": down, evidence_mrr: down}

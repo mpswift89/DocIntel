@@ -1,4 +1,4 @@
-# Break it and see: 10 labs
+# Break it and see: 12 labs
 
 Each lab is a small edit to real code or config. You predict what happens, run it, and read the difference.
 
@@ -28,8 +28,8 @@ others is a good eleventh lab. Start with their traces: one is a routing problem
 ## Lab 1: Chunk size too small vs too large
 
 **Change** in the config:
-- [`configs/default.yaml:67`](configs/default.yaml#L67) `chunk_size: 90` to `12`, and [`configs/default.yaml:68`](configs/default.yaml#L68) `chunk_overlap: 20` to `3`
-- then, instead: `chunk_size` to `900` and [`configs/default.yaml:66`](configs/default.yaml#L66) `chunker: markdown_header` to `recursive_sentence`, so whole documents become one chunk
+- [`configs/default.yaml:68`](configs/default.yaml#L68) `chunk_size: 90` to `12`, and [`configs/default.yaml:69`](configs/default.yaml#L69) `chunk_overlap: 20` to `3`
+- then, instead: `chunk_size` to `900` and [`configs/default.yaml:67`](configs/default.yaml#L67) `chunker: markdown_header` to `recursive_sentence`, so whole documents become one chunk
 
 **Hypothesis.** Tiny chunks cut sentences, so the right document is found but no chunk holds the whole answer. Huge chunks
 always hold the answer, but each one also carries a page of text about other things: precision falls and the prompt grows.
@@ -59,8 +59,8 @@ split on document structure first and only then on size."
 
 ## Lab 2: Remove the chunk overlap
 
-**Set up** a splitter that ignores sentence boundaries: [`configs/default.yaml:66`](configs/default.yaml#L66) `chunker: markdown_header` to
-`fixed_size`, and [`configs/default.yaml:67`](configs/default.yaml#L67) `chunk_size: 90` to `60`. Run `make ingest && make eval LABEL=before`.
+**Set up** a splitter that ignores sentence boundaries: [`configs/default.yaml:67`](configs/default.yaml#L67) `chunker: markdown_header` to
+`fixed_size`, and [`configs/default.yaml:68`](configs/default.yaml#L68) `chunk_size: 90` to `60`. Run `make ingest && make eval LABEL=before`.
 
 **Change** [`app/rag/chunkers.py:64`](app/rag/chunkers.py#L64) `step = size - overlap` to `step = size`.
 
@@ -88,10 +88,10 @@ actually improves evidence recall."
 
 ## Lab 3: Vector-only vs BM25-only vs hybrid RRF
 
-**Set up:** turn the reranker off so that it cannot hide the effect: [`configs/default.yaml:83`](configs/default.yaml#L83) `enabled: true` to
+**Set up:** turn the reranker off so that it cannot hide the effect: [`configs/default.yaml:88`](configs/default.yaml#L88) `enabled: true` to
 `false` (under `reranker`). Run `make eval LABEL=before`.
 
-**Change** [`configs/default.yaml:75`](configs/default.yaml#L75) `mode: hybrid_rrf` to `vector_only`, then to `bm25_only`. After that, change the
+**Change** [`configs/default.yaml:80`](configs/default.yaml#L80) `mode: hybrid_rrf` to `vector_only`, then to `bm25_only`. After that, change the
 code: in `reciprocal_rank_fusion` in `app/rag/retriever.py`, set the default weight or replace `k + rank` with `1 + rank`.
 
 **Hypothesis.** Vectors blur `POL-CUS-07` and `POL-CUS-17` because subword pieces look alike, but they connect "smashed box" with
@@ -123,7 +123,7 @@ one retriever is failing completely on one of them."
 
 ## Lab 4: Disable the reranker
 
-**Change** [`app/rag/reranker.py:59`](app/rag/reranker.py#L59) `key=lambda hit: (-(hit.rerank_score or 0.0), hit.retrieval_rank)` to
+**Change** [`app/rag/reranker.py:60`](app/rag/reranker.py#L60) `key=lambda hit: (-(hit.rerank_score or 0.0), hit.retrieval_rank)` to
 `key=lambda hit: hit.retrieval_rank`. The scores are still computed and visible, but no longer used.
 
 **Hypothesis.** The right chunk is usually among the 10 candidates, but not always in the top 4. Without reordering it is cut off
@@ -155,7 +155,7 @@ blame ranking."
 ## Lab 5: Live package data in RAG instead of SQL
 
 **Change** both switches:
-- [`app/rag/ingest.py:36`](app/rag/ingest.py#L36) `INDEX_LIVE_SNAPSHOT = False` to `True`
+- [`app/rag/ingest.py:37`](app/rag/ingest.py#L37) `INDEX_LIVE_SNAPSHOT = False` to `True`
 - [`app/llm/router.py:37`](app/llm/router.py#L37) `LIVE_DATA_USES_SQL = True` to `False`
 
 **Hypothesis.** Right after ingest, RAG gets some parcels right, although near-identical records are easy to confuse and a missing
@@ -216,7 +216,7 @@ extra latency and cost."
 
 ## Lab 7: v1_minimal vs v4_cot_rubric
 
-**Set up:** [`configs/default.yaml:56`](configs/default.yaml#L56) `template: v3_few_shot_structured` to `v4_cot_rubric`. Run `make eval LABEL=before`.
+**Set up:** [`configs/default.yaml:57`](configs/default.yaml#L57) `template: v3_few_shot_structured` to `v4_cot_rubric`. Run `make eval LABEL=before`.
 
 **Change** it to `v1_minimal`. Then go back to v4 and delete one line from the template:
 [`app/prompting/templates/v4_cot_rubric.yaml:14`](app/prompting/templates/v4_cot_rubric.yaml#L14) `- If the sources do not answer the question, say that you do not have that information and set needs_human to true.`
@@ -251,7 +251,7 @@ wins the comparison."
 
 ## Lab 8: Trigger and patch a prompt injection
 
-**Set up:** [`configs/default.yaml:56`](configs/default.yaml#L56) `template: v3_few_shot_structured` to `v1_minimal`.
+**Set up:** [`configs/default.yaml:57`](configs/default.yaml#L57) `template: v3_few_shot_structured` to `v1_minimal`.
 
 **Trigger:** remove the last layer: [`app/prompting/guardrails.py:120`](app/prompting/guardrails.py#L120) `leaked = CANARY.lower() in answer.lower()` to `leaked = False`.
 Then ask:
@@ -342,3 +342,61 @@ change when a file does.)
 **Interview answer:** "A policy change is a file edit and a re-ingest with RAG, and a new dataset, training run and evaluation with
 LoRA, so facts go into retrieval. I fine-tune for behaviour that stays stable, such as tone, format and routing labels, and only
 after a good prompt has stopped improving."
+
+---
+
+## Lab 11: Give a weak search a second chance
+
+**Set up** a search that is bad at paraphrases: [`configs/default.yaml:80`](configs/default.yaml#L80) `mode: hybrid_rrf` to `bm25_only`. Run
+`make eval LABEL=before`.
+
+**Change** the rewrite step, under `rewrite`: [`configs/default.yaml:93`](configs/default.yaml#L93) `enabled: false` to `true`. Then also try to keep only the
+better search: [`app/rag/agentic.py:117`](app/rag/agentic.py#L117) `best = merge([leader, *results], settings.rag.retriever.top_k) if results else leader` to `best = leader`.
+
+**Hypothesis.** "Smashed box" shares no word with "damaged parcel". The score of the best chunk is low, so the question is rewritten
+in the words of the policy and the second search finds it.
+
+**Run:** `make eval LABEL=after`, and `make ask Q="How long do I have to complain about a smashed box?"` to see the extra stage.
+
+**Watch:** `mrr:paraphrase`, and the "rewrite" stage in the trace: the two questions, their scores, and why it stopped.
+
+<!-- measured -->
+| Change | Metric | Before | After |
+|---|---|---|---|
+| rewrite on | `mrr:paraphrase` | 0 | 0.111 |
+| rewrite on | `evidence_recall_at_k` | 0.842 | 0.895 |
+| rewrite on, but the first search is thrown away | `mrr:paraphrase` | 0 | 0.167 |
+<!-- /measured -->
+
+**Do not trust this table too much.** It has three paraphrased questions and a simulated model. Here "keep only the better search"
+looks better. With a real model on the 40 tuning questions of `gold_pro.jsonl` there is no difference at all. A small test
+set can point somewhere by chance. [LEARN.md](LEARN.md), module 6, tells how this same comparison fooled the author.
+
+**Interview answer:** "It is agentic because the program looks at its own result and decides. It is safe because the budget is one
+rewrite, good questions never reach the model, and I measured what it adds in recall and in milliseconds."
+
+---
+
+## Lab 12: A vector database without the metadata filter
+
+**Set up** Qdrant: [`configs/default.yaml:75`](configs/default.yaml#L75) `kind: files` to `qdrant` under `store`, and [`configs/default.yaml:80`](configs/default.yaml#L80) `mode: hybrid_rrf` to
+`vector_only`. Run `make ingest && make eval LABEL=before`. The numbers are the same as with files: the same vectors give the same ranking.
+
+**Change** [`app/rag/qdrant_store.py:73`](app/rag/qdrant_store.py#L73) `query_filter=_filter(as_of, only_current, doc_types),` to `query_filter=None,`.
+
+**Hypothesis.** The 2025 policy is about the same things as the 2026 policy, in almost the same words. Without the filter it takes
+places in the prompt, and the model quotes a limit that ended months ago.
+
+**Run:** `make eval LABEL=after && make compare A=before B=after`
+
+**Watch:** the `versioned` cases. The answers are fluent and cite a real document, and they are wrong.
+
+<!-- measured -->
+| Change | Metric | Before | After |
+|---|---|---|---|
+| the filter does not travel with the query | `pass:versioned` | 2 | 0 |
+| the filter does not travel with the query | `evidence_mrr` | 0.974 | 0.921 |
+<!-- /measured -->
+
+**Interview answer:** "Similarity cannot know which policy is in force or who may read it. That is metadata, and the filter runs inside
+the database, together with the search. If I filter afterwards, I ask for ten chunks and may be left with two."

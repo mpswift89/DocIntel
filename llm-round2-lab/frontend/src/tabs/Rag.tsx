@@ -107,6 +107,7 @@ function Results({ data, busy, topK }: { data: RagDebugResponse; busy: boolean; 
         <Tag>{data.filtered_out} removed by metadata</Tag>
         {data.below_min_score > 0 && <Tag>{data.below_min_score} below min_score</Tag>}
         <Tag>embedder {data.index.embedder}</Tag>
+        <Tag>store {data.index.store}</Tag>
         <Tag>reranker {data.reranker.kind}</Tag>
         <Tag>{num(data.retrieve_ms + data.rerank_ms, 1)} ms</Tag>
         {data.reranker.note && <Tag tone="warn">{data.reranker.note}</Tag>}

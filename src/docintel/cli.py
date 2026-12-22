@@ -62,6 +62,7 @@ def cmd_extract(args: argparse.Namespace) -> int:
             print(
                 f"    {it.index:>2}. {it.description[:38]:38s} "
                 f"{it.quantity or '':>6} x {it.unit_price or '':>9} = {it.amount}"
+                + (f"  (tax {it.tax})" if it.tax else "")
             )
         if len(result.line_items) > 8:
             print(f"    ... {len(result.line_items) - 8} more")
@@ -150,15 +151,22 @@ def cmd_audit(args: argparse.Namespace) -> int:
 
 
 def cmd_synth(args: argparse.Namespace) -> int:
-    from docintel.synth import generate_dataset
+    from docintel.synth import DEFAULT_CASES, courier_cases, generate_dataset
 
-    manifest = generate_dataset(args.out)
+    if args.set == "courier" and not 1 <= args.count <= 5000:
+        _err("--count must be between 1 and 5000")
+        return 2
+    args.out = args.out or ("data/courier" if args.set == "courier" else "data/synthetic")
+    manifest = generate_dataset(
+        args.out, courier_cases(args.count, args.seed) if args.set == "courier" else DEFAULT_CASES
+    )
     docs = manifest["documents"]
     scanned = sum(d["kind"] == "scanned" for d in docs)
+    photos = sum(d["kind"] == "photo" for d in docs)
     must = sum(d["must_review"] for d in docs)
     print(
         f"wrote {len(docs)} documents to {args.out} "
-        f"({len(docs) - scanned} digital, {scanned} scanned, {must} must-review)"
+        f"({len(docs) - scanned - photos} digital, {scanned} scanned, {photos} photos, {must} must-review)"
     )
     return 0
 
@@ -170,7 +178,7 @@ def cmd_eval(args: argparse.Namespace) -> int:
     if not (Path(args.data) / "manifest.json").exists():
         _err(f"no manifest.json in {args.data}; run `docintel synth --out {args.data}` first")
         return 2
-    report = evaluate(args.data, settings, ids=args.ids, limit=args.limit, progress=_err)
+    report = evaluate(args.data, settings, ids=args.ids, limit=args.limit, workers=args.workers, progress=_err)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     stem = f"eval-{settings.llm_provider}-{report['generated_at'].replace(':', '').replace('+0000', 'Z')}"
@@ -263,11 +271,16 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_audit)
 
     p = sub.add_parser("synth", help="generate the synthetic messy test set")
-    p.add_argument("--out", default="data/synthetic")
+    p.add_argument("--set", choices=["regression", "courier"], default="regression",
+                   help="regression: the mixed test set; courier: Dominican courier invoices for the demo")  # fmt: skip
+    p.add_argument("--count", type=int, default=100, help="how many courier invoices (default 100)")
+    p.add_argument("--seed", type=int, default=9000, help="another number gives other courier invoices")
+    p.add_argument("--out", help="default: data/synthetic, or data/courier")
     p.set_defaults(func=cmd_synth)
 
     p = sub.add_parser("eval", help="run the automated evaluation")
     p.add_argument("--data", default="data/synthetic")
+    p.add_argument("--workers", type=int, default=1, help="documents at once (latency is only fair with 1)")
     p.add_argument("--out", default="reports")
     p.add_argument("--ids", nargs="*", help="only these document ids")
     p.add_argument("--limit", type=int)

@@ -8,7 +8,7 @@ Three layouts keep the extractor honest:
   classic    US invoice, $ amounts, MM/DD/YYYY dates, sales tax, vendor top-left
   modern_eu  EU invoice, "1.234,50 EUR"-style amounts, "15 Mar 2026" dates, VAT, vendor in a
              "From" column below the title
-  receipt_dr Dominican receipt, RD$ amounts, ISO dates, ITBIS 18 %, no customer
+  courier_dr Dominican courier ticket, RD$ amounts, e-NCF, ITBIS per line (see courier.py)
 plus a memo (not an invoice) and defect injections that MUST go to review:
   math_error_total, math_error_line, missing_number.
 
@@ -27,7 +27,8 @@ from pathlib import Path
 import numpy as np
 import pymupdf
 
-from docintel.synth.degrade import add_image_page, degrade
+from docintel.synth.courier import make_courier_invoice, render_courier
+from docintel.synth.degrade import add_image_page, degrade, phone_photo
 
 CENT = Decimal("0.01")
 
@@ -52,11 +53,6 @@ VENDORS = {
         ("Nordlicht Design GmbH", ["Lindenstrasse 14", "10969 Berlin"]),
         ("Atelier Vermeil SARL", ["12 rue des Tanneurs", "69002 Lyon"]),
         ("Casa Olivar Estudio S.L.", ["Calle del Pez 21", "28004 Madrid"]),
-    ],
-    "receipt_dr": [
-        ("Cafe Malecon", ["Av. George Washington 302", "Santo Domingo"]),
-        ("Colmado La Esquina", ["C/ Duarte 45, Gazcue", "Santo Domingo"]),
-        ("Panaderia Cordillera", ["Calle del Sol 118", "Santiago de los Caballeros"]),
     ],
 }
 CUSTOMERS = [
@@ -88,15 +84,6 @@ ITEMS = {
         ("Project management", 60, 95),
         ("Copywriting", 55, 80),
         ("QA testing", 50, 75),
-    ],
-    "receipt_dr": [
-        ("Cafe con leche", 85, 140),
-        ("Pan de agua", 10, 20),
-        ("Empanada de pollo", 60, 95),
-        ("Jugo de chinola", 90, 150),
-        ("Agua 500ml", 25, 45),
-        ("Mangu con salami", 220, 320),
-        ("Habichuelas con dulce", 120, 180),
     ],
 }
 
@@ -144,8 +131,6 @@ class Invoice:
     def money(self, v: Decimal) -> str:
         if self.template == "modern_eu":
             return f"{self.num(v)} EUR"
-        if self.template == "receipt_dr":
-            return f"RD$ {self.num(v)}"
         return f"${self.num(v)}"
 
     def qty(self, v: Decimal) -> str:
@@ -159,8 +144,6 @@ class Invoice:
     def fdate(self, d: date) -> str:
         if self.template == "modern_eu":
             return d.strftime("%d %b %Y")
-        if self.template == "receipt_dr":
-            return d.isoformat()
         return d.strftime("%m/%d/%Y")
 
     def ground_truth(self) -> dict:
@@ -168,7 +151,7 @@ class Invoice:
             return None if v is None else str(q2(v))
 
         return {
-            "document_type": "receipt" if self.template == "receipt_dr" else "invoice",
+            "document_type": "invoice",
             "fields": {
                 "vendor_name": self.vendor,
                 "customer_name": self.customer,
@@ -217,10 +200,8 @@ def make_invoice(
             qty = Decimal(rng.choice(["2", "3.5", "4", "6", "7.5", "8", "12"]))
             unit = Decimal(rng.randint(lo, hi))
         else:
-            qty = Decimal(rng.randint(1, 4 if template == "receipt_dr" else 12))
+            qty = Decimal(rng.randint(1, 12))
             unit = q2(Decimal(rng.randint(lo * 100, hi * 100)) / 100)
-            if template == "receipt_dr":
-                unit = Decimal(rng.randint(lo, hi))  # whole pesos
         items.append(Item(desc, qty, unit, q2(qty * unit)))
 
     if "math_error_line" in defects:
@@ -233,7 +214,6 @@ def make_invoice(
     rate = {
         "classic": Decimal(rng.choice(["6", "7", "8.25", "8.875"])),
         "modern_eu": Decimal("21"),
-        "receipt_dr": Decimal("18"),
     }[template]
     base = subtotal - (disc or 0)
     tax = q2(base * rate / 100)
@@ -244,18 +224,17 @@ def make_invoice(
     number = {
         "classic": f"INV-2026-{rng.randint(100, 9999):04d}",
         "modern_eu": f"2026-{rng.randint(100, 999)}",
-        "receipt_dr": f"R-{rng.randint(10000, 99999)}",
     }[template]
     return Invoice(
         template=template,
         vendor=vendor,
         vendor_lines=vendor_lines,
-        customer=None if template == "receipt_dr" else customer,
-        customer_lines=[] if template == "receipt_dr" else customer_lines,
+        customer=customer,
+        customer_lines=customer_lines,
         number=None if "missing_number" in defects else number,
         issued=issued,
-        due=None if template == "receipt_dr" else issued + timedelta(days=30),
-        currency={"classic": "USD", "modern_eu": "EUR", "receipt_dr": "DOP"}[template],
+        due=issued + timedelta(days=30),
+        currency={"classic": "USD", "modern_eu": "EUR"}[template],
         items=items,
         subtotal=subtotal,
         discount=disc,
@@ -410,45 +389,6 @@ def render_modern_eu(doc: pymupdf.Document, inv: Invoice) -> None:
     _text(page, M, H - 48, "Payment within 30 days of the issue date.", size=8, color=GREY)
 
 
-def render_receipt_dr(doc: pymupdf.Document, inv: Invoice) -> None:
-    W = 260
-    H = 330 + 16 * len(inv.items)
-    page = doc.new_page(width=W, height=H)
-    cx, L, R = W / 2, 18, W - 18
-    _ctext(page, cx, 36, inv.vendor, "hebo", 13)
-    y = 52
-    for line in inv.vendor_lines:
-        _ctext(page, cx, y, line, size=8)
-        y += 11
-    _ctext(page, cx, y, "RNC 1-01-00000-0  Tel. 809-555-0142", size=8)
-    y += 22
-    if inv.number:
-        _text(page, L, y, f"Receipt #: {inv.number}", size=9)
-        y += 13
-    _text(page, L, y, f"Fecha: {inv.fdate(inv.issued)} 14:32", size=9)
-    y += 10
-    page.draw_line((L, y), (R, y), color=(0, 0, 0), width=0.6, dashes="[2 2] 0")
-    y += 16
-    for it in inv.items:
-        _text(page, L, y, it.description, size=9)
-        _rtext(page, 175, y, f"{inv.qty(it.quantity)} x {inv.num(it.unit_price)}", size=9)
-        _rtext(page, R, y, inv.num(it.amount), size=9)
-        y += 16
-    page.draw_line((L, y - 6), (R, y - 6), color=(0, 0, 0), width=0.6, dashes="[2 2] 0")
-    y += 10
-    rows = [("SUBTOTAL", inv.money(inv.subtotal))]
-    if inv.discount is not None:
-        rows.append(("DESCUENTO", "-" + inv.money(inv.discount)))
-    rows.append((f"ITBIS {inv.rate()}", inv.money(inv.tax)))
-    for label, value in rows:
-        _text(page, L, y, label, size=9)
-        _rtext(page, R, y, value, size=9)
-        y += 14
-    _text(page, L, y + 4, "TOTAL", "hebo", 12)
-    _rtext(page, R, y + 4, inv.money(inv.total), "hebo", 12)
-    _ctext(page, cx, y + 36, "Gracias por su compra!", size=9)
-
-
 def render_memo(doc: pymupdf.Document, rng: random.Random) -> dict:
     page = doc.new_page(width=612, height=792)
     _text(page, 60, 80, "MEMORANDUM", "hebo", 20)
@@ -476,7 +416,7 @@ def render_memo(doc: pymupdf.Document, rng: random.Random) -> dict:
     return {"document_type": "other", "fields": {}, "line_items": []}
 
 
-RENDERERS = {"classic": render_classic, "modern_eu": render_modern_eu, "receipt_dr": render_receipt_dr}
+RENDERERS = {"classic": render_classic, "modern_eu": render_modern_eu}
 
 
 # ---------------------------------------------------------------------------------
@@ -487,9 +427,10 @@ RENDERERS = {"classic": render_classic, "modern_eu": render_modern_eu, "receipt_
 @dataclass(frozen=True)
 class CaseSpec:
     case_id: str
-    template: str  # classic | modern_eu | receipt_dr | memo
+    template: str  # classic | modern_eu | courier_dr | memo
     seed: int
     scan: dict | None = None  # degradation recipe; None = digital PDF
+    photo: dict | None = None  # phone photo recipe: the file is a JPEG
     defects: tuple[str, ...] = ()
     n_items: int | None = None
     discount: bool = False
@@ -505,8 +446,8 @@ DEFAULT_CASES: tuple[CaseSpec, ...] = (
     CaseSpec("digital_classic_disc_ship", "classic", 102, discount=True, shipping=True),
     CaseSpec("digital_modern_eu", "modern_eu", 103),
     CaseSpec("digital_modern_eu_b", "modern_eu", 104),
-    CaseSpec("digital_receipt_dr", "receipt_dr", 105),
-    CaseSpec("digital_receipt_dr_b", "receipt_dr", 106),
+    CaseSpec("digital_receipt_dr", "courier_dr", 105),
+    CaseSpec("digital_receipt_dr_b", "courier_dr", 106),
     # Scans
     CaseSpec("scan_classic_clean", "classic", 201, {**S, "noise": 3}),
     CaseSpec("scan_classic_rot90", "classic", 202, {**S, "rotate": 90, "noise": 3}),
@@ -514,11 +455,11 @@ DEFAULT_CASES: tuple[CaseSpec, ...] = (
     CaseSpec("scan_modern_rot270", "modern_eu", 204, {**S, "rotate": 270, "noise": 3}),
     CaseSpec("scan_classic_skew4", "classic", 205, {**S, "skew": 4.0, "noise": 4}),
     CaseSpec("scan_modern_skew_neg3", "modern_eu", 206, {**S, "skew": -3.0, "noise": 4}),
-    CaseSpec("scan_receipt_skew_neg6", "receipt_dr", 207, {**S, "skew": -6.0, "noise": 4}),
+    CaseSpec("scan_receipt_skew_neg6", "courier_dr", 207, {**S, "skew": -6.0, "noise": 4}),
     CaseSpec("scan_classic_blur", "classic", 208, {**S, "blur": 1.3, "noise": 3}),
     CaseSpec("scan_classic_low_contrast", "classic", 209, {**S, "low_contrast": True, "noise": 5}),
     CaseSpec("scan_classic_shadow", "classic", 210, {**S, "shadow": 0.55, "noise": 4}),
-    CaseSpec("scan_receipt_shadow", "receipt_dr", 211, {**S, "shadow": 0.5, "noise": 6}),
+    CaseSpec("scan_receipt_shadow", "courier_dr", 211, {**S, "shadow": 0.5, "noise": 6}),
     CaseSpec("scan_classic_speckle", "classic", 212, {**S, "speckle": 0.004, "noise": 4}),
     CaseSpec("scan_modern_noise", "modern_eu", 213, {**S, "noise": 18}),
     CaseSpec("scan_classic_jpeg", "classic", 214, {**S, "jpeg": 30, "noise": 3}),
@@ -544,12 +485,55 @@ DEFAULT_CASES: tuple[CaseSpec, ...] = (
 )
 
 
+def courier_cases(count: int = 100, seed: int = 9000) -> tuple[CaseSpec, ...]:
+    """The demo set: courier tickets as they arrive in real life. The same ``count`` and ``seed`` always
+    give the same files. Another seed gives invoices that nobody has tuned anything on: use it to measure.
+
+    Of every ten: three digital PDFs, three scans, three phone photos, and one with a planted error, which must go to
+    a person (digital, scanned and photographed in turns).
+    """
+    cases = []
+    for i in range(count):
+        n, slot = i + 1, i % 10
+        rng = random.Random(seed + n)
+        scan = {"dpi": 300, "skew": round(rng.uniform(-5, 5), 1), "noise": rng.randint(3, 9)}
+        scan |= rng.choice(({}, {"shadow": 0.45}, {"low_contrast": True}, {"blur": 1.0}, {"jpeg": 45}, {"rotate": 90}))
+        photo = {
+            "tilt": round(rng.uniform(-5, 5), 1),
+            "curl": round(rng.uniform(0.2, 1.0), 2),
+            "light": round(rng.uniform(0.35, 1.0), 2),
+            "blur": round(rng.uniform(0.6, 1.3), 2),
+            "size": rng.choice((2400, 3200, 4032)),
+        }
+        kind = "error" if slot == 9 else ("digital", "scan", "photo")[slot % 3]
+        look = ("digital", "scan", "photo")[(i // 10) % 3] if kind == "error" else kind
+        defect = ("math_error_total", "math_error_line", "missing_number", "math_error_itbis")[(i // 10) % 4]
+        cases.append(
+            CaseSpec(
+                f"courier_{n:03d}_{kind}",
+                "courier_dr",
+                seed + n,
+                scan if look == "scan" else None,
+                photo=photo if look == "photo" else None,
+                defects=(defect,) if kind == "error" else (),
+                discount=rng.random() < 0.15,
+                must_review=kind == "error",
+                note=defect if kind == "error" else "",
+            )
+        )
+    return tuple(cases)
+
+
 def render_case(spec: CaseSpec) -> tuple[bytes, dict]:
-    """Return (pdf_bytes, ground_truth) for one case."""
+    """Return (file_bytes, ground_truth) for one case: a PDF, or a JPEG for a phone photo."""
     rng = random.Random(spec.seed)
     digital = pymupdf.open()
     if spec.template == "memo":
         truth = render_memo(digital, rng)
+    elif spec.template == "courier_dr":
+        ticket = make_courier_invoice(rng, packages=spec.n_items, discount=spec.discount, defects=spec.defects)
+        render_courier(digital, ticket)
+        truth = ticket.ground_truth()
     else:
         inv = make_invoice(
             rng,
@@ -561,6 +545,11 @@ def render_case(spec: CaseSpec) -> tuple[bytes, dict]:
         )
         RENDERERS[spec.template](digital, inv)
         truth = inv.ground_truth()
+    if spec.photo is not None:
+        pix = digital[0].get_pixmap(dpi=300, colorspace=pymupdf.csGRAY, alpha=False)
+        gray = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width)
+        digital.close()
+        return phone_photo(gray, spec.photo, np.random.default_rng(spec.seed)), truth
     if spec.scan is None:
         data = digital.tobytes(garbage=3, deflate=True)
         digital.close()
@@ -585,13 +574,14 @@ def generate_dataset(out_dir: str | Path, cases: tuple[CaseSpec, ...] = DEFAULT_
     manifest = {"version": 1, "documents": []}
     for spec in cases:
         data, truth = render_case(spec)
-        (out / f"{spec.case_id}.pdf").write_bytes(data)
+        name = f"{spec.case_id}.{'jpg' if spec.photo else 'pdf'}"
+        (out / name).write_bytes(data)
         entry = {
             "id": spec.case_id,
-            "file": f"{spec.case_id}.pdf",
+            "file": name,
             "template": spec.template,
-            "kind": "scanned" if spec.scan else "digital",
-            "scan": spec.scan,
+            "kind": "photo" if spec.photo else "scanned" if spec.scan else "digital",
+            "scan": spec.scan or spec.photo,
             "defects": list(spec.defects),
             "must_review": spec.must_review,
             "note": spec.note,

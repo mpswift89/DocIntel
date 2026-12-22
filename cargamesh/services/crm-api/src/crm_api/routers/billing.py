@@ -185,8 +185,10 @@ def void_invoice(document_id: str, body: S.VoidIn, db: Db, t: Tenant, who: Voide
 def invoice_pdf(document_id: str, db: Db, t: Tenant, _: Reader) -> Response:
     d = get_doc(db, t, document_id)
     customer = db.get(ClientRow, d.customer_id) if d.customer_id else None
-    pdf = printing.invoice_pdf(d, fiscal.doc_lines(db, d), fiscal.company(db, t),
-                               customer.casillero if customer else "")
+    lines = fiscal.doc_lines(db, d)
+    ids = {ln.package_id for ln in lines if ln.package_id}
+    packages = {p.id: p for p in db.scalars(select(PackageRow).where(PackageRow.id.in_(ids)))} if ids else {}
+    pdf = printing.invoice_pdf(d, lines, fiscal.company(db, t), customer.casillero if customer else "", packages)
     return Response(pdf, media_type="application/pdf",
                     headers={"Content-Disposition": f'inline; filename="{d.encf or d.number}.pdf"'})
 

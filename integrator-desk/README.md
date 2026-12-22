@@ -2,7 +2,7 @@
 
 A Mac app to run an AI integration business on three platforms: [CargaMesh](../cargamesh), [DocIntel](https://github.com/mpswift89/DocIntel) and
 [Support AI Lab](../llm-round2-lab). It is a small CRM (customers, requests, board), a set of guides for users and
-developers, and 31 solved customer requests with the exact code change.
+developers, and 37 solved customer requests with the exact code change.
 
 ```sh
 make run      # build, install in /Applications, open

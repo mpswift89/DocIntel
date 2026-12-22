@@ -108,7 +108,7 @@ def apply(edits: list[Edit], root: Path) -> None:
 def python(root: Path, *args: str) -> str:
     # The labs are defined for the offline mock, whatever is in your .env.
     env = {**os.environ, "LLM_PROVIDER": "mock", "LLM_MODEL": "", "EMBEDDING_BACKEND": "hash", "LAB_CONFIG": "",
-           "LLM_CONTEXT_WINDOW": "", "LLM_BASE_URL": "", "PYTHONPATH": "", "PYTHONDONTWRITEBYTECODE": "1"}  # fmt: skip
+           "LLM_CONTEXT_WINDOW": "", "LLM_BASE_URL": "", "QDRANT_URL": "", "PYTHONPATH": "", "PYTHONDONTWRITEBYTECODE": "1"}  # fmt: skip
     done = subprocess.run(
         [sys.executable, *args], cwd=root, env=env, capture_output=True, text=True, timeout=120
     )

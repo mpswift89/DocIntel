@@ -15,6 +15,7 @@ dependencies = [
     "pydantic-settings",
     "pyjwt[crypto]>=2.15.1",
     "pymupdf",
+    "pymupdf-fonts>=1.0.5",
     "pytesseract",
     "python-multipart",
     "uvicorn[standard]",

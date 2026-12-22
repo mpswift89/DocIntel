@@ -152,6 +152,7 @@ class LineItem(BaseModel):
     description: str
     quantity: str | None = None
     unit_price: str | None = None
+    tax: str | None = None  # tax of the row, when the document has such a column (ITBIS)
     amount: str | None = None
     raw: dict[str, str] = Field(default_factory=dict)
     grounding: GroundingStatus = GroundingStatus.MISSING

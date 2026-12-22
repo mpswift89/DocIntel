@@ -1,4 +1,4 @@
-.PHONY: install doctor test lint fmt synth eval eval-ollama eval-claude serve live
+.PHONY: install doctor test lint fmt synth demo-data eval eval-courier eval-ollama eval-claude serve live
 
 install:        ## install dependencies (Python 3.13 via uv)
 	uv sync
@@ -22,6 +22,12 @@ fmt:
 
 synth:          ## regenerate the synthetic messy PDFs
 	uv run docintel synth --out data/synthetic
+
+demo-data:      ## 100 Dominican courier invoices for a client demo (digital, scans, phone photos)
+	uv run docintel synth --set courier --out data/courier
+
+eval-courier:   ## the 100 courier invoices with the rules baseline
+	uv run docintel --provider rules eval --data data/courier --workers 4 --gate --min-field-accuracy 0.90
 
 eval:           ## evaluation with the rules baseline (what CI runs)
 	uv run docintel --provider rules eval --data data/synthetic --gate --min-field-accuracy 0.90

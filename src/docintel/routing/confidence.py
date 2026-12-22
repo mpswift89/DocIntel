@@ -175,5 +175,16 @@ def decide(
     )
 
 
-def should_escalate(decision: Decision) -> bool:
-    return decision.status == "needs_review" and any(r.code in ESCALATABLE for r in decision.reasons)
+def should_escalate(decision: Decision, fields: dict[str, ExtractedField] | None = None) -> bool:
+    """True when a stronger model may fix what is wrong.
+
+    A field can be doubtful because the model was unsure, or because the OCR was. In the second case (value found
+    exactly where the model said, model sure) the stronger model would read the same text again, for nothing.
+    """
+
+    def helps(reason: Reason) -> bool:
+        if reason.code == "low_confidence_field" and fields and (f := fields.get(reason.field or "")):
+            return f.model_confidence != "high" or f.grounding is not GroundingStatus.EXACT
+        return reason.code in ESCALATABLE
+
+    return decision.status == "needs_review" and any(helps(r) for r in decision.reasons)

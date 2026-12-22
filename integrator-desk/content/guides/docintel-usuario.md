@@ -5,11 +5,11 @@ audience: User
 language: Español
 order: 40
 ---
-Para cuentas por pagar, contabilidad y operaciones. DocIntel lee facturas y recibos, en PDF o escaneados, y le entrega los datos con la prueba de dónde los encontró.
+Para cuentas por pagar, contabilidad y operaciones. DocIntel lee facturas y recibos, en PDF, escaneados o en foto de celular, y le entrega los datos con la prueba de dónde los encontró.
 
 ## Qué hace con cada documento
 
-1. Lo lee, aunque sea un escaneo torcido o de lado.
+1. Lo lee, aunque sea un escaneo torcido o de lado, o la foto de un tique sobre la mesa.
 2. Saca el suplidor, el número, las fechas, los montos y los artículos.
 3. Busca cada valor en el papel. Si no lo encuentra impreso, no lo da por bueno.
 4. Hace la cuenta: artículos, subtotal, ITBIS y total.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import re
 from pathlib import Path
 
 import pytest
@@ -30,6 +31,8 @@ def test_no_framework_or_placeholder_sneaks_in() -> None:
     for path in MODULES:
         source = path.read_text(encoding="utf-8")
         assert "langchain" not in source.lower() and "llama_index" not in source.lower()
+        # RAGAS measures the pipeline from outside. If the pipeline needed it, it would be a framework.
+        assert path.name == "ragas_eval.py" or not re.search(r"^\s*(from|import) ragas", source, re.MULTILINE)
         assert "TODO" not in source and "FIXME" not in source
 
 

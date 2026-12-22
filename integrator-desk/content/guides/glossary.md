@@ -45,7 +45,16 @@ The words you will hear from customers, accountants and engineers.
 | Token | A piece of a word. Models charge and count by tokens |
 | RAG | Search in documents first, then let the model answer with what was found |
 | Embedding | A list of numbers that represents a meaning, used to search |
+| Chunk | The piece of a document that is found and shown to the model |
+| Vector database, Qdrant | A database that finds the closest embeddings, with filters such as date or permission |
+| BM25 | Search by exact words. Rare words count more |
+| Hybrid search, RRF | Two searches joined by their positions, not by their scores |
 | Reranker | A second, more careful ordering of the search results |
+| Agentic RAG | The system looks at its own search result and decides to try again |
+| Context compression | Sending the model only the sentences that matter |
+| Recall@4 | Of the passages needed, how many reached the first four places |
+| RAGAS, faithfulness | A tool that asks a model to judge answers. Faithfulness: is each statement in the sources? |
+| Confidence interval | The range where the true result probably is. Few questions, wide range |
 | Grounding | Checking that an answer is really in the source |
 | Hallucination | An invented answer that sounds right |
 | Tool, function call | Code the model may ask to run, such as a database query |

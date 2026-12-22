@@ -18,6 +18,7 @@ from pydantic import BaseModel
 
 from app.config import RerankerCfg
 from app.rag.bm25 import BM25
+from app.rag.embeddings import load_model
 from app.rag.retriever import Hit
 from app.text import is_code, tokenize
 
@@ -84,7 +85,7 @@ def lexical_score(query: str, hit: Hit, bm25: BM25) -> float:
 def _load_cross_encoder(model: str) -> Any:
     from sentence_transformers import CrossEncoder
 
-    return CrossEncoder(model)
+    return load_model(CrossEncoder, model)
 
 
 def _cross_encoder_scores(query: str, hits: list[Hit], model: str) -> list[float]:

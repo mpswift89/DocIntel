@@ -44,6 +44,7 @@ class OllamaProvider(LLMProvider):
             base_url=settings.ollama_base_url,
             timeout=httpx.Timeout(settings.ollama_timeout_s, connect=5.0),
         )
+        self.compact_output = settings.ollama_compact
         # Escalation is meaningful when the tiers differ in model or thinking level.
         self.supports_escalation = (settings.ollama_fast_model, settings.ollama_fast_think) != (
             settings.ollama_strong_model,
@@ -86,6 +87,8 @@ class OllamaProvider(LLMProvider):
                 {"role": "user", "content": request.user},
             ],
         }
+        if request.max_output_tokens:
+            body["options"]["num_predict"] = request.max_output_tokens
         started = time.perf_counter()
         resp = self._post(body)
         if resp.status_code == 400 and "does not support thinking" in resp.text:
@@ -100,7 +103,7 @@ class OllamaProvider(LLMProvider):
         payload = resp.json()
         content = (payload.get("message") or {}).get("content") or ""
         if payload.get("done_reason") == "length":
-            raise LLMOutputError("Ollama stopped at the context/length limit before finishing the JSON.")
+            raise LLMOutputError("Ollama stopped at the length limit before finishing the JSON.")
         try:
             data = json.loads(content)
         except json.JSONDecodeError as exc:

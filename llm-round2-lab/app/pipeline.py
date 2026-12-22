@@ -31,8 +31,9 @@ from app.llm.structured import AnswerExtractor, StructuredResult, generate_struc
 from app.observability import Trace, configure_logging, log
 from app.prompting.composer import ComposedPrompt, compose
 from app.prompting.guardrails import REFUSAL_TEXT, check_input, check_output, quarantine_sources
+from app.rag.agentic import agentic_search
 from app.rag.citations import Source, check_grounding
-from app.rag.search import SearchResult, search
+from app.rag.search import SearchResult
 from app.schemas import ChatResult, Route, SupportAnswer, Turn, Usage
 from app.tools.courier_tools import CourierTools, ToolResult
 from app.tools.seed_db import ensure_seeded
@@ -123,7 +124,13 @@ def _steps(
             return
         sources = [Source(source_id=tool.source_id, text=tool.text)]
     else:
-        found = search(query, settings, request.doc_types)
+        looked = agentic_search(query, settings, provider, request.doc_types)
+        found = looked.found
+        _add_usage(usage, looked.responses)
+        if settings.rag.rewrite.enabled:
+            with trace.stage("rewrite", "app/rag/agentic.py", "rag.rewrite.min_strength") as stage:
+                stage.ms = looked.extra_ms
+                stage.detail = looked.model_dump(mode="json", exclude={"found", "responses"})
         _trace_search(trace, found, settings)
         yield None
         sources = [Source(source_id=hit.chunk.chunk_id, text=hit.chunk.text) for hit in found.selected]
@@ -223,6 +230,7 @@ def _trace_search(trace: Trace, found: SearchResult, settings: Settings) -> None
             "eligible": found.retrieval.eligible,
             "filtered_out": found.retrieval.filtered_out,
             "below_min_score": found.retrieval.below_min_score,
+            "store": found.index_meta.get("store", "files"),
             "index": found.index_meta,
             "candidates": len(found.candidates),
         }

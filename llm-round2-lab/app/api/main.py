@@ -88,6 +88,7 @@ eval_lock = threading.Lock()
 async def lifespan(_: FastAPI) -> Any:
     ensure_seeded(settings.path(settings.app.db_path))
     get_index(settings)  # load or build now, so that the first customer does not wait for it
+    search("warm up", settings)  # the same for the embedding and reranking models
     log.info("startup", provider=settings.llm.provider, model=settings.llm.model, index=index_state(settings))
     yield
 
@@ -225,7 +226,11 @@ OVERRIDABLE = ("rag.", "prompt.", "decoding.", "structured.", "router.", "guardr
 
 
 def _override(overrides: dict[str, Any]) -> Settings:
-    blocked = [key for key in overrides if not key.startswith(OVERRIDABLE) or key.endswith(".model")]
+    blocked = [
+        key
+        for key in overrides
+        if not key.startswith(OVERRIDABLE) or key.endswith(".model") or key.startswith("rag.store.")
+    ]
     if blocked:
         raise HTTPException(422, f"these settings cannot be changed through the API: {blocked}")
     try:

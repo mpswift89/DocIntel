@@ -28,10 +28,26 @@ class FieldSpec:
 
 FIELD_SPECS: tuple[FieldSpec, ...] = (
     FieldSpec("vendor_name", FieldKind.TEXT, "The business issuing the document (the seller), not the customer."),
-    FieldSpec("customer_name", FieldKind.TEXT, "The bill-to or sold-to party."),
-    FieldSpec("invoice_number", FieldKind.TEXT, "The invoice or receipt number / identifier."),
+    FieldSpec(
+        "customer_name",
+        FieldKind.TEXT,
+        "The bill-to or sold-to party. A ticket may print it without a label: the person or company above the "
+        "CEDULA or RNC of the customer. Not the cashier (CAJERO), and not the branch, sector or city of the vendor, "
+        "which is printed right under the name of the vendor.",
+    ),
+    FieldSpec(
+        "invoice_number",
+        FieldKind.TEXT,
+        "The invoice or receipt number / identifier. On Dominican documents this is the number next to FACTURA or "
+        "RECIBO, not the NCF or e-NCF (B or E followed by digits) and not a customer code or tracking number.",
+    ),
     FieldSpec("invoice_date", FieldKind.DATE, "The issue date of the document."),
-    FieldSpec("due_date", FieldKind.DATE, "The payment due date."),
+    FieldSpec(
+        "due_date",
+        FieldKind.DATE,
+        "The payment due date. The expiry date of a fiscal number (VALIDA HASTA, VENCIMIENTO DE SECUENCIA) is not a "
+        "due date, and neither are payment terms without a date (NET 30, CREDITO 15 DIAS).",
+    ),
     FieldSpec(
         "currency",
         FieldKind.CURRENCY,
@@ -39,7 +55,12 @@ FIELD_SPECS: tuple[FieldSpec, ...] = (
     ),
     FieldSpec("subtotal", FieldKind.MONEY, "The sum of the line items before discount, shipping and tax."),
     FieldSpec("discount", FieldKind.MONEY, "A discount amount applied to the subtotal."),
-    FieldSpec("shipping", FieldKind.MONEY, "Shipping, freight or delivery charges."),
+    FieldSpec(
+        "shipping",
+        FieldKind.MONEY,
+        "Shipping, freight or delivery charges added to the subtotal in the totals block. A freight row in the item "
+        "list (FLETE) is a line item, not this field.",
+    ),
     FieldSpec(
         "tax_rate",
         FieldKind.PERCENT,

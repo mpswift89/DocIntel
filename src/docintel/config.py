@@ -53,6 +53,9 @@ class Settings(BaseSettings):
     # the escalation tier re-reads the document with thinking on.
     ollama_fast_think: OllamaThink = "false"
     ollama_strong_think: OllamaThink = "medium"
+    # Short answers (extract/compact.py): the same values in about a third of the tokens.
+    ollama_compact: bool = True
+    ollama_think_tokens: int = 2500  # most answers that thinking improves need fewer than 1,500
     ollama_num_ctx: int = 65536
     ollama_timeout_s: float = 300.0
     ollama_keep_alive: str = "30m"
@@ -74,6 +77,7 @@ class Settings(BaseSettings):
     digital_min_words: int = 8
     force_ocr: bool = False
     ocr_dpi: int = 300
+    ocr_max_megapixels: float = 8.5  # for photos; a Letter page at 300 dpi has 8.4
     ocr_workers: int = 4
     tesseract_cmd: str | None = None
     tesseract_lang: str = "eng"
@@ -84,6 +88,8 @@ class Settings(BaseSettings):
     # ---- Preprocessing (OpenCV) ---------------------------------------------------
     blur_threshold: float = 120.0
     severe_blur_threshold: float = 35.0
+    photo_blur_threshold: float = 30.0  # phone photos: see preprocess()
+    photo_severe_blur_threshold: float = 12.0
     deskew_max_angle: float = 15.0
     clahe: bool = False
     binarize: bool = False

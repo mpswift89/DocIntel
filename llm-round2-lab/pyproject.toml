@@ -18,11 +18,13 @@ dependencies = [
 [project.optional-dependencies]
 # Real semantic embeddings + cross-encoder reranker (downloads torch and ~200 MB of models).
 semantic = ["sentence-transformers"]
+# The complete stack of configs/pro.yaml. RAGAS is for app/eval only: the pipeline never imports it.
+rag = ["sentence-transformers", "qdrant-client>=1.16", "ragas>=0.4"]
 # Real LoRA training. QLoRA additionally needs an NVIDIA GPU and `pip install bitsandbytes`.
 train = ["torch", "transformers", "peft", "trl", "datasets", "accelerate"]
 
 [dependency-groups]
-dev = ["pytest", "ruff", "mypy", "types-pyyaml"]
+dev = ["pytest", "ruff", "mypy", "types-pyyaml", "qdrant-client>=1.16"]  # the Qdrant tests run in memory
 
 [tool.uv]
 package = false # run from the repo root with `python -m app.…`; nothing to install or rebuild after an edit

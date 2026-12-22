@@ -333,6 +333,17 @@ def cmd_list(_) -> int:
 
 
 # ------------------------------------------------------------------------------------------------ building
+def project_guide(path: Path, cases: set) -> str:
+    """A Markdown file of a project, ready for the app: case numbers become links, links to files become plain names."""
+    text = re.sub(r"\A# .+\n", "", path.read_text("utf-8"))
+    parts = re.split(r"(^```.*?^```$)", text, flags=re.M | re.S)
+    for i in range(0, len(parts), 2):  # the odd parts are code
+        parts[i] = re.sub(r"\[([^\]]+)\]\((?!https?:)[^)]+\)", r"`\1`", parts[i])
+        parts[i] = re.sub(r"\b[A-Z]{2}-\d{2}\b", lambda m: f"[{m[0]}](case:{m[0]})" if m[0] in cases else m[0], parts[i])
+        # one paragraph per line: the app does not join lines
+    return "".join(parts).strip()
+
+
 def cmd_build(args) -> int:
     cases, plats = load_cases(), platforms()
     customers = json.loads((CONTENT / "customers.json").read_text("utf-8"))
@@ -353,9 +364,13 @@ def cmd_build(args) -> int:
         if not m:
             raise DeskError(f"{path.name}: no front matter")
         meta = dict(ln.split(": ", 1) for ln in m.group(1).splitlines())
+        body = path.read_text("utf-8")[m.end():].strip()
+        if meta.get("source"):  # a guide that lives in a project: "lab LEARN.md"
+            platform, name = meta["source"].split(" ", 1)
+            body += "\n\n" + project_guide(source_of(plats[platform]) / name, set(cases))
         guides.append({"id": path.stem, "title": meta["title"], "platform": meta.get("platform", ""),
                        "audience": meta["audience"], "language": meta["language"], "order": int(meta["order"]),
-                       "body": path.read_text("utf-8")[m.end():].strip()})
+                       "body": body})
     data = {"built_on": dt.date.today().isoformat(), "platforms": list(plats.values()), "customers": customers,
             "cases": out_cases, "guides": sorted(guides, key=lambda g: g["order"])}
     target = HERE / "App" / "Resources" / "content.json"

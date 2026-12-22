@@ -150,7 +150,7 @@ def test_cli_synth_extract_and_eval(tmp_path, capsys, monkeypatch):
     assert "wrote 29 documents" in capsys.readouterr().out
     assert cli_main(["extract", str(out / "digital_receipt_dr.pdf"), "--json"]) == 0
     printed = json.loads(capsys.readouterr().out)
-    assert printed["document_type"] == "receipt"
+    assert printed["document_type"] == "invoice"
     code = cli_main(["eval", "--data", str(out), "--out", str(tmp_path / "reports"), "--ids", "digital_receipt_dr",
                      "defect_math_total", "--gate"])  # fmt: skip
     assert code == 0

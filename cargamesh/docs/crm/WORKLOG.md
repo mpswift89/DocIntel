@@ -256,10 +256,14 @@ on the old server code, so the demo-batch button returns 404 until that app is q
   both until DGII accepted the invoice. Payments and delivery now accept signed and sent invoices
   (`PAYABLE_STATUSES`). An invoice with payments cannot be voided until they are.
 - `make macos-live-test` returned an error after passing, because of how it stopped its server.
+- **The printed invoice is now an 80 mm ticket** (`printing.py`), the format Dominican courier customers know: guía
+  and pounds, the content, then each charge with its ITBIS and value, `E` for exempt lines. The DGII block (QR v8,
+  security code, signature date) and the taxed/exempt amounts are kept. Tests: `test_invoice_ticket.py`.
 
-**Verified:** 159 tests on SQLite; 158 on Postgres 17, none skipped (before the contingency fix added one); both compose stacks on Linux arm64,
+**Verified:** 167 tests on SQLite; 158 on Postgres 17, none skipped (before the contingency fix and the ticket
+added nine); both compose stacks on Linux arm64,
 including 250 demo packages through the signed-in dashboard; `terraform validate`; Release build of the Mac app;
 `make macos-live-test`.
 
-**Not verified:** DGII's real services (needs a certificate and RNC); the vendored schemas against DGII's current
+**Not verified:** the ticket on a real thermal printer; DGII's real services (needs a certificate and RNC); the vendored schemas against DGII's current
 files; a GCP deployment; the new Mac screen has not been looked at by a person.

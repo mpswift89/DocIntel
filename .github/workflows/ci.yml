@@ -47,6 +47,8 @@ jobs:
         run: |
           uv run docintel synth --out data/synthetic
           uv run docintel eval --data data/synthetic --out reports --gate --min-field-accuracy 0.90
+          uv run docintel synth --set courier --count 30
+          uv run docintel eval --data data/courier --out reports --gate --min-field-accuracy 0.90
 
       - name: Upload evaluation report
         if: always()

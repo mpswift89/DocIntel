@@ -15,6 +15,7 @@ brew install tesseract
 uv sync
 uv run docintel doctor                 # checks Tesseract, the model and the folders
 uv run docintel synth                  # 29 invented documents, some bad on purpose
+uv run docintel synth --set courier    # 100 Dominican courier invoices for a demo (docs/DEMO.md)
 uv run docintel extract data/synthetic/scan_classic_rot90.pdf
 uv run docintel serve                  # http://127.0.0.1:8000/docs
 ```
