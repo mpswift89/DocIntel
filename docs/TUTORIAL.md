@@ -261,12 +261,14 @@ measured on the synthetic scans (§26).
 
 | Step | What | Recorded in `quality` |
 |---|---|---|
+| 0. Paper (photos) | Find the sheet on a darker desk by its four edges, undo the perspective | `paper_flattened` |
 | 1. Blur score | Variance of the Laplacian over content tiles (below) | `blur_score`, `blurry`, `severely_blurry` |
 | 2. Speckle removal | 3×3 median filter if salt-and-pepper fraction > 0.05% | `steps: despeckled(…)` |
 | 3. Denoise | `fastNlMeansDenoising`, strength from the measured noise σ | `steps: denoised(sigma=…,h=…)` |
 | 4. Background normalization | Divide by an estimated paper background, then stretch | `contrast_before/after`, `background_normalized` |
 | 5. Orientation | 0/90/180/270 via Tesseract OSD (fallback: OCR vote) | `rotation_deg`, `orientation_method`, `rotated_N_cw` |
 | 6. Deskew | Projection-profile angle search, rotate on an expanded canvas | `skew_deg`, `deskewed_±N.NNdeg` |
+| 6b. Rows | Straighten rows bent by a curled ticket or a tilted camera (§7.5b) | `rows_straightened(bend,fan,tilt)` |
 | 7. Sharpen | Unsharp mask, only if the page was blurry | `steps: unsharp_mask` |
 | opt. | CLAHE (`DOCINTEL_CLAHE`), adaptive binarization (`DOCINTEL_BINARIZE`) | `steps: clahe`, `binarized` |
 
@@ -284,6 +286,16 @@ Calibration on the synthetic set (300 dpi): sharp pages 860–3200, Gaussian blu
 150 dpi re-scan → 162, heavy blur σ=3.6 → 15. Hence the defaults
 `DOCINTEL_BLUR_THRESHOLD=120` (sharpen and flag `blurry_page`, soft) and
 `DOCINTEL_SEVERE_BLUR_THRESHOLD=35` (`poor_scan_quality`, **hard**: a person must look).
+
+Photos (image files, or a sheet found on a desk) have their own scale, because a camera spreads the text over fewer
+pixels in less light: `DOCINTEL_PHOTO_BLUR_THRESHOLD=30` and `DOCINTEL_PHOTO_SEVERE_BLUR_THRESHOLD=12`. With the scan
+thresholds, readable photos (17–80) were all rejected.
+
+### 7.1b Size of a photo
+
+An image file has one point per pixel, so rendering it at 300 dpi enlarges a phone photo four times: 200 megapixels, up
+to 80 seconds, and worse text. Images are rendered at `DOCINTEL_OCR_MAX_MEGAPIXELS=8.5`, the size of a Letter page at
+300 dpi.
 
 ### 7.2 Denoising before background normalization
 
@@ -319,6 +331,19 @@ become sharp peaks when they are horizontal. Coarse search in 0.5° steps within
 within 0.05°. Pages are rotated only if |angle| ≥ 0.15°. The rotation expands the canvas
 (nothing is cropped) and fills with white.
 
+### 7.5b Paper and rows in photos
+
+A phone photo is not a scan: the camera is not parallel to the paper, and a ticket from a roll curls. Then a label and
+its amount are no longer on the same row, and Tesseract reads them as two.
+
+- `find_paper()` looks for four sides with a real edge and something darker outside each one. It returns nothing for a
+  scan, which fills its page, and for a ticket on a table of the same tone.
+- `estimate_row_shape()` needs no visible edge. It tries small bends, fans and tilts of the rows and keeps the one that
+  stacks the letters into the sharpest rows, the same idea as the deskew. Below a 5% gain it changes nothing.
+
+On the 33 photos and 33 scans of the courier set, the share of printed values that OCR got right rose from about 55% to
+98% for photos, and from 94% to 99% for scans (with the amount repairs of §8).
+
 ### 7.6 Coordinates: mapping OCR boxes back
 
 Every geometric step (90° rotations, deskew) returns a 3×3 matrix. `Preprocessed.matrix`
@@ -327,7 +352,8 @@ each word box is mapped back with the **inverse** matrix (`Preprocessed.to_origi
 maps all four corners and takes their bounding box), then scaled from pixels to points
 (`72 / dpi`). That is why citations land on the right ink of the page as uploaded, even
 for a rotated, skewed scan. A test checks this
-(`test_ocr_bbox_lands_on_the_ink_of_a_skewed_scan`).
+(`test_ocr_bbox_lands_on_the_ink_of_a_skewed_scan`). The perspective of a photo is part of the matrix; the bend of the
+rows is not a matrix, so it is undone first (`RowShape.offset`).
 
 ---
 
@@ -348,6 +374,12 @@ for a rotated, skewed scan. A test checks this
   as a single line (`--psm 7`, also at half scale if the text is taller than 60 px). The
   re-read replaces the original only if it is at least 5 points more confident. Result:
   `Invoice` at 95%, recorded as `steps: reread_N_low_conf_segments`.
+- **Missed text** (`recover_missed_text`): on narrow tickets Tesseract reads "AIRPORT FEE" and skips its "111.95 E".
+  No confidence score reports a word that is not there, so the ink decides: every run of ink without a confident word is
+  read alone. A re-read can never remove a word that was read well.
+- **Ghosts**: a second copy of a word in a box of a few pixels is dropped.
+- **Amount repairs** (`repair_amounts`): `RD$2, 764.36` → `RD$2,764.36`, `RD$S05.04` → `RD$505.04`. If a repair is
+  wrong, the totals stop adding up and a person looks at the document.
 - **Threads**: `OMP_THREAD_LIMIT=1` per Tesseract process, with `DOCINTEL_OCR_WORKERS` (4)
   pages in parallel. That is faster than one multi-threaded Tesseract.
 - Per page it records `ocr_word_count` and `ocr_mean_conf`. A mean below 80 adds the soft
@@ -386,7 +418,7 @@ blur gate. OCR takes about 1 s per page on an M4 Max.
 { document_type: "invoice"|"receipt"|"other",
   fields: { <each field>: { found: bool, line_ids: [str], value: str,
                             confidence: "high"|"medium"|"low" } },
-  line_items: [ { line_ids, description, quantity, unit_price, amount } ],
+  line_items: [ { line_ids, description, quantity, unit_price, tax, amount } ],
   notes: str }
 ```
 
@@ -405,6 +437,26 @@ The **lenient parser** (`LLMExtraction`) then accepts small deviations: `"true"`
 a bare string for `line_ids`, numbers for values, missing fields (filled in as not found),
 unknown document types (→ `other`), `found: true` with an empty value (→ not found). A model
 answer is never rejected for formatting the verifier can handle.
+
+### 10.1b The short format of local models (`extract/compact.py`)
+
+A local model spends about 90% of its time **writing**, and most of the schema above is scaffolding: `"found"`,
+`"line_ids"` and `"confidence"` for every field, seven keys for every row. With `DOCINTEL_OLLAMA_COMPACT=true` (the
+default) the model writes one string per value instead:
+
+```
+fields      "subtotal | p1-l14 | h | RD$301.75"            name | line | confidence h, m, l | value
+line_items  "p1-l12 | FLETE AEREO | tax 48.87 | amount 271.50"
+```
+
+`expand()` turns it back into the full format, so grounding, checks and routing do not know the difference. It is a
+third of the tokens, with the same evidence: a line for every value. Two lessons from building it:
+
+- **Name the columns, do not count them.** With `a | | | 48.87 | 271.50` the model slipped one column now and then.
+- **Lost format never becomes a guess.** A value without its line gets low confidence. A number without its column is
+  not used, and the sums fail.
+
+Claude keeps the full schema: it is fast at writing, and the short format has not been measured there.
 
 ### 10.2 Prompts (`extract/prompts.py`)
 
@@ -489,7 +541,8 @@ everything else is perfect.
 | Check | Rule | Notes |
 |---|---|---|
 | `line_item_<n>_extension` | quantity × unit price = amount | only when all three are present |
-| `items_sum_to_subtotal` | Σ amounts = subtotal | `skipped` if some amount is missing |
+| `items_sum_to_subtotal` | Σ amounts = subtotal | a row without an amount counts as 0, so the check still runs |
+| `line_taxes_sum_to_tax` | Σ tax of each line = tax | documents with a tax column (ITBIS per line) |
 | `items_sum_to_total` | Σ amounts = total | receipts without subtotal/tax/discount/shipping |
 | `tax_matches_rate` | rate% × base = tax | tries base = subtotal − discount, subtotal, subtotal − discount + shipping |
 | `total_reconciles` | subtotal − discount + shipping + tax = total | falls back to tax-inclusive (VAT-included receipts) |
@@ -538,6 +591,11 @@ Line items: grounding of the amount and the description (the worse one) × OCR q
 Document confidence = the **minimum** over found fields, required fields (0 if missing) and
 line items. One weak link is enough to require a look.
 
+Two values are capped at 0.6, because they can be printed, well read, and still be the wrong thing: an invoice number
+without a label such as FACTURA or Invoice on its line or just above (`check_number_label`; on a ticket without a
+number, models offer the customer code), and an unlabelled customer right under the vendor (`check_customer_place`;
+it is usually the branch).
+
 **Hard reasons** (any one → `needs_review`):
 
 | Code | When |
@@ -577,6 +635,23 @@ escalate if  escalation_enabled
 values, math and date mismatches, `other` document type, low-confidence fields, failed
 extraction. **`poor_scan_quality` alone does not escalate**: a stronger model cannot read
 pixels that are not there.
+
+A thinking pass costs 15 to 200 seconds with a local model, so `assessment.worth_a_second_look` first asks if it can
+change anything. It scores the same answer again **as if the model had been sure of every value**. If that is still not
+enough for a reason that no reading can change, a person decides now:
+
+- the value was found exactly where the model said, and only the OCR is weak;
+- the sums fail, but every amount printed between the first item and the total was copied exactly and used
+  (`nothing_left_to_read`): the mistake is on the paper.
+
+Measured on the 100 courier invoices: of 15 second readings that these rules now skip, none had led to an approval.
+
+Two mistakes are repaired with arithmetic, without a second reading, and only when the sums prove the repair to the
+cent: `fix_swapped_columns` (tax and amount the wrong way round) and `drop_headings` (a package title taken for an item).
+
+`Pipeline._token_limit` caps every answer by the length of the document, plus `DOCINTEL_OLLAMA_THINK_TOKENS` for the
+thinking. Without it the model once thought for 217 seconds about a line that the scan had destroyed. At the limit,
+the first answer stays and goes to a person.
 
 The strong tier gets the same prompt plus **reviewer feedback** (`assessment.feedback_for`)
 in plain language: "*total: value "$999.99" was not found anywhere in the document. Copy
@@ -646,11 +721,11 @@ switch.
 - `temperature 0` + fixed `seed`: the same document gives the same answer.
 - A model that does not support thinking gets an automatic retry without `think`.
 - Errors: connection refused → hint `ollama serve`; 404 → hint `ollama pull <model>`;
-  `done_reason: length` → the JSON was cut off (raise `num_ctx`).
+  `done_reason: length` → the answer was cut off (§15, `_token_limit`).
 - `health()` lists installed models via `/api/tags` (`qwen4` matches `qwen4:latest`).
 
-Measured on the M4 Max: about 11 s cold load, then about 8–13 s per document on the fast
-tier (about 800 output tokens) and 25–90 s for a thinking escalation.
+Measured on the M4 Max: about 11 s cold load, then about 5 s per document on the fast tier (about 460 output tokens)
+and 15–45 s for a thinking escalation, which 2 of 100 courier invoices need.
 
 To use a different local model: `ollama pull <model>`, then set
 `DOCINTEL_OLLAMA_FAST_MODEL` / `DOCINTEL_OLLAMA_STRONG_MODEL`. For example, use a small
@@ -792,7 +867,7 @@ Behaviour worth knowing:
 docintel [--provider ollama|anthropic|rules] <command>
 
   doctor                         check Tesseract (+ osd), the provider, the data dir
-  synth  [--out DIR]             generate the synthetic messy set
+  synth  [--set regression|courier] [--count N] [--out DIR]   generate test documents
   extract FILE [--json] [--out F]
                                  human-readable summary (or full JSON) for one document
   eval  [--data DIR] [--out DIR] [--ids ...] [--limit N] [--gate] [--min-field-accuracy X]
@@ -813,13 +888,22 @@ docintel [--provider ollama|anthropic|rules] <command>
 `synth/generator.py` + `synth/degrade.py`. Run `uv run docintel synth --out data/synthetic`.
 It is deterministic (seeded), so the same 29 files come out every time.
 
+**The courier set** is the one to show a Dominican client: `uv run docintel synth --set courier` writes 100 different
+courier invoices to `data/courier/` (`--count N` for another number, `--seed N` for other invoices). `synth/courier.py` draws the 80 mm ticket that
+couriers hand out with a package: internal number **and** e-NCF, ITBIS per line, exempt lines marked `E`, one block of
+charges per package. Of every ten, three are digital PDFs, three scans, three phone photos (JPEG) and one has a planted
+error. Couriers, people and numbers are invented: RNCs start with 9 and cédulas with 999, which are not issued.
+
+The set of 29 below also contains other layouts. It is the regression test: it proves that a change made for one
+client did not break the documents of another.
+
 **Templates** (all vendors, customers and items are fictional):
 
 | Template | Layout | Locale cues |
 |---|---|---|
 | classic | US Letter, "Invoice #:", MM/DD/YYYY, Sales Tax x%, "Total Due", multi-page continuation | USD, `$1,234.50` |
 | modern_eu | A4, vendor in a "From" column, "Issued 15 Mar 2026", VAT 21% | `1.234,50 EUR` |
-| receipt_dr | 260 pt wide till receipt, RNC, `2 x 85.00`, ITBIS 18% | `RD$`, ISO date + time |
+| courier_dr | 80 mm courier ticket, RNC, e-NCF, ITBIS per line, exempt lines | `RD$1,234.50`, `2026.11.18` |
 | memo | a non-invoice letter | → must be `other` |
 
 **Scan degradations** (rendered to an image, degraded, wrapped back into a PDF with no text
@@ -856,7 +940,8 @@ That same format is what you use for real labelled data (§20.4).
 | calibration | accuracy of found fields per confidence bucket | |
 
 Field comparison: text is compared after `norm_text` (case, punctuation and whitespace
-folded), money and percent numerically (discount sign ignored), dates and currencies
+folded) and without accents, because the English Tesseract data cannot print Ñ. `accent_only_differences` counts the
+names that differ only in that (install the Spanish data and set `DOCINTEL_TESSERACT_LANG=eng+spa` to read them), money and percent numerically (discount sign ignored), dates and currencies
 exactly.
 
 ### 20.2 Results on this machine (2026-12-21, 29 documents)
@@ -934,6 +1019,8 @@ git: they hold personal and financial data.
 | `test_preprocess_ocr.py` | blur score, deskew accuracy (±0.2°), rotation matrices, transform round trip, background normalization, OCR of rotated/skewed scans with bbox-on-ink check, heavy-blur flag |
 | `test_grounding_math_routing.py` | exact/fuzzy/relocated/ungrounded, every math rule, confidence formula, decisions (computed total caught, printed math error, missing field, threshold) |
 | `test_llm_providers.py` | schema limits guard, prompts, Ollama via `httpx.MockTransport` (request shape, think levels, retries, error mapping, health), Claude via a fake client (no sampling params, `output_config`, fallbacks only on Sonnet, refusal, error mapping, cost), factory, rules |
+| `test_courier.py` | the courier set, phone photos, split amounts, package rows, planted errors |
+| `test_compact.py` | the short answer format, repairs proven by the sums, codes that are not the invoice number, when a second reading is worth it |
 | `test_pipeline.py` | escalation with feedback, careless citations, failed attempts, unavailable provider, rules baseline never auto-approves a wrong digital document, scanned end to end |
 | `test_api_and_eval.py` | probes, auth, 413/415/422, sync extract, jobs + review queue + validation + 409, failed jobs, eval metrics and gates, CLI |
 | `test_auth_audit.py` | named keys and roles, single sign-on tokens, the audit chain, erasing, retention |
@@ -1062,6 +1149,8 @@ All settings are environment variables with the `DOCINTEL_` prefix, or lines in 
 | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | |
 | `OLLAMA_FAST_MODEL` / `_STRONG_MODEL` | `qwen4` | |
 | `OLLAMA_FAST_THINK` / `_STRONG_THINK` | `false` / `medium` | `false, true, low, medium, high, xhigh, max` |
+| `OLLAMA_COMPACT` | `true` | short answers: a third of the tokens (§10.1b) |
+| `OLLAMA_THINK_TOKENS` | `2500` | room for thinking in the strong tier |
 | `OLLAMA_NUM_CTX` | `65536` | keep equal to Qwen Code's `contextWindowSize` |
 | `OLLAMA_TIMEOUT_S`, `OLLAMA_KEEP_ALIVE` | `300`, `30m` | |
 | `ANTHROPIC_FAST_MODEL` / `_STRONG_MODEL` | `claude-haiku-5-5` / `claude-sonnet-5-5` | |
@@ -1072,7 +1161,9 @@ All settings are environment variables with the `DOCINTEL_` prefix, or lines in 
 | `DIGITAL_MIN_WORDS`, `FORCE_OCR` | `8`, `false` | routing |
 | `OCR_DPI`, `OCR_WORKERS` | `300`, `4` | |
 | `TESSERACT_CMD`, `TESSERACT_LANG`, `TESSERACT_PSM` | auto, `eng`, `6` | |
-| `BLUR_THRESHOLD`, `SEVERE_BLUR_THRESHOLD` | `120`, `35` | |
+| `BLUR_THRESHOLD`, `SEVERE_BLUR_THRESHOLD` | `120`, `35` | scans |
+| `PHOTO_BLUR_THRESHOLD`, `PHOTO_SEVERE_BLUR_THRESHOLD` | `30`, `12` | photos |
+| `OCR_MAX_MEGAPIXELS` | `8.5` | size at which photos are read |
 | `DESKEW_MAX_ANGLE`, `CLAHE`, `BINARIZE` | `15`, `false`, `false` | |
 | `AUTO_APPROVE_THRESHOLD` | `0.85` | |
 | `REQUIRED_FIELDS` | `["vendor_name","invoice_number","invoice_date","total"]` | JSON list |
@@ -1123,7 +1214,7 @@ All settings are environment variables with the `DOCINTEL_` prefix, or lines in 
 | `Model 'x' is not installed` | `ollama pull x`, or fix `DOCINTEL_OLLAMA_*_MODEL` |
 | First request slow (~11 s extra) | model cold load; `OLLAMA_KEEP_ALIVE` keeps it loaded |
 | Model reloads when switching to Qwen Code | make `DOCINTEL_OLLAMA_NUM_CTX` equal Qwen Code's `contextWindowSize` |
-| `stopped at the context/length limit` | raise `DOCINTEL_OLLAMA_NUM_CTX` (long multi-page docs) |
+| `stopped at the length limit` | raise `DOCINTEL_OLLAMA_THINK_TOKENS`, or `DOCINTEL_OLLAMA_NUM_CTX` for very long documents |
 | Anthropic `rejected the credentials` | `ant auth login`, or set `ANTHROPIC_API_KEY` |
 | `hit max_tokens` | raise `DOCINTEL_ANTHROPIC_MAX_TOKENS` |
 | Everything is `needs_review` with `low_confidence_field` | look at which field and why (`issues`); often `relocated` citations (0.8) or low OCR confidence |

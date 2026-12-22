@@ -29,6 +29,8 @@ class LLMRequest:
     # The structured document. JSON-only providers ignore it; the rules baseline
     # reads lines from it, and a vision provider could render page images from it.
     document: DocumentText | None = None
+    # Upper limit for a local model, thinking included. Providers with their own limit ignore it.
+    max_output_tokens: int | None = None
 
 
 @dataclass
@@ -49,6 +51,8 @@ class LLMProvider(ABC):
     name: str = "abstract"
     #: False when both tiers are the same thing (escalating would repeat the call).
     supports_escalation: bool = True
+    #: True when the model answers in the short wire format (extract/compact.py).
+    compact_output: bool = False
 
     @abstractmethod
     def model_for(self, tier: Tier) -> str: ...

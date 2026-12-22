@@ -25,6 +25,7 @@ the original page (``Preprocessed.to_original``).
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import cache
 
 import cv2
 import numpy as np
@@ -157,6 +158,139 @@ def estimate_skew(gray: np.ndarray, max_angle: float = 15.0) -> float:
     return round(float(max(fine, key=score)), 2)
 
 
+def _edge_support(img: np.ndarray, near_edge: np.ndarray, a: np.ndarray, b: np.ndarray, quad: np.ndarray) -> float:
+    """Share of the side a-b that lies on a real edge with something darker outside it."""
+    h, w = img.shape
+    pts = a + np.linspace(0.04, 0.96, 60)[:, None] * (b - a)
+    out = pts - quad.mean(axis=0)
+    normal = np.array([b[1] - a[1], a[0] - b[0]], np.float32)
+    normal /= np.linalg.norm(normal) + 1e-6
+    if (out.mean(axis=0) @ normal) < 0:
+        normal = -normal
+
+    def at(source: np.ndarray, p: np.ndarray) -> np.ndarray:
+        x, y = np.round(p[:, 0]).astype(int), np.round(p[:, 1]).astype(int)
+        ok = (x >= 0) & (x < w) & (y >= 0) & (y < h)
+        return np.where(ok, source[y.clip(0, h - 1), x.clip(0, w - 1)].astype(float), np.nan)
+
+    darker = at(img, pts - 12 * normal) - at(img, pts + 12 * normal) > 5  # NaN (outside the photo) is False
+    return float(np.mean((at(near_edge, pts) > 0) & darker))
+
+
+def find_paper(gray: np.ndarray) -> np.ndarray | None:
+    """Corners of a sheet photographed on a darker surface (TL, TR, BR, BL), or None.
+
+    A scan fills its page, so nothing around it is darker and this returns None: scans keep the affine path.
+    """
+    h, w = gray.shape
+    f = min(1.0, 800 / max(h, w))
+    small = cv2.GaussianBlur(cv2.resize(gray, None, fx=f, fy=f, interpolation=cv2.INTER_AREA), (0, 0), 2)
+    # Close the print, so text does not cut the sheet into pieces.
+    closed = cv2.morphologyEx(small, cv2.MORPH_CLOSE, np.ones((17, 17), np.uint8))
+    area = closed.size
+    edges = cv2.dilate(cv2.Canny(closed, 15, 45), np.ones((3, 3), np.uint8))
+    near_edge = cv2.dilate(edges, np.ones((9, 9), np.uint8))
+    _, otsu = cv2.threshold(closed, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    best: tuple[float, np.ndarray] | None = None
+    for mask in (otsu, edges):
+        contours, _ = cv2.findContours(mask, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
+        for contour in contours:
+            hull = cv2.convexHull(contour)
+            size = cv2.contourArea(hull)
+            if not 0.12 * area <= size <= 0.93 * area:
+                continue
+            peri = cv2.arcLength(hull, True)
+            for eps in (0.01, 0.02, 0.03, 0.05):
+                quad = cv2.approxPolyDP(hull, eps * peri, True)
+                if len(quad) <= 4:
+                    break
+            if len(quad) != 4 or abs(cv2.contourArea(quad) - size) > 0.06 * size:
+                continue
+            quad = quad.reshape(4, 2).astype(np.float32)
+            support = min(_edge_support(closed, near_edge, quad[k], quad[(k + 1) % 4], quad) for k in range(4))
+            if support >= 0.6 and (best is None or support * size > best[0]):
+                best = (support * size, quad / f)
+    if best is None:
+        return None
+    pts = best[1][np.argsort(np.arctan2(*(best[1] - best[1].mean(axis=0)).T[::-1]))]  # clockwise from the left
+    return np.roll(pts, -int(np.argmin(pts.sum(axis=1))), axis=0)
+
+
+def flatten_paper(gray: np.ndarray, corners: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Crop the sheet and undo the camera's perspective. Returns (image, 3x3 matrix)."""
+    tl, tr, br, bl = corners
+    w = int(max(np.linalg.norm(tr - tl), np.linalg.norm(br - bl)))
+    h = int(max(np.linalg.norm(bl - tl), np.linalg.norm(br - tr)))
+    inset = 0.006 * w  # leave the dark edge of the sheet out
+    target = np.array([[-inset, -inset], [w + inset, -inset], [w + inset, h + inset], [-inset, h + inset]], np.float32)
+    m = cv2.getPerspectiveTransform(corners.astype(np.float32), target)
+    return cv2.warpPerspective(gray, m, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), m
+
+
+@dataclass(frozen=True)
+class RowShape:
+    """How text rows deviate from horizontal, in pixels at the sides (x and y run from -1 to 1).
+
+    ``bend``: rows sag or arch (a curled ticket). ``fan``: rows tilt one way at the top and the other way at the
+    bottom (a camera that was not parallel to the paper). ``tilt``: what estimate_skew left over.
+    """
+
+    bend: float = 0.0
+    fan: float = 0.0
+    tilt: float = 0.0
+
+    def offset(self, x, y):
+        return self.bend * x**2 + self.fan * x * y + self.tilt * x
+
+    def __bool__(self) -> bool:
+        return bool(self.bend or self.fan or self.tilt)
+
+
+def straighten_rows(gray: np.ndarray, shape: RowShape) -> np.ndarray:
+    h, w = gray.shape
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    dy = shape.offset(2 * xx / max(w - 1, 1) - 1, 2 * yy / max(h - 1, 1) - 1)
+    return cv2.remap(
+        gray, xx, (yy + dy).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=255
+    )
+
+
+def estimate_row_shape(gray: np.ndarray) -> RowShape:
+    """Same idea as estimate_skew: the right shape gives the sharpest row profile. Needs no visible paper edge."""
+    h, w = gray.shape
+    f = min(1.0, 1000 / max(h, w))
+    small = cv2.resize(gray, None, fx=f, fy=f, interpolation=cv2.INTER_AREA) if f < 1 else gray
+    _, ink = cv2.threshold(small, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    # Letters only: the edge of the paper, creases and the desk would outvote the text.
+    _count, labels, stats, _ = cv2.connectedComponentsWithStats(ink)
+    size = stats[:, cv2.CC_STAT_HEIGHT]
+    letter = (size >= 4) & (size <= 0.035 * h * f) & (stats[:, cv2.CC_STAT_WIDTH] <= 0.12 * w * f)
+    letter[0] = False
+    if letter.sum() < 60:
+        return RowShape()
+    paper = np.where(letter[labels], 0, 255).astype(np.uint8)
+    rows, cols = np.nonzero(letter[labels])
+    x = (2 * cols / max(paper.shape[1] - 1, 1) - 1).astype(np.float32)
+    y = (2 * rows / max(paper.shape[0] - 1, 1) - 1).astype(np.float32)
+    limit = 0.04 * paper.shape[1]
+
+    @cache
+    def score(shape: RowShape) -> float:
+        profile = np.bincount(np.round(rows - shape.offset(x, y) + 2 * limit * 3).astype(int)).astype(np.float64)
+        return float(np.sum(profile**2))  # rows on top of each other: high peaks, empty gaps
+
+    grid = np.arange(-limit, limit + 0.01, 3.0)
+    best = max((RowShape(b, k, t) for b in grid for k in grid[::2] for t in (-4.0, 0.0, 4.0)), key=score)
+    for step, reach in ((1.0, 4.0), (0.5, 1.0)):
+        around = np.arange(-reach, reach + 0.01, step)
+        for _ in range(2):
+            best = max((RowShape(best.bend + d, best.fan, best.tilt + e) for d in around for e in around), key=score)
+            best = max((RowShape(best.bend, best.fan + d, best.tilt) for d in around), key=score)
+    if score(best) < 1.05 * score(RowShape()):  # already straight
+        return RowShape()
+    return RowShape(*(round(float(v) / f, 1) for v in (best.bend, best.fan, best.tilt)))
+
+
 # ---------------------------------------------------------------------------------
 # Photometric cleanup
 # ---------------------------------------------------------------------------------
@@ -189,28 +323,39 @@ class Preprocessed:
     image: np.ndarray  # grayscale uint8: what Tesseract reads
     matrix: np.ndarray  # 3x3: original rendered px -> processed px
     quality: PageQuality
+    rows: RowShape = RowShape()  # applied after the matrix, see straighten_rows
 
     def to_original(self, x0: float, y0: float, x1: float, y1: float) -> tuple[float, float, float, float]:
         """Map a processed-image box back to the original rendered page (axis-aligned hull)."""
         inv = np.linalg.inv(self.matrix)
-        pts = np.array([[x0, x1, x0, x1], [y0, y0, y1, y1], [1, 1, 1, 1]], float)
+        xs, ys = np.array([x0, x1, x0, x1], float), np.array([y0, y0, y1, y1], float)
+        h, w = self.image.shape[:2]
+        ys = ys + self.rows.offset(2 * xs / max(w - 1, 1) - 1, 2 * ys / max(h - 1, 1) - 1)
+        pts = np.array([xs, ys, [1, 1, 1, 1]], float)
         o = inv @ pts
+        o = o / o[2]
         return float(o[0].min()), float(o[1].min()), float(o[0].max()), float(o[1].max())
 
 
-def preprocess(img: np.ndarray, settings: Settings, orientation_fn=None) -> Preprocessed:
+def preprocess(img: np.ndarray, settings: Settings, orientation_fn=None, photo: bool = False) -> Preprocessed:
     """Run the full cleanup on one rendered page (RGB or grayscale, ~300 dpi).
 
     ``orientation_fn(gray) -> (deg_cw, confidence, method)`` is injected by the OCR
-    module (it needs Tesseract); tests can pass a stub.
+    module (it needs Tesseract); tests can pass a stub. ``photo``: the page came from a camera, not a scanner.
     """
     steps: list[str] = []
     gray = to_gray(img)
     matrix = np.eye(3)
+    corners = find_paper(gray)
+    if corners is not None:
+        gray, matrix = flatten_paper(gray, corners)
+        steps.append("paper_flattened")
     contrast_before = contrast(gray)
     sharpness = blur_score(gray)
-    blurry = sharpness < settings.blur_threshold
-    severe = sharpness < settings.severe_blur_threshold
+    # A camera spreads the same text over fewer pixels, in less light: its scores sit on a lower scale.
+    photo = photo or corners is not None
+    blurry = sharpness < (settings.photo_blur_threshold if photo else settings.blur_threshold)
+    severe = sharpness < (settings.photo_severe_blur_threshold if photo else settings.severe_blur_threshold)
     steps.append(f"blur_score={sharpness}")
 
     # Denoise BEFORE background normalization. The division in normalize_background
@@ -247,6 +392,11 @@ def preprocess(img: np.ndarray, settings: Settings, orientation_fn=None) -> Prep
     else:
         skew = 0.0
 
+    rows = estimate_row_shape(work)
+    if rows:
+        work = straighten_rows(work, rows)
+        steps.append(f"rows_straightened(bend={rows.bend:+.0f}px,fan={rows.fan:+.0f}px,tilt={rows.tilt:+.0f}px)")
+
     if settings.clahe:
         work = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(work)
         steps.append("clahe")
@@ -271,4 +421,4 @@ def preprocess(img: np.ndarray, settings: Settings, orientation_fn=None) -> Prep
         contrast_after=contrast(work),
         steps=steps,
     )
-    return Preprocessed(image=work, matrix=matrix, quality=quality)
+    return Preprocessed(image=work, matrix=matrix, quality=quality, rows=rows)

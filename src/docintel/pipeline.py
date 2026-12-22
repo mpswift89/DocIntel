@@ -18,9 +18,10 @@ from time import perf_counter
 from pydantic import ValidationError
 
 from docintel import PIPELINE_VERSION
-from docintel.assessment import Assessment, assess, feedback_for
+from docintel.assessment import Assessment, assess, feedback_for, worth_a_second_look
 from docintel.config import Settings, get_settings
 from docintel.errors import LLMError, LLMUnavailableError
+from docintel.extract import compact
 from docintel.extract.prompts import build_system_prompt, build_user_prompt
 from docintel.extract.schema import LLMExtraction, extraction_schema
 from docintel.fields import FIELD_SPECS
@@ -44,8 +45,9 @@ class Pipeline:
     def __init__(self, settings: Settings | None = None, provider: LLMProvider | None = None):
         self.settings = settings or get_settings()
         self.provider = provider or create_provider(self.settings)
-        self.system_prompt = build_system_prompt()
-        self.schema = extraction_schema()
+        self.compact = self.provider.compact_output
+        self.system_prompt = build_system_prompt() + (compact.INSTRUCTIONS if self.compact else "")
+        self.schema = compact.compact_schema() if self.compact else extraction_schema()
 
     # -- public ---------------------------------------------------------------------------
 
@@ -68,7 +70,7 @@ class Pipeline:
         if doc.lines:
             t = perf_counter()
             assessment = self._attempt(doc, Tier.FAST, None, attempts)
-            if self._should_escalate(assessment):
+            if self._should_escalate(assessment, doc):
                 feedback = (
                     feedback_for(assessment)
                     if assessment
@@ -99,10 +101,22 @@ class Pipeline:
 
     # -- internals --------------------------------------------------------------------
 
-    def _should_escalate(self, assessment: Assessment | None) -> bool:
+    def _should_escalate(self, assessment: Assessment | None, doc: DocumentText) -> bool:
         if not (self.settings.escalation_enabled and self.provider.supports_escalation):
             return False
-        return assessment is None or should_escalate(assessment.decision)
+        if assessment is None:
+            return True
+        if assessment.raw is None or not should_escalate(assessment.decision, assessment.fields):
+            return False
+        return worth_a_second_look(assessment.raw, doc, self.settings)
+
+    def _token_limit(self, doc: DocumentText, tier: Tier) -> int:
+        """Room for the answer, which grows with the document, and for the thinking of the strong tier.
+
+        Without it, a local model can think in circles for minutes about a line that the scan destroyed.
+        """
+        per_line = 40 if self.compact else 120
+        return 1000 + per_line * len(doc.lines) + (self.settings.ollama_think_tokens if tier is Tier.STRONG else 0)
 
     def _attempt(
         self, doc: DocumentText, tier: Tier, feedback: list[str] | None, attempts: list[Attempt]
@@ -113,11 +127,12 @@ class Pipeline:
             schema=self.schema,
             tier=tier,
             document=doc,
+            max_output_tokens=self._token_limit(doc, tier),
         )
         t = perf_counter()
         try:
             response = self.provider.complete_json(request)
-            raw = LLMExtraction.model_validate(response.data)
+            raw = LLMExtraction.model_validate(compact.expand(response.data) if self.compact else response.data)
         except LLMUnavailableError:
             raise
         except (LLMError, ValidationError) as exc:

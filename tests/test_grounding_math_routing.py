@@ -159,10 +159,22 @@ def test_discount_sign_does_not_matter_and_negative_total_fails():
     assert neg["no_negative_amounts"].status == "fail"
 
 
-def test_missing_amounts_skip_instead_of_failing():
+def test_a_missing_amount_fails_the_sum_instead_of_skipping_it():
     items = _items(("1", "20.00", None), ("1", "10.00", "10.00"))
     checks = by_name(verify_math(_fields(subtotal="30.00"), items, TOL))
-    assert checks["items_sum_to_subtotal"].status == "skipped"
+    assert checks["items_sum_to_subtotal"].status == "fail"
+    assert "1 without an amount" in checks["items_sum_to_subtotal"].message
+
+
+def test_line_taxes_must_add_up_to_the_tax():
+    items = _items((None, None, "271.50"), (None, None, "30.25"), (None, None, "21.50"))
+    for item, tax in zip(items, ("48.87", "0.00", "3.87"), strict=True):
+        item.tax = tax
+    good = by_name(verify_math(_fields(subtotal="323.25", tax_amount="52.74", total="375.99"), items, TOL))
+    assert good["line_taxes_sum_to_tax"].status == "pass"
+    bad = by_name(verify_math(_fields(subtotal="323.25", tax_amount="70.74", total="393.99"), items, TOL))
+    assert bad["total_reconciles"].status == "pass"  # the totals agree with each other...
+    assert bad["line_taxes_sum_to_tax"].status == "fail"  # ...but not with the lines
 
 
 def test_due_before_issue_fails():

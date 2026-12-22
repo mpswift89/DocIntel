@@ -60,6 +60,19 @@ def span_words(line: Line, start: int, end: int) -> list[int]:
     return [i for i, (s, e) in enumerate(line.spans) if s < end and start < e]
 
 
+def _same_words(value: str, printed: str) -> bool:
+    """False when the value has a word that is not printed there: "PIANTINI / ANA MEJIA" is not "ANA MEJIA".
+
+    A misread letter is fine, and so is a space that the OCR lost or added.
+    """
+    joined, words = printed.replace(" ", ""), printed.split()
+    return all(
+        w in joined or any(SequenceMatcher(None, w, p, autojunk=False).ratio() >= 0.6 for p in words)
+        for w in value.split()
+        if len(w) >= 4
+    )
+
+
 class Grounder:
     def __init__(self, doc: DocumentText, settings: Settings, decimal_hint: str):
         self.doc = doc
@@ -106,8 +119,11 @@ class Grounder:
                 if sm.real_quick_ratio() < minimum or sm.quick_ratio() < minimum:
                     continue
                 score = sm.ratio()
-                if score >= minimum and (best is None or score > best.score):
-                    best = Match(line, s, e, score)
+                if score < minimum or (best is not None and score <= best.score):
+                    continue
+                if minimum >= FUZZY_MIN and not _same_words(target, window):
+                    continue
+                best = Match(line, s, e, score)
         return best
 
     def match(self, kind: FieldKind, raw: str, line: Line, *, minimum: float = FUZZY_MIN) -> Match | None:
@@ -161,6 +177,9 @@ class Grounder:
             best = max(hits, key=lambda m: m.score)
             status = GroundingStatus.EXACT if best.score >= 0.999 else GroundingStatus.FUZZY
             citation, conf = self.citation_for([best])
+            if kind is FieldKind.CURRENCY:  # printed next to every amount: the clearest copy counts
+                copies = [m for line in self.lines if (m := self.match(kind, raw, line))]
+                conf = max((c for m in copies if (c := self.citation_for([m])[1]) is not None), default=conf)
             return GroundingResult(status, citation, issues, conf)
 
         # Relocation: same value printed elsewhere. Prefer the closest line to the
@@ -182,3 +201,23 @@ class Grounder:
 
         issues.append(f'value "{raw}" was not found anywhere in the document')
         return GroundingResult(GroundingStatus.UNGROUNDED, None, issues, None)
+
+    def ground_wrapped(self, raw: str, cited_ids: list[str], *, minimum: float) -> GroundingResult | None:
+        """A description printed over up to four rows of its column, ending on or starting at a cited line."""
+        target = norm_text(raw)
+        cited = [i for i, line in enumerate(self.lines) if line.id in cited_ids]
+        best: tuple[float, list[Line]] | None = None
+        for at in cited:
+            for first in range(max(0, at - 3), at + 1):
+                for last in range(max(at, first + 1), min(len(self.lines), first + 4)):
+                    rows = self.lines[first : last + 1]
+                    text = norm_text(" ".join(r.text.split("  ")[0] for r in rows))
+                    score = SequenceMatcher(None, target, text, autojunk=False).ratio()
+                    if score >= minimum and (best is None or score > best[0]):
+                        best = (score, rows)
+        if best is None:
+            return None
+        score, rows = best
+        citation, conf = self.citation_for([Match(r, 0, len(r.text.split("  ")[0]), score) for r in rows])
+        status = GroundingStatus.EXACT if score >= 0.999 else GroundingStatus.FUZZY
+        return GroundingResult(status, citation, [], conf)

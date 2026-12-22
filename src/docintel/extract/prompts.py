@@ -39,8 +39,14 @@ Fields:
 {fields}
 
 line_items: one entry per purchased product or service row, in document order, \
-including rows that continue on later pages. Copy description, quantity, unit_price \
-and amount as printed, using "" for a column the row does not have. Subtotal, \
+including rows that continue on later pages. Copy description, quantity, unit_price, \
+tax and amount as printed, using "" for a column the row does not have. A column headed \
+TAX, IVA or ITBIS holds the tax of the row: copy it to tax, never to unit_price. \
+A letter after an amount (E for exempt) is not part of it. Every line item has an amount. \
+A heading without one is not a line item, and the priced rows under it are: courier \
+tickets print a package ("ABMIA001234567 - LBS 3.40", then "ARTICULO PERSONAL") above its \
+charges (FLETE AEREO, COMBUSTIBLE, TASA DGA...). Return each charge of every package, and \
+no package rows. Subtotal, \
 discount, shipping, tax and total rows are not line items. Cite each row's line id.
 
 document_type: "invoice", "receipt", or "other" when the document is neither \

@@ -22,7 +22,9 @@ from __future__ import annotations
 
 import json
 import statistics
+import unicodedata
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
@@ -43,12 +45,18 @@ def _dec(v) -> Decimal | None:
         return None
 
 
+def fold_accents(text: str) -> str:
+    """PEÑA -> PENA. The English Tesseract data cannot print Ñ, so names are compared without accents; how many
+    differed only in that is reported as ``accent_only_differences``. The Spanish data (spa) reads them."""
+    return "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c))
+
+
 def field_correct(name: str, predicted: str | None, truth: str | None) -> bool:
     if truth is None or predicted is None:
         return truth is None and predicted is None
     kind = SPEC_BY_NAME[name].kind
     if kind is FieldKind.TEXT:
-        return norm_text(predicted) == norm_text(truth)
+        return fold_accents(norm_text(predicted)) == fold_accents(norm_text(truth))
     if kind in (FieldKind.MONEY, FieldKind.PERCENT):
         a, b = _dec(predicted), _dec(truth)
         return a is not None and b is not None and abs(a) == abs(b)
@@ -77,6 +85,7 @@ class DocOutcome:
     latency_s: float = 0.0
     cost_usd: float = 0.0
     reasons: list[str] = field(default_factory=list)
+    accent_only: int = 0
     error: str | None = None
     found_confidences: list[tuple[float, bool]] = field(default_factory=list)
 
@@ -99,58 +108,67 @@ def evaluate(
     *,
     ids: list[str] | None = None,
     limit: int | None = None,
+    workers: int = 1,
     progress: Callable[[str], None] | None = None,
 ) -> dict:
     data_dir = Path(data_dir)
     manifest = json.loads((data_dir / "manifest.json").read_text())
     docs = [d for d in manifest["documents"] if not ids or d["id"] in ids][: limit or None]
     pipeline = Pipeline(settings)
-    outcomes: list[DocOutcome] = []
 
-    for n, entry in enumerate(docs, start=1):
-        truth = entry["truth"]
-        try:
-            result = pipeline.process((data_dir / entry["file"]).read_bytes(), entry["file"])
-        except DocIntelError as exc:
-            outcomes.append(
-                DocOutcome(entry["id"], entry["kind"], entry["must_review"], "error", 0.0, error=exc.message)
-            )
-            if progress:
-                progress(f"[{n}/{len(docs)}] {entry['id']}: ERROR {exc.message}")
-            continue
-        out = DocOutcome(
-            id=entry["id"],
-            kind=entry["kind"],
-            must_review=entry["must_review"],
-            decision=result.decision.status,
-            confidence=result.decision.confidence,
-            type_ok=(result.document_type == truth["document_type"])
-            or {result.document_type, truth["document_type"]} <= {"invoice", "receipt"},
-            escalated=any(a.tier == "strong" for a in result.attempts),
-            latency_s=result.timings_s.get("total_s", 0.0),
-            cost_usd=result.total_cost_usd,
-            reasons=sorted({r.code for r in result.decision.reasons if r.severity == "hard"}),
-        )
-        if truth["fields"]:  # documents with field truth (not the memo)
-            values = result.values()
-            for spec in FIELD_SPECS:
-                ok = field_correct(spec.name, values.get(spec.name), truth["fields"].get(spec.name))
-                out.field_results[spec.name] = ok
-                f = result.fields[spec.name]
-                if f.found:
-                    out.found_confidences.append((f.confidence, ok))
-            out.items_ok = items_correct(result, truth["line_items"])
-        outcomes.append(out)
+    def run(job: tuple[int, dict]) -> DocOutcome:
+        n, entry = job
+        out, line = _evaluate_one(pipeline, data_dir, entry)
         if progress:
-            wrong = [k for k, ok in out.field_results.items() if not ok]
-            progress(
-                f"[{n}/{len(docs)}] {entry['id']:30s} {out.decision:13s} conf={out.confidence:.2f} "
-                f"{'ESC ' if out.escalated else ''}{out.latency_s:5.1f}s"
-                + (f" wrong={wrong}" if wrong else "")
-                + ("" if out.items_ok in (True, None) else " items=WRONG")
-                + (f" hard={out.reasons}" if out.reasons else "")
-            )
+            progress(f"[{n}/{len(docs)}] {line}")
+        return out
+
+    with ThreadPoolExecutor(max_workers=max(1, workers), thread_name_prefix="eval") as pool:
+        outcomes = list(pool.map(run, enumerate(docs, start=1)))
     return build_report(outcomes, settings, data_dir)
+
+
+def _evaluate_one(pipeline: Pipeline, data_dir: Path, entry: dict) -> tuple[DocOutcome, str]:
+    """Process one document and compare it with its ground truth. Returns the outcome and a progress line."""
+    truth = entry["truth"]
+    try:
+        result = pipeline.process((data_dir / entry["file"]).read_bytes(), entry["file"])
+    except DocIntelError as exc:
+        failed = DocOutcome(entry["id"], entry["kind"], entry["must_review"], "error", 0.0, error=exc.message)
+        return failed, f"{entry['id']}: ERROR {exc.message}"
+    out = DocOutcome(
+        id=entry["id"],
+        kind=entry["kind"],
+        must_review=entry["must_review"],
+        decision=result.decision.status,
+        confidence=result.decision.confidence,
+        type_ok=(result.document_type == truth["document_type"])
+        or {result.document_type, truth["document_type"]} <= {"invoice", "receipt"},
+        escalated=any(a.tier == "strong" for a in result.attempts),
+        latency_s=result.timings_s.get("total_s", 0.0),
+        cost_usd=result.total_cost_usd,
+        reasons=sorted({r.code for r in result.decision.reasons if r.severity == "hard"}),
+    )
+    if truth["fields"]:  # documents with field truth (not the memo)
+        values = result.values()
+        for spec in FIELD_SPECS:
+            ok = field_correct(spec.name, values.get(spec.name), truth["fields"].get(spec.name))
+            out.field_results[spec.name] = ok
+            if ok and spec.kind is FieldKind.TEXT:
+                out.accent_only += norm_text(values.get(spec.name)) != norm_text(truth["fields"].get(spec.name))
+            f = result.fields[spec.name]
+            if f.found:
+                out.found_confidences.append((f.confidence, ok))
+        out.items_ok = items_correct(result, truth["line_items"])
+    wrong = [k for k, ok in out.field_results.items() if not ok]
+    line = (
+        f"{entry['id']:30s} {out.decision:13s} conf={out.confidence:.2f} "
+        f"{'ESC ' if out.escalated else ''}{out.latency_s:5.1f}s"
+        + (f" wrong={wrong}" if wrong else "")
+        + ("" if out.items_ok in (True, None) else " items=WRONG")
+        + (f" hard={out.reasons}" if out.reasons else "")
+    )
+    return out, line
 
 
 def build_report(outcomes: list[DocOutcome], settings: Settings, data_dir: Path) -> dict:
@@ -196,6 +214,7 @@ def build_report(outcomes: list[DocOutcome], settings: Settings, data_dir: Path)
         "auto_approved_precision": round(1 - len(unsafe) / len(approved), 3) if approved else None,
         "must_review_recall": round(sum(o.decision == "needs_review" for o in must) / len(must), 3) if must else None,
         "field_accuracy": round(field_ok / field_total, 4) if field_total else None,
+        "accent_only_differences": sum(o.accent_only for o in outcomes),
         "document_exact_rate": round(sum(o.all_correct for o in scored) / len(scored), 3) if scored else None,
         "line_item_accuracy": round(sum(bool(o.items_ok) for o in scored) / len(scored), 3) if scored else None,
         "straight_through_rate": round(sum(o.decision == "auto_approved" for o in normal) / len(normal), 3)
@@ -216,7 +235,7 @@ def build_report(outcomes: list[DocOutcome], settings: Settings, data_dir: Path)
         "auto_approve_threshold": settings.auto_approve_threshold,
         "metrics": metrics,
         "per_field_accuracy": per_field,
-        "by_kind": {k: kind_stats(k) for k in ("digital", "scanned")},
+        "by_kind": {k: kind_stats(k) for k in ("digital", "scanned", "photo") if any(o.kind == k for o in outcomes)},
         "calibration": {
             k: {"n": len(v), "accuracy": round(sum(v) / len(v), 3) if v else None} for k, v in buckets.items()
         },
@@ -256,6 +275,7 @@ def render_markdown(report: dict) -> str:
         f"| **Must-review recall** (must be 1.0) | **{m['must_review_recall']}** |",
         f"| Auto-approved precision | {m['auto_approved_precision']} |",
         f"| Field accuracy | {m['field_accuracy']} |",
+        f"| Accent-only differences (counted as correct) | {m['accent_only_differences']} |",
         f"| Document exact rate | {m['document_exact_rate']} |",
         f"| Line-item accuracy | {m['line_item_accuracy']} |",
         f"| Straight-through rate | {m['straight_through_rate']} |",

@@ -50,6 +50,10 @@ def extraction_schema() -> dict:
         "description": {"type": "string"},
         "quantity": {"type": "string", "description": 'As printed, "" if the row has no quantity.'},
         "unit_price": {"type": "string", "description": 'As printed, "" if the row has no unit price.'},
+        "tax": {
+            "type": "string",
+            "description": 'Tax amount of the row when it has its own column (ITBIS, IVA, VAT), else "".',
+        },
         "amount": {"type": "string", "description": "The row's extended amount as printed."},
     }
     return {
@@ -125,9 +129,10 @@ class LLMLineItem(BaseModel):
     description: str = ""
     quantity: str = ""
     unit_price: str = ""
+    tax: str = ""
     amount: str = ""
 
-    clean_strs = field_validator("description", "quantity", "unit_price", "amount", mode="before")(_as_str)
+    clean_strs = field_validator("description", "quantity", "unit_price", "tax", "amount", mode="before")(_as_str)
     clean_ids = field_validator("line_ids", mode="before")(_as_ids)
 
 

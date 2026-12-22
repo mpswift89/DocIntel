@@ -37,6 +37,14 @@ NUMBER_RES = [
     ),
     re.compile(r"(?:^|\s)(?:no\.|n[º°]|#)\s*([A-Z0-9][A-Z0-9\-/]{2,})", re.I),
 ]
+# Dominican tickets: "FACTURA VENTA   FTPAL-058285" has no "No." before the number.
+TICKET_NUMBER_RE = re.compile(r"^FACTURA(?:\s+\w+)?\s+([A-Z]{2,6}-\d{4,})$", re.I)
+CUSTOMER_ID_RE = re.compile(r"^(?:C[EÉ]DULA|RNC|PASAPORTE)\b\W*[\d-]{9,}", re.I)
+# Description, tax of the row, amount of the row, and E when the row is exempt.
+TAX_COLUMN_RE = re.compile(r"\b(?:ITBIS|IVA|TAX)\s+(?:VALOR|IMPORTE|AMOUNT)$", re.I)
+TAXED_ITEM_RE = re.compile(
+    r"^(?P<desc>[^\d\s].*?[A-Za-z].*?)\s+(?P<tax>\d[\d.,]*\.\d{2})\s+(?P<amt>\d[\d.,]*\.\d{2})(?:\s+[A-Z])?(?:\s+\W)?$"
+)
 ISSUE_RE = re.compile(r"\b(invoice date|issue date|date|issued|fecha|dated)\b", re.I)
 DUE_RE = re.compile(r"\b(due date|due|vence|vencimiento)\b", re.I)
 BILL_TO_RE = re.compile(r"\b(bill(?:ed)?\s*to|sold\s*to|customer|cliente)\b\s*:?", re.I)
@@ -112,6 +120,8 @@ class RulesProvider(LLMProvider):
                 fields["tax_rate"] = _field(line, rate.group(0))
 
         for line in lines:
+            if m := TICKET_NUMBER_RE.search(" ".join(line.text.split())):
+                fields["invoice_number"] = _field(line, m.group(1))
             if not fields["invoice_number"]["found"]:
                 for rx in NUMBER_RES:
                     if m := rx.search(line.text):
@@ -138,6 +148,13 @@ class RulesProvider(LLMProvider):
                 elif idx + 1 < len(lines) and (nxt := _segments(lines[idx + 1].text)):
                     fields["customer_name"] = _field(lines[idx + 1], nxt[0], "medium")
 
+        # The customer of a ticket has no label: it is the line above the second identity number (the first is
+        # the RNC of the seller).
+        ids = [i for i, line in enumerate(lines) if CUSTOMER_ID_RE.search(line.text)]
+        if not fields["customer_name"]["found"] and len(ids) == 2 and ids[1] > ids[0] + 1:
+            above = lines[ids[1] - 1]
+            fields["customer_name"] = _field(above, _segments(above.text)[0], "medium")
+
         for idx, line in enumerate(lines[:6]):
             candidates = [
                 s for s in _segments(line.text) if not KEYWORD_RE.search(s) and len(re.findall(r"[A-Za-z]", s)) >= 3
@@ -154,8 +171,23 @@ class RulesProvider(LLMProvider):
                 break
 
         items = []
+        tax_column = False
         for line in lines:
+            tax_column = tax_column or bool(TAX_COLUMN_RE.search(line.text.strip()))
             if _label_line(line):
+                continue
+            if tax_column:
+                if m := TAXED_ITEM_RE.match(line.text.strip()):
+                    items.append(
+                        {
+                            "line_ids": [line.id],
+                            "description": m.group("desc").strip(),
+                            "quantity": "",
+                            "unit_price": "",
+                            "tax": m.group("tax"),
+                            "amount": m.group("amt"),
+                        }
+                    )
                 continue
             if m := ITEM_RE.match(line.text.strip()):
                 items.append(
@@ -164,6 +196,7 @@ class RulesProvider(LLMProvider):
                         "description": m.group("desc").strip(),
                         "quantity": m.group("qty"),
                         "unit_price": m.group("unit").strip(),
+                        "tax": "",
                         "amount": m.group("amt").strip(),
                     }
                 )
